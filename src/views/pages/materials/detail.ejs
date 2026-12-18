@@ -1,0 +1,126 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+
+<main style="padding: var(--space-40) 0;">
+  <div class="container">
+    <%- include('../../partials/breadcrumb', {
+      items: [
+        { label: 'Home', href: '/' },
+        { label: 'Materials', href: '/browse' },
+        { label: material.title }
+      ]
+    }) %>
+
+    <!-- Two-Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+      
+      <!-- Left Column: Resource Details -->
+      <div class="lg:col-span-2 min-w-0">
+        <div style="display: flex; gap: var(--space-8); margin-bottom: var(--space-12); flex-wrap: wrap;">
+          <% if (material.status === 'approved') { %>
+            <span class="badge badge-approved">Approved</span>
+          <% } else if (material.status === 'pending') { %>
+            <span class="badge badge-pending">Pending Review</span>
+          <% } else if (material.status === 'rejected') { %>
+            <span class="badge badge-rejected">Rejected</span>
+          <% } %>
+          <span class="badge badge-info">Semester <%= material.semester %></span>
+          <span class="badge badge-neutral"><%= (material.file_extension || '').toUpperCase() %></span>
+        </div>
+
+        <h1 style="font-size: var(--font-size-32); margin-bottom: var(--space-16); line-height: 1.25;">
+          <%= material.title %>
+        </h1>
+
+        <% if (material.status === 'rejected' && material.rejection_reason) { %>
+          <div class="alert alert-error" style="margin-bottom: var(--space-24);">
+            <div class="alert-content">
+              <strong>Administrative Rejection Reason:</strong>
+              <div><%= material.rejection_reason %></div>
+            </div>
+          </div>
+        <% } %>
+
+        <div class="card-lift p-6" style="margin-bottom: var(--space-24);">
+          <h2 class="card-title" style="font-size: var(--font-size-18); margin-bottom: var(--space-16); border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-8);">
+            Curriculum Metadata
+          </h2>
+          <dl style="display: grid; grid-template-columns: 140px 1fr; gap: var(--space-12); font-size: var(--font-size-14); margin: 0;">
+            <dt style="font-weight: 600; color: var(--color-text-muted);">Subject:</dt>
+            <dd style="margin: 0; color: var(--color-text-main);"><%= material.subject_name %> (<%= material.subject_code %>)</dd>
+
+            <dt style="font-weight: 600; color: var(--color-text-muted);">Topic / Module:</dt>
+            <dd style="margin: 0; color: var(--color-text-main);"><%= material.topic %></dd>
+
+            <dt style="font-weight: 600; color: var(--color-text-muted);">Semester:</dt>
+            <dd style="margin: 0; color: var(--color-text-main);">Semester <%= material.semester %></dd>
+
+            <dt style="font-weight: 600; color: var(--color-text-muted);">Submitted By:</dt>
+            <dd style="margin: 0; color: var(--color-text-main);"><%= material.uploader_name || 'Academic contributor' %></dd>
+
+            <dt style="font-weight: 600; color: var(--color-text-muted);">Upload Date:</dt>
+            <dd style="margin: 0; color: var(--color-text-main);"><%= material.created_at %></dd>
+          </dl>
+        </div>
+
+        <div class="card-lift p-6">
+          <h2 class="card-title" style="font-size: var(--font-size-18); margin-bottom: var(--space-12);">
+            Description & Notes
+          </h2>
+          <% if (material.description) { %>
+            <p style="font-size: var(--font-size-16); color: var(--color-text-main); line-height: 1.6; white-space: pre-wrap;"><%= material.description %></p>
+          <% } else { %>
+            <p style="color: var(--color-text-muted); font-style: italic;">No additional notes provided for this submission.</p>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- Right Column: Sticky Download Panel -->
+      <aside class="lg:sticky lg:top-24">
+        <div class="card-lift p-6" style="box-shadow: var(--shadow-md);">
+          <h2 class="card-title" style="font-size: var(--font-size-18); margin-bottom: var(--space-16);">
+            File Information
+          </h2>
+
+          <div style="background-color: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-16); margin-bottom: var(--space-20);">
+            <div style="font-weight: 600; font-size: var(--font-size-14); word-break: break-all; margin-bottom: var(--space-8); color: var(--color-text-main);">
+              <%= material.original_filename %>
+            </div>
+            <div style="font-size: var(--font-size-12); color: var(--color-text-muted); display: flex; flex-direction: column; gap: 4px;">
+              <span><strong>Format:</strong> <%= (material.file_extension || '').toUpperCase() %> (<%= material.mime_type %>)</span>
+              <span><strong>File Size:</strong> <%= (material.file_size / (1024 * 1024)).toFixed(2) %> MB</span>
+            </div>
+          </div>
+
+          <% const detailExt = (material.file_extension || '').toLowerCase(); %>
+          <% if (material.status === 'approved' || (typeof user !== 'undefined' && user && (user.role === 'admin' || (user.role === 'teacher' && user.id === material.uploaded_by)))) { %>
+            <% if (['pdf', 'jpg', 'jpeg', 'png'].includes(detailExt)) { %>
+              <a href="/materials/<%= material.id %>/view" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-lg w-full min-h-[44px] px-4 text-base font-medium border border-wood/50 bg-white text-ink no-underline hover:bg-sand hover:text-ink hover:border-dusty hover:no-underline active:scale-[0.98] transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty focus-visible:ring-offset-2 mb-3">
+                <span>View resource</span>
+              </a>
+            <% } %>
+            <a href="/materials/<%= material.id %>/download" class="group/dl inline-flex items-center justify-center gap-2 rounded-lg w-full min-h-[44px] px-4 text-base font-medium bg-dusty text-white no-underline hover:bg-dusty-dark hover:text-white hover:no-underline active:scale-[0.98] transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty focus-visible:ring-offset-2 mb-3">
+              <span>Download resource</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 transition-transform duration-200 ease-out motion-safe:group-hover/dl:translate-y-0.5">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </a>
+          <% } else { %>
+            <div class="alert alert-warning" style="font-size: var(--font-size-12); margin-bottom: var(--space-12);">
+              This document is pending admin quality approval and cannot be downloaded by the general public yet.
+            </div>
+          <% } %>
+
+          <div style="font-size: var(--font-size-12); color: var(--color-text-muted); text-align: center;">
+            Downloads run through secure, authenticated routing.
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<%- include('../../partials/footer') %>

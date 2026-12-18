@@ -1,0 +1,201 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+
+<main class="py-10">
+  <div class="container max-w-6xl">
+    
+    <!-- Page heading and one plain sentence -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-8">
+      <div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight mb-2">Self-Assessment Quizzes</h1>
+        <p class="text-base text-bark max-w-2xl">Practice syllabus concepts and test your understanding with faculty-authored objective questions.</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="/my-attempts" class="btn-secondary text-sm">
+          My attempts
+        </a>
+        <% if (typeof user !== 'undefined' && user && user.role === 'teacher') { %>
+          <a href="/quizzes/create" class="btn-primary text-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Create quiz</span>
+          </a>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- Recent attempts list: only if user has attempts, linked to /my-attempts -->
+    <% if (typeof recentAttempts !== 'undefined' && recentAttempts.length > 0) { %>
+      <section class="card-lift p-5 bg-white shadow-card rounded-card border border-wood/30 mb-8" aria-label="Recent Quiz Attempts">
+        <div class="flex items-center justify-between mb-3 border-b border-wood/20 pb-2">
+          <div class="flex items-center gap-2">
+            <span class="chip">Recent Activity</span>
+            <h2 class="text-sm font-bold text-ink uppercase tracking-wider">Your Latest Attempts</h2>
+          </div>
+          <a href="/my-attempts" class="link-arrow text-xs font-semibold">View all attempts</a>
+        </div>
+        <div class="divide-y divide-wood/20">
+          <% recentAttempts.forEach(function (att) { 
+             const pct = Math.round((att.score / att.total_questions) * 100);
+          %>
+            <div class="py-2.5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-sm">
+              <div>
+                <span class="font-bold text-ink"><%= att.quiz_title %></span>
+                <span class="text-xs text-bark/80 ml-2">(<%= att.quiz_topic %> &bull; <%= att.subject_name %>)</span>
+              </div>
+              <div class="flex items-center gap-4 text-xs">
+                <span class="font-bold text-dusty-dark text-sm"><%= att.score %> / <%= att.total_questions %> (<%= pct %>%)</span>
+                <span class="text-bark"><%= att.completed_at %></span>
+                <a href="/quizzes/attempt/<%= att.id %>/results" class="link-arrow font-semibold">Review</a>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      </section>
+    <% } %>
+
+    <!-- For teachers: My quizzes strip with Edit and Delete actions on their own quizzes, and a Create quiz button -->
+    <% if (typeof user !== 'undefined' && user && user.role === 'teacher') { %>
+      <section class="card-lift p-5 bg-white shadow-card rounded-card border border-wood/30 mb-8" aria-label="My Authored Quizzes">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-3 border-b border-wood/20 pb-2">
+          <div>
+            <h2 class="text-base font-bold text-ink">My Quizzes</h2>
+            <p class="text-xs text-bark">Manage and edit question sets you published for students.</p>
+          </div>
+          <a href="/quizzes/create" class="btn-primary text-xs px-3.5 py-2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Create quiz</span>
+          </a>
+        </div>
+        <% if (typeof myQuizzes !== 'undefined' && myQuizzes.length > 0) { %>
+          <div class="divide-y divide-wood/20">
+            <% myQuizzes.forEach(function (mq) { %>
+              <div class="py-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                <div>
+                  <div class="font-bold text-ink text-sm"><%= mq.title %></div>
+                  <div class="text-xs text-bark">
+                    <%= mq.subject_name %> &bull; Sem <%= mq.semester %> &bull; <%= mq.topic %> &bull; <%= mq.question_count %> Questions
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <a href="/quizzes/<%= mq.id %>/edit" class="btn-secondary text-xs px-3 py-1">Edit</a>
+                  <form action="/quizzes/<%= mq.id %>/delete" method="POST" onsubmit="return confirm('Are you sure you want to delete this quiz?');" class="inline">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button type="submit" class="px-3 py-1 text-xs font-semibold rounded bg-sand/50 text-ink hover:bg-sand transition">Delete</button>
+                  </form>
+                  <a href="/quizzes/<%= mq.id %>/attempt" class="link-arrow text-xs font-semibold ml-2">Preview</a>
+                </div>
+              </div>
+            <% }); %>
+          </div>
+        <% } else { %>
+          <p class="text-xs text-bark py-2">You have not authored any quizzes yet. Click "Create quiz" to author your first assessment.</p>
+        <% } %>
+      </section>
+    <% } %>
+
+    <!-- Filter row: subject drop-down and semester drop-down, plus a Clear filters link -->
+    <div class="bg-white shadow-card rounded-card border border-wood/30 p-4 mb-8">
+      <form action="/quizzes" method="GET" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+        <div class="flex-1">
+          <select name="subject" class="field text-sm w-full" aria-label="Filter by subject" onchange="this.form.submit()">
+            <option value="">All subjects</option>
+            <% if (typeof subjects !== 'undefined') { %>
+              <% subjects.forEach(function (sub) { %>
+                <option value="<%= sub.id %>" <%= (typeof selectedSubject !== 'undefined' && selectedSubject === sub.id) ? 'selected' : '' %>>
+                  <%= sub.name %> (<%= sub.code %>)
+                </option>
+              <% }); %>
+            <% } %>
+          </select>
+        </div>
+        <div class="w-full sm:w-48">
+          <select name="semester" class="field text-sm w-full" aria-label="Filter by semester" onchange="this.form.submit()">
+            <option value="">All semesters</option>
+            <% for (let i = 1; i <= 8; i++) { %>
+              <option value="<%= i %>" <%= (typeof selectedSemester !== 'undefined' && selectedSemester === i) ? 'selected' : '' %>>
+                Semester <%= i %>
+              </option>
+            <% } %>
+          </select>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="submit" class="btn-primary text-xs px-4 py-2.5">
+            Filter
+          </button>
+          <% if (typeof selectedSubject !== 'undefined' && selectedSubject || typeof selectedSemester !== 'undefined' && selectedSemester) { %>
+            <a href="/quizzes" class="text-xs font-semibold text-bark hover:text-ink underline">
+              Clear filters
+            </a>
+          <% } %>
+        </div>
+      </form>
+    </div>
+
+    <!-- Grid of quiz cards using the hero quiz card style: tag, topic as title, question count, teacher, start quiz button -->
+    <% if (typeof quizzes !== 'undefined' && quizzes.length > 0) { %>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% quizzes.forEach(function (quiz) { %>
+          <div class="card-lift p-5 bg-white shadow-card rounded-card border border-wood/30 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="chip"><%= quiz.subject_name %></span>
+                <span class="text-xs font-bold text-dusty-dark">Sem <%= quiz.semester %></span>
+              </div>
+              <h3 class="card-title text-base font-bold text-ink mb-1">
+                <%= quiz.topic %>
+              </h3>
+              <p class="text-xs text-bark mb-3 line-clamp-2">
+                <%= quiz.title %>
+              </p>
+              <div class="text-xs text-bark/90 flex items-center justify-between py-2 border-t border-wood/20 mb-4">
+                <span><%= quiz.question_count %> Questions</span>
+                <span>By <%= quiz.creator_name || 'Faculty' %></span>
+              </div>
+            </div>
+
+            <a href="/quizzes/<%= quiz.id %>/attempt" class="btn-primary w-full text-xs py-2.5">
+              <span>Start quiz</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <!-- Empty state: simple SVG, plain message, and for teachers a Create quiz button -->
+      <div class="card-lift bg-white shadow-card p-12 text-center rounded-card border border-wood/30">
+        <div class="w-20 h-20 mx-auto mb-4 text-dusty">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" aria-hidden="true">
+            <rect x="18" y="14" width="44" height="52" rx="4" fill="#F7F3EE" stroke="#DCD1C7" stroke-width="2"/>
+            <rect x="26" y="24" width="28" height="4" rx="2" fill="#DCD1C7"/>
+            <rect x="26" y="32" width="22" height="4" rx="2" fill="#DCD1C7"/>
+            <rect x="26" y="40" width="25" height="4" rx="2" fill="#DCD1C7"/>
+            <circle cx="50" cy="52" r="14" fill="#616F84"/>
+            <path d="M46 52 L49 55 L55 49" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-ink mb-2">No quizzes available</h3>
+        <p class="text-sm text-bark max-w-md mx-auto mb-6">
+          There are currently no quizzes matching your selected criteria. Check back later or choose another filter.
+        </p>
+        <% if (typeof user !== 'undefined' && user && user.role === 'teacher') { %>
+          <a href="/quizzes/create" class="btn-primary">
+            Create quiz
+          </a>
+        <% } %>
+      </div>
+    <% } %>
+
+  </div>
+</main>
+
+<%- include('../../partials/footer') %>

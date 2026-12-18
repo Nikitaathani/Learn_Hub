@@ -1,0 +1,83 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+
+<main class="py-10">
+  <div class="container max-w-5xl">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+      <div>
+        <h1 class="text-3xl font-extrabold text-ink tracking-tight mb-1">My Quiz Attempts</h1>
+        <p class="text-bark text-sm">Review your historical assessment scores and self-test records.</p>
+      </div>
+      <a href="/quizzes" class="btn-secondary text-sm">
+        Back to all quizzes
+      </a>
+    </div>
+
+    <% if (typeof attempts !== 'undefined' && attempts.length > 0) { %>
+      <div class="card-lift bg-white shadow-card rounded-card border border-wood/30 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-paper border-b border-wood/30 text-xs uppercase font-bold text-bark tracking-wider">
+              <tr>
+                <th class="p-4">Quiz Title &amp; Topic</th>
+                <th class="p-4">Subject</th>
+                <th class="p-4 text-center">Semester</th>
+                <th class="p-4 text-center">Score</th>
+                <th class="p-4 text-center">Percentage</th>
+                <th class="p-4">Date Completed</th>
+                <th class="p-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-wood/20">
+              <% attempts.forEach(function (att) { 
+                const pct = Math.round((att.score / att.total_questions) * 100);
+              %>
+                <tr class="hover:bg-sand/30 transition duration-150">
+                  <td class="p-4">
+                    <div class="font-bold text-ink"><%= att.quiz_title %></div>
+                    <div class="text-xs text-bark/80"><%= att.quiz_topic %></div>
+                  </td>
+                  <td class="p-4">
+                    <span class="chip"><%= att.subject_name %></span>
+                  </td>
+                  <td class="p-4 text-center text-bark font-medium">
+                    Sem <%= att.semester %>
+                  </td>
+                  <td class="p-4 text-center font-bold text-ink">
+                    <%= att.score %> / <%= att.total_questions %>
+                  </td>
+                  <td class="p-4 text-center">
+                    <span class="font-bold <%= pct >= 50 ? 'text-dusty-dark' : 'text-bark' %>"><%= pct %>%</span>
+                  </td>
+                  <td class="p-4 text-bark text-xs">
+                    <%= att.completed_at %>
+                  </td>
+                  <td class="p-4 text-right">
+                    <a href="/quizzes/attempt/<%= att.id %>/results" class="link-arrow text-xs font-semibold">
+                      View result
+                    </a>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    <% } else { %>
+      <div class="card-lift bg-white shadow-card p-12 text-center rounded-card border border-wood/30">
+        <div class="w-16 h-16 mx-auto mb-4 text-dusty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 14 14"></polyline>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-ink mb-2">No quiz attempts recorded</h3>
+        <p class="text-sm text-bark max-w-md mx-auto mb-6">You have not completed any self-assessment quizzes yet. Test your knowledge by taking a quiz.</p>
+        <a href="/quizzes" class="btn-primary">Browse available quizzes</a>
+      </div>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../../partials/footer') %>

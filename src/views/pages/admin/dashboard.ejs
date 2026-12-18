@@ -1,0 +1,264 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+
+<main style="padding: var(--space-40) 0;">
+  <div class="container">
+    
+    <div style="margin-bottom: var(--space-32);">
+      <div style="display: inline-block; margin-bottom: var(--space-8);">
+        <span class="badge badge-info">Administrator Control Panel</span>
+      </div>
+      <h1 style="font-size: var(--font-size-32); margin-bottom: var(--space-8);">Curriculum &amp; User Administration</h1>
+      <p style="color: var(--color-text-muted); margin: 0;">Review pending uploads, inspect published materials, and manage user account activations.</p>
+    </div>
+
+    <% if (typeof success !== 'undefined' && success) { %>
+      <div class="alert alert-success">
+        <div class="alert-content"><span><%= success %></span></div>
+      </div>
+    <% } %>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="alert alert-error">
+        <div class="alert-content"><span><%= error %></span></div>
+      </div>
+    <% } %>
+
+    <!-- Tab Navigation with Counts from Database -->
+    <% const activeTab = typeof currentTab !== 'undefined' ? currentTab : 'pending'; %>
+    <div style="display: flex; gap: var(--space-8); border-bottom: 2px solid var(--color-border); margin-bottom: var(--space-24);">
+      <a href="/admin?tab=pending" class="btn" style="box-shadow: none; border-radius: 4px 4px 0 0; margin-bottom: -2px; <%= activeTab === 'pending' ? 'background-color: var(--color-surface); border: 2px solid var(--color-border); border-bottom-color: var(--color-surface); font-weight: 700; color: var(--color-primary);' : 'background: none; color: var(--color-text-muted);' %>">
+        Pending Review Queue (<%= typeof pendingCount !== 'undefined' ? pendingCount : 0 %>)
+      </a>
+      <a href="/admin?tab=all" class="btn" style="box-shadow: none; border-radius: 4px 4px 0 0; margin-bottom: -2px; <%= activeTab === 'all' ? 'background-color: var(--color-surface); border: 2px solid var(--color-border); border-bottom-color: var(--color-surface); font-weight: 700; color: var(--color-primary);' : 'background: none; color: var(--color-text-muted);' %>">
+        All Content (<%= typeof allMaterialsCount !== 'undefined' ? allMaterialsCount : 0 %>)
+      </a>
+      <a href="/admin?tab=users" class="btn" style="box-shadow: none; border-radius: 4px 4px 0 0; margin-bottom: -2px; <%= activeTab === 'users' ? 'background-color: var(--color-surface); border: 2px solid var(--color-border); border-bottom-color: var(--color-surface); font-weight: 700; color: var(--color-primary);' : 'background: none; color: var(--color-text-muted);' %>">
+        Users Management (<%= typeof usersCount !== 'undefined' ? usersCount : 0 %>)
+      </a>
+    </div>
+
+    <!-- TAB 1: PENDING QUEUE -->
+    <% if (activeTab === 'pending') { %>
+      <% if (typeof pendingMaterials !== 'undefined' && pendingMaterials.length > 0) { %>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Submitted</th>
+                <th>Resource Title &amp; Topic</th>
+                <th>Subject &amp; Sem</th>
+                <th>Contributor</th>
+                <th style="min-width: 280px;">Review Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% pendingMaterials.forEach(function (item) { %>
+                <tr class="table-row-hover">
+                  <td style="font-size: var(--font-size-12); color: var(--color-text-muted); white-space: nowrap;">
+                    <%= item.created_at %>
+                  </td>
+                  <td>
+                    <a href="/materials/<%= item.id %>" style="font-weight: 700; color: var(--color-text);">
+                      <%= item.title %>
+                    </a>
+                    <div style="font-size: var(--font-size-12); color: var(--color-text-muted);">
+                      Topic: <%= item.topic %> &bull; File: <%= item.original_filename %> (<%= (item.file_extension || '').toUpperCase() %>)
+                    </div>
+                  </td>
+                  <td style="white-space: nowrap;">
+                    <div><%= item.subject_name %></div>
+                    <span class="badge badge-info">Semester <%= item.semester %></span>
+                  </td>
+                  <td style="font-size: var(--font-size-12);">
+                    <%= item.uploader_name %><br>
+                    <span style="color: var(--color-text-muted);"><%= item.uploader_email %></span>
+                  </td>
+                  <td>
+                    <div style="display: flex; gap: var(--space-8); margin-bottom: var(--space-8); flex-wrap: wrap;">
+                      <a href="/materials/<%= item.id %>" class="btn btn-secondary btn-sm admin-action-btn">Inspect</a>
+                      
+                      <!-- Approve Form -->
+                      <form action="/admin/materials/<%= item.id %>/approve" method="POST" style="display: inline; margin: 0;">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <button type="submit" class="btn btn-primary btn-sm admin-action-btn">Approve</button>
+                      </form>
+                    </div>
+
+                    <!-- Declarative Reject Details Box -->
+                    <details class="reject-box" style="margin-top: 6px;">
+                      <summary class="btn btn-danger btn-sm admin-action-btn" style="display: inline-flex; cursor: pointer;">Reject...</summary>
+                      <div style="background-color: var(--color-bg); border: 1px solid var(--color-border); padding: 12px; border-radius: var(--radius); margin-top: 6px;">
+                        <form action="/admin/materials/<%= item.id %>/reject" method="POST">
+                          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                          <label for="rejection-<%= item.id %>" class="form-label" style="font-size: 12px;">Rejection reason <span class="required">*</span></label>
+                          <textarea
+                            id="rejection-<%= item.id %>"
+                            name="rejection_reason"
+                            class="form-control"
+                            rows="2"
+                            placeholder="Provide constructive feedback for the uploader..."
+                            required
+                            style="margin-bottom: 8px; min-height: 60px;"
+                          ></textarea>
+                          <button type="submit" class="btn btn-danger btn-sm">Confirm rejection</button>
+                        </form>
+                      </div>
+                    </details>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <div class="empty-state">
+          <h3 class="empty-state-title">Pending queue is empty</h3>
+          <p class="empty-state-text">There are no study materials awaiting administrative quality review.</p>
+        </div>
+      <% } %>
+    <% } %>
+
+    <!-- TAB 2: ALL CONTENT -->
+    <% if (activeTab === 'all') { %>
+      <% if (typeof allMaterials !== 'undefined' && allMaterials.length > 0) { %>
+        <!-- Status Filter Dropdown -->
+        <div style="display: flex; justify-content: flex-end; align-items: center; gap: var(--space-8); margin-bottom: var(--space-16);">
+          <label for="statusFilter" class="form-label" style="margin: 0; font-size: 13px;">Filter by status:</label>
+          <select id="statusFilter" class="form-control field" style="width: auto; min-height: 38px; padding: 6px 12px;">
+            <option value="all">All statuses</option>
+            <option value="approved">Approved only</option>
+            <option value="pending">Pending only</option>
+            <option value="rejected">Rejected only</option>
+          </select>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table" id="allContentTable">
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Resource Title</th>
+                <th>Subject</th>
+                <th>Semester</th>
+                <th>Contributor</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% allMaterials.forEach(function (item) { %>
+                <tr class="table-row-hover" data-status="<%= item.status %>">
+                  <td>
+                    <% if (item.status === 'approved') { %>
+                      <span class="badge badge-approved">Approved</span>
+                    <% } else if (item.status === 'pending') { %>
+                      <span class="badge badge-pending">Pending</span>
+                    <% } else if (item.status === 'rejected') { %>
+                      <span class="badge badge-rejected">Rejected</span>
+                    <% } %>
+                  </td>
+                  <td>
+                    <a href="/materials/<%= item.id %>" style="font-weight: 700; color: var(--color-text);">
+                      <%= item.title %>
+                    </a>
+                    <div style="font-size: var(--font-size-12); color: var(--color-text-muted);">
+                      Topic: <%= item.topic %> &bull; <%= item.original_filename %>
+                    </div>
+                  </td>
+                  <td><%= item.subject_name %></td>
+                  <td>Semester <%= item.semester %></td>
+                  <td style="font-size: var(--font-size-12);"><%= item.uploader_name %></td>
+                  <td>
+                    <div style="display: flex; gap: var(--space-8);">
+                      <a href="/admin/materials/<%= item.id %>/edit" class="btn btn-secondary btn-sm admin-action-btn">Edit</a>
+                      <form action="/admin/materials/<%= item.id %>/delete" method="POST" style="display: inline;" data-confirm="Permanently delete this material and its file?">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <button type="submit" class="btn btn-danger btn-sm admin-action-btn">Delete</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <div class="empty-state">
+          <h3 class="empty-state-title">No content uploaded yet</h3>
+          <p class="empty-state-text">No curriculum documents exist in the database.</p>
+        </div>
+      <% } %>
+    <% } %>
+
+    <!-- TAB 3: USERS MANAGEMENT -->
+    <% if (activeTab === 'users') { %>
+      <% if (typeof usersList !== 'undefined' && usersList.length > 0) { %>
+        <!-- Role Filter Dropdown -->
+        <div style="display: flex; justify-content: flex-end; align-items: center; gap: var(--space-8); margin-bottom: var(--space-16);">
+          <label for="roleFilter" class="form-label" style="margin: 0; font-size: 13px;">Filter by role:</label>
+          <select id="roleFilter" class="form-control field" style="width: auto; min-height: 38px; padding: 6px 12px;">
+            <option value="all">All roles</option>
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table" id="usersTable">
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>User Full Name</th>
+                <th>Email Address</th>
+                <th>Role</th>
+                <th>Registered Date</th>
+                <th>Account Control</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% usersList.forEach(function (u) { %>
+                <tr class="table-row-hover" data-role="<%= u.role %>">
+                  <td>
+                    <% if (u.is_active === 1) { %>
+                      <span class="badge badge-approved">Active</span>
+                    <% } else { %>
+                      <span class="badge badge-rejected">Deactivated</span>
+                    <% } %>
+                  </td>
+                  <td style="font-weight: 600;"><%= u.name %></td>
+                  <td style="font-size: var(--font-size-14);"><%= u.email %></td>
+                  <td>
+                    <span class="badge badge-neutral"><%= u.role.toUpperCase() %></span>
+                  </td>
+                  <td style="font-size: var(--font-size-12); color: var(--color-text-muted);"><%= u.created_at %></td>
+                  <td>
+                    <% if (u.role !== 'admin') { %>
+                      <form action="/admin/users/<%= u.id %>/toggle-status" method="POST" style="display: inline;">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <button type="submit" class="btn <%= u.is_active === 1 ? 'btn-danger' : 'btn-primary' %> btn-sm admin-action-btn">
+                          <%= u.is_active === 1 ? 'Deactivate account' : 'Activate account' %>
+                        </button>
+                      </form>
+                    <% } else { %>
+                      <span style="font-size: var(--font-size-12); color: var(--color-text-muted);">Protected admin</span>
+                    <% } %>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <div class="empty-state">
+          <h3 class="empty-state-title">No registered users found</h3>
+          <p class="empty-state-text">There are currently no student or teacher accounts.</p>
+        </div>
+      <% } %>
+    <% } %>
+
+  </div>
+</main>
+
+<script src="/js/admin.js"></script>
+<%- include('../../partials/footer') %>

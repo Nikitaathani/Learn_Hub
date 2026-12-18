@@ -1,0 +1,36 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+
+<main style="padding: var(--space-64) 0;">
+  <div class="container">
+    <div style="max-width: 580px; margin: 0 auto; text-align: center;">
+      <div class="card" style="padding: var(--space-48) var(--space-24);">
+        
+        <!-- Flat SVG Illustration for 404 -->
+        <div style="display: flex; justify-content: center; margin-bottom: var(--space-20);">
+          <svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <rect x="25" y="15" width="70" height="90" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+            <line x1="38" y1="35" x2="82" y2="35" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+            <line x1="38" y1="47" x2="70" y2="47" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+            <text x="60" y="76" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#0f172a" text-anchor="middle">404</text>
+            <circle cx="85" cy="85" r="16" fill="#ffffff" stroke="#0d9488" stroke-width="3"/>
+            <line x1="97" y1="97" x2="108" y2="108" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <span class="badge badge-neutral" style="margin-bottom: var(--space-12);">Error 404</span>
+        <h1 style="font-size: var(--font-size-24); margin-bottom: var(--space-12);">Page not found</h1>
+        <p style="color: var(--color-text-muted); margin-bottom: var(--space-24); font-size: var(--font-size-16);">
+          The academic resource, syllabus note, or page you requested does not exist or may have been relocated.
+        </p>
+
+        <div style="display: flex; gap: var(--space-12); justify-content: center; flex-wrap: wrap;">
+          <a href="/" class="btn btn-primary">Return to home</a>
+          <a href="/browse" class="btn btn-secondary">Browse catalog</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('../../partials/footer') %>

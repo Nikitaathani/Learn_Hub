@@ -1,0 +1,459 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main>
+  <!-- Section 1: Hero (Background #F7F3EE) -->
+  <section class="section-bg" style="border-bottom: 1px solid var(--color-border); padding: 56px 0;">
+    <div class="container">
+      <div class="hero-grid grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <h1 class="hero-headline text-ink mb-6">
+            Find, share and download study notes, question papers and assignments <span class="accent-italic">for your semester</span>.
+          </h1>
+          <p class="text-base sm:text-lg text-bark mb-8 max-w-2xl leading-relaxed">
+            Centralized academic resource repository and objective assessments for <%= departmentName %>, <%= institutionName %>.
+          </p>
+          <div class="hero-actions flex items-center gap-4 flex-wrap">
+            <a href="/browse" class="hero-btn-browse">
+              <span>Browse materials</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <% if (typeof user !== 'undefined' && user && (user.role === 'teacher' || user.role === 'admin')) { %>
+              <a href="/upload" class="hero-btn-upload">
+                Upload a file
+              </a>
+            <% } else { %>
+              <a href="/quizzes" class="hero-btn-upload">
+                Explore quizzes
+              </a>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- Hero Right: Flat SVG Illustration in Theme Colors (Shapes only, no text, no numbers) -->
+        <div class="w-full flex items-center justify-center py-4">
+          <div class="float-slow w-full max-w-md">
+            <svg width="420" height="340" viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" aria-hidden="true">
+              <!-- Base shadow plate -->
+              <rect x="50" y="275" width="320" height="20" rx="10" fill="#DCD1C7" opacity="0.6"/>
+              
+              <!-- Folder Back Cover -->
+              <path d="M45 105 C45 97 51 91 59 91 L145 91 L172 116 L355 116 C363 116 369 122 369 130 L369 265 C369 273 363 279 355 279 L59 279 C51 279 45 273 45 265 Z" fill="#685C54"/>
+              
+              <!-- Stacked Sheet 1 (backmost paper sheet) -->
+              <rect x="85" y="55" width="225" height="195" rx="8" fill="#F7F3EE" stroke="#DCD1C7" stroke-width="2"/>
+              <rect x="105" y="75" width="120" height="8" rx="4" fill="#DCD1C7"/>
+              <rect x="105" y="95" width="180" height="6" rx="3" fill="#DCD1C7"/>
+              <rect x="105" y="111" width="150" height="6" rx="3" fill="#DCD1C7"/>
+              <rect x="105" y="127" width="170" height="6" rx="3" fill="#DCD1C7"/>
+
+              <!-- Stacked Sheet 2 (middle sheet) -->
+              <rect x="102" y="70" width="225" height="195" rx="8" fill="#FFFFFF" stroke="#DCD1C7" stroke-width="2"/>
+              <rect x="122" y="90" width="140" height="8" rx="4" fill="#917E71"/>
+              <rect x="122" y="110" width="180" height="6" rx="3" fill="#DCD1C7"/>
+              <rect x="122" y="126" width="160" height="6" rx="3" fill="#DCD1C7"/>
+              <rect x="122" y="142" width="175" height="6" rx="3" fill="#DCD1C7"/>
+
+              <!-- Bookmark hanging over sheet 2 -->
+              <path d="M280 70 L280 142 L295 130 L310 142 L310 70 Z" fill="#616F84"/>
+
+              <!-- Stacked Sheet 3 (front sheet) -->
+              <rect x="118" y="85" width="225" height="195" rx="8" fill="#F7F3EE" stroke="#917E71" stroke-width="2"/>
+              <rect x="138" y="105" width="130" height="10" rx="5" fill="#616F84"/>
+              <rect x="138" y="127" width="180" height="6" rx="3" fill="#DCD1C7"/>
+              <rect x="138" y="143" width="170" height="6" rx="3" fill="#DCD1C7"/>
+              <rect x="138" y="159" width="150" height="6" rx="3" fill="#DCD1C7"/>
+              <rect x="138" y="175" width="175" height="6" rx="3" fill="#DCD1C7"/>
+
+              <!-- Folder Front Pocket / Flap -->
+              <path d="M35 155 C35 147 41 141 49 141 L175 141 L202 166 L375 166 C383 166 389 172 389 180 L389 272 C389 280 383 286 375 286 L49 286 C41 286 35 280 35 272 Z" fill="#4F5B6D"/>
+
+              <!-- Folder Front Pocket Accent Band -->
+              <rect x="35" y="215" width="354" height="10" fill="#616F84"/>
+            </svg>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Optional Stats Strip: Real Database Counts Only (Hidden if every count is 0) -->
+  <% if (typeof stats !== 'undefined' && (stats.materials > 0 || stats.subjects > 0 || stats.quizzes > 0)) { %>
+    <section class="border-b border-wood/30 bg-white py-8">
+      <div class="container">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="card-lift p-6 text-center">
+            <div class="text-3xl font-extrabold text-dusty-dark mb-1"><%= stats.materials %></div>
+            <div class="text-xs uppercase font-bold tracking-wider text-bark">Approved Study Materials</div>
+          </div>
+          <div class="card-lift p-6 text-center">
+            <div class="text-3xl font-extrabold text-dusty-dark mb-1"><%= stats.subjects %></div>
+            <div class="text-xs uppercase font-bold tracking-wider text-bark">Curriculum Subjects</div>
+          </div>
+          <div class="card-lift p-6 text-center">
+            <div class="text-3xl font-extrabold text-dusty-dark mb-1"><%= stats.quizzes %></div>
+            <div class="text-xs uppercase font-bold tracking-wider text-bark">Active Quizzes</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  <% } %>
+
+  <!-- Section 2: Search Card on Home (Background #FFFFFF) -->
+  <section class="section-white border-b border-wood/30 py-10">
+    <div class="container">
+      <div class="card-lift bg-white shadow-card p-6 rounded-card border border-wood/40 reveal" style="--i:0;">
+        <form action="/materials/search" method="GET" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center" role="search">
+          <div class="md:col-span-4">
+            <select name="subject" class="field" aria-label="Filter by subject">
+              <option value="">All subjects</option>
+              <% if (typeof subjects !== 'undefined' && subjects.length > 0) { %>
+                <% subjects.forEach(function (sub) { %>
+                  <option value="<%= sub.id %>"><%= sub.name %> (<%= sub.code %>)</option>
+                <% }); %>
+              <% } %>
+            </select>
+          </div>
+          <div class="md:col-span-6">
+            <input type="search" name="q" class="field" placeholder="Search notes, previous question papers, topics..." aria-label="Search resources">
+          </div>
+          <div class="md:col-span-2">
+            <button type="submit" class="btn-primary w-full">
+              Search
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Browse by Semester (Background #DCD1C7) -->
+  <section class="section-surface-alt border-b border-wood/30 py-16">
+    <div class="container">
+      <div class="text-center mb-10 reveal" style="--i:0;">
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink mb-2">Browse by semester</h2>
+        <p class="text-bark mx-auto max-w-xl">Select your current semester to view curated curriculum materials.</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
+        <% for (let sem = 1; sem <= 8; sem++) { %>
+          <a href="/browse?semester=<%= sem %>" class="tile-wipe text-center reveal" style="--i:<%= (sem % 6) %>;" aria-label="Browse Semester <%= sem %> materials">
+            <span class="tile-num block"><%= sem %></span>
+            <span class="text-xs font-bold block mt-1 uppercase tracking-wider">Sem <%= sem %></span>
+          </a>
+        <% } %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: What You Can Do (Background #FFFFFF) -->
+  <section class="section-white border-b border-wood/30 py-16">
+    <div class="container">
+      <div class="text-center mb-10 reveal" style="--i:0;">
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink mb-2">What you can do</h2>
+        <p class="text-bark mx-auto max-w-xl">Centralized tools built for undergraduate learning and faculty resource sharing.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="card-lift p-6 flex flex-col justify-between reveal" style="--i:1;">
+          <div>
+            <div class="icon-tile mb-4" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <h3 class="card-title text-xl font-bold mb-2">Browse and download</h3>
+            <p class="text-sm text-bark leading-relaxed mb-4">
+              Access lecture notes, past exam papers, and syllabus assignments organized by semester and subject.
+            </p>
+          </div>
+          <div>
+            <a href="/browse" class="link-arrow">
+              <span>Browse catalog</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="card-lift p-6 flex flex-col justify-between reveal" style="--i:2;">
+          <% if (typeof user !== 'undefined' && user && (user.role === 'teacher' || user.role === 'admin')) { %>
+            <div>
+              <div class="icon-tile mb-4" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <h3 class="card-title text-xl font-bold mb-2">Upload materials</h3>
+              <p class="text-sm text-bark leading-relaxed mb-4">
+                Share course notes and question papers with your department. Teacher uploads are reviewed by administrators before publishing.
+              </p>
+            </div>
+            <div>
+              <a href="/upload" class="link-arrow">
+                <span>Submit material</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          <% } else { %>
+            <div>
+              <div class="icon-tile mb-4" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+              <h3 class="card-title text-xl font-bold mb-2">Search approved resources</h3>
+              <p class="text-sm text-bark leading-relaxed mb-4">
+                Quickly search verified lecture notes, past exam question papers, and assignments by topic, subject, or semester.
+              </p>
+            </div>
+            <div>
+              <a href="/materials/search" class="link-arrow">
+                <span>Search catalog</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          <% } %>
+        </div>
+
+        <div class="card-lift p-6 flex flex-col justify-between reveal" style="--i:3;">
+          <div>
+            <div class="icon-tile mb-4" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <h3 class="card-title text-xl font-bold mb-2">Take quizzes</h3>
+            <p class="text-sm text-bark leading-relaxed mb-4">
+              Assess your subject mastery with faculty-authored objective quizzes and immediate automated scoring.
+            </p>
+          </div>
+          <div>
+            <a href="/quizzes" class="link-arrow">
+              <span>Explore quizzes</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: How It Works (Background #FFFFFF) -->
+  <section class="section-white border-b border-wood/30 py-16">
+    <div class="container">
+      <div class="text-center mb-10 reveal" style="--i:0;">
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink mb-2">How it works</h2>
+        <p class="text-bark mx-auto max-w-xl">A three-step workflow ensuring syllabus alignment and verified quality.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+        <div class="card-lift p-6 relative reveal" style="--i:1;">
+          <div class="step-badge mb-4">1</div>
+          <h3 class="card-title text-xl font-bold mb-2">1. Find</h3>
+          <p class="text-sm text-bark leading-relaxed">
+            Search notes, past question papers, and lab manuals organized by course subject and semester.
+          </p>
+        </div>
+
+        <div class="card-lift p-6 relative reveal" style="--i:2;">
+          <div class="step-badge mb-4">2</div>
+          <h3 class="card-title text-xl font-bold mb-2">2. Faculty upload and review</h3>
+          <p class="text-sm text-bark leading-relaxed">
+            Teachers submit study resources for approval. Department administrators review submissions for syllabus relevance before publishing to students.
+          </p>
+        </div>
+
+        <div class="card-lift p-6 relative reveal" style="--i:3;">
+          <div class="step-badge mb-4">3</div>
+          <h3 class="card-title text-xl font-bold mb-2">3. Test yourself</h3>
+          <p class="text-sm text-bark leading-relaxed">
+            Attempt objective topic quizzes authored by faculty, receive immediate scores, and track your progress.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Course Subjects (Background #DCD1C7) -->
+  <section class="section-surface-alt border-b border-wood/30 py-16">
+    <div class="container">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-4 reveal" style="--i:0;">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink mb-1">Course subjects</h2>
+          <p class="text-bark">Curriculum subjects offered across semesters in the department.</p>
+        </div>
+        <a href="/browse" class="btn-secondary text-sm">View full catalog</a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <% if (typeof subjects !== 'undefined' && subjects.length > 0) { %>
+          <% subjects.forEach(function (sub, idx) { %>
+            <a href="/browse?subject=<%= sub.id %>" class="card-lift p-4 flex items-center gap-4 reveal" style="--i:<%= (idx % 6) %>;">
+              <div class="icon-tile flex-shrink-0" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="card-title text-base font-bold truncate"><%= sub.name %></div>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="chip"><%= sub.code %></span>
+                  <% if (sub.material_count && sub.material_count > 0) { %>
+                    <span class="text-xs text-bark font-medium"><%= sub.material_count %> <%= sub.material_count === 1 ? 'material' : 'materials' %></span>
+                  <% } %>
+                </div>
+              </div>
+            </a>
+          <% }); %>
+        <% } else { %>
+          <p class="text-bark">No subjects found in the database catalog.</p>
+        <% } %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 8: FAQ (Background #FFFFFF) -->
+  <section class="section-white border-b border-wood/30 py-16">
+    <div class="container max-w-4xl">
+      <div class="text-center mb-10 reveal" style="--i:0;">
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink mb-2">Frequently asked questions</h2>
+        <p class="text-bark mx-auto max-w-xl">Clear policies on uploading, verification, and assessments.</p>
+      </div>
+
+      <div class="space-y-4">
+        <details class="card-lift p-5 reveal" style="--i:1;">
+          <summary class="font-bold text-ink cursor-pointer focus:outline-none">Who can upload materials?</summary>
+          <div class="mt-3 text-sm text-bark leading-relaxed">
+            Only teachers and administrators can upload study materials. Teacher uploads are reviewed and approved by administrators before they become visible to students, while administrator uploads are published immediately. Students can browse, search, view, and download approved materials.
+          </div>
+        </details>
+
+        <% if (typeof user !== 'undefined' && user && (user.role === 'teacher' || user.role === 'admin')) { %>
+          <details class="card-lift p-5 reveal" style="--i:2;">
+            <summary class="font-bold text-ink cursor-pointer focus:outline-none">What file formats are accepted?</summary>
+            <div class="mt-3 text-sm text-bark leading-relaxed">
+              LearnHub accepts <%= (typeof acceptedFileTypeGroups !== 'undefined' && acceptedFileTypeGroups.length) ? acceptedFileTypeGroups.map(g => g.label).join(', ') : 'PDF, DOC & DOCX, PPT & PPTX, JPG & JPEG, PNG, MP4' %>.
+            </div>
+          </details>
+
+          <details class="card-lift p-5 reveal" style="--i:3;">
+            <summary class="font-bold text-ink cursor-pointer focus:outline-none">Why are uploaded materials marked pending?</summary>
+            <div class="mt-3 text-sm text-bark leading-relaxed">
+              All teacher submissions are reviewed by department administrators to verify syllabus relevance, accuracy, and file integrity before appearing publicly.
+            </div>
+          </details>
+
+          <details class="card-lift p-5 reveal" style="--i:4;">
+            <summary class="font-bold text-ink cursor-pointer focus:outline-none">What is the maximum file size limit?</summary>
+            <div class="mt-3 text-sm text-bark leading-relaxed">
+              The maximum upload size is <%= typeof maxFileSizeMb !== 'undefined' ? maxFileSizeMb : 500 %> MB per file. Files exceeding this threshold are blocked during upload validation.
+            </div>
+          </details>
+        <% } else { %>
+          <details class="card-lift p-5 reveal" style="--i:2;">
+            <summary class="font-bold text-ink cursor-pointer focus:outline-none">How do I view or download study materials?</summary>
+            <div class="mt-3 text-sm text-bark leading-relaxed">
+              Sign in and open Browse or Search to filter by semester or subject. PDFs and images offer a View button that opens inline in a new browser tab, plus a Download button to save a copy locally.
+            </div>
+          </details>
+
+          <details class="card-lift p-5 reveal" style="--i:3;">
+            <summary class="font-bold text-ink cursor-pointer focus:outline-none">Why do some resources show only Download instead of View?</summary>
+            <div class="mt-3 text-sm text-bark leading-relaxed">
+              Document formats such as Word (.docx) or slide decks (.pptx) cannot render natively in a secure browser tab, so only Download is shown for those files.
+            </div>
+          </details>
+        <% } %>
+
+        <details class="card-lift p-5 reveal" style="--i:5;">
+          <summary class="font-bold text-ink cursor-pointer focus:outline-none">Who can create quizzes?</summary>
+          <div class="mt-3 text-sm text-bark leading-relaxed">
+            Teachers can create and manage topic-wise objective quizzes with automated scoring. Students can attempt any available quiz.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- About This Project Section (Background #F7F3EE) -->
+  <section class="section-bg border-b border-wood/30 py-16">
+    <div class="container max-w-3xl">
+      <div class="card-lift p-8 reveal" style="--i:0;">
+        <h2 class="text-2xl font-bold text-ink mb-4">About this project</h2>
+        
+        <p class="text-base text-ink mb-3 leading-relaxed">
+          LearnHub was built by a four-member student team from the <%= departmentName %> (<%= departmentShort %>) at <%= institutionName %>, <%= institutionCity %>. The project is developed for a Web Technology Lab review.
+        </p>
+
+        <p class="text-base text-bark mb-3 leading-relaxed">
+          The platform provides a centralized repository for semester lecture notes, previous question papers, and assignments, combined with faculty moderation for academic quality and topic-wise quizzes for self-assessment.
+        </p>
+
+        <p class="text-sm text-bark mb-4 leading-relaxed">
+          It supports United Nations Sustainable Development Goal 4 (Quality Education), focusing on Target 4.3 (equal access to affordable technical education), Target 4.4 (relevant technical and vocational skills), and Target 4.5 (eliminating disparities in education).
+        </p>
+
+        <div class="p-4 bg-paper rounded border border-wood/40 text-xs text-bark">
+          <strong>Disclaimer:</strong> LearnHub is an independent student academic project. It is not an official website, service, or publication of <%= institutionName %>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 9: Closing Band (Background #685C54) -->
+  <section class="bg-bark text-white py-14">
+    <div class="container text-center max-w-3xl">
+      <h3 class="text-2xl sm:text-3xl font-bold text-white mb-6">
+        <% if (typeof user !== 'undefined' && user && (user.role === 'teacher' || user.role === 'admin')) { %>
+          Start sharing and accessing verified department study materials today.
+        <% } else { %>
+          Access verified department study materials and quizzes today.
+        <% } %>
+      </h3>
+      <div>
+        <% if (typeof user !== 'undefined' && user) { %>
+          <a href="/browse" class="btn-primary text-base px-8 py-3.5">
+            <span>Browse materials</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        <% } else { %>
+          <a href="/auth/register" class="btn-primary text-base px-8 py-3.5">
+            <span>Create an account</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        <% } %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

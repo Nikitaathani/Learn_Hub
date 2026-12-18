@@ -1,0 +1,252 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+
+<main class="auth-page-wrapper">
+  <div class="auth-card-centered register-card">
+
+    <div>
+      <h1 class="auth-card-title">Create your account</h1>
+      <p class="auth-card-subtitle">
+        Register with your official KLE Tech university email.
+      </p>
+    </div>
+
+    <!-- Summary Alert Banner -->
+    <% const hasServerError = typeof error !== 'undefined' && error; %>
+    <div id="registerAlertSummary" class="alert alert-error" role="alert" tabindex="-1" style="<%= hasServerError ? 'display: flex;' : 'display: none;' %> margin-bottom: 20px;">
+      <div class="alert-content">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="registerAlertMessage"><%= hasServerError ? error : '' %></span>
+      </div>
+    </div>
+
+    <form id="registerForm" action="/auth/register" method="POST" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <!-- 1. Name & Role side-by-side on desktop, stacked on mobile -->
+      <div class="register-row">
+        <div class="auth-form-group" style="margin-bottom: 0;">
+          <label for="name" class="form-label">Full name <span class="required">*</span></label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            class="form-control field auth-input-tall"
+            placeholder="Alex Morgan"
+            value="<%= typeof values !== 'undefined' && values.name ? values.name : '' %>"
+            autocomplete="name"
+            required
+            aria-required="true"
+            aria-describedby="name-hint name-error"
+            aria-invalid="<%= (typeof errors !== 'undefined' && errors.name) ? 'true' : 'false' %>"
+          >
+          <span id="name-error" class="field-error" role="alert" style="<%= (typeof errors !== 'undefined' && errors.name) ? 'display: block;' : 'display: none;' %>">
+            <%= (typeof errors !== 'undefined' && errors.name) ? errors.name : '' %>
+          </span>
+        </div>
+
+        <div class="auth-form-group" style="margin-bottom: 0;">
+          <label for="role" class="form-label">Role <span class="required">*</span></label>
+          <select
+            id="role"
+            name="role"
+            class="form-control field auth-input-tall"
+            required
+            aria-required="true"
+            aria-describedby="role-error"
+            aria-invalid="<%= (typeof errors !== 'undefined' && errors.role) ? 'true' : 'false' %>"
+          >
+            <option value="">Select your role...</option>
+            <option value="student" <%= (typeof values !== 'undefined' && values.role === 'student') ? 'selected' : '' %>>Student</option>
+            <option value="teacher" <%= (typeof values !== 'undefined' && values.role === 'teacher') ? 'selected' : '' %>>Teacher</option>
+            <% if (typeof hasAdminCode !== 'undefined' && hasAdminCode) { %>
+              <option value="admin" <%= (typeof values !== 'undefined' && values.role === 'admin') ? 'selected' : '' %>>Admin</option>
+            <% } %>
+          </select>
+          <span id="role-error" class="field-error" role="alert" style="<%= (typeof errors !== 'undefined' && errors.role) ? 'display: block;' : 'display: none;' %>">
+            <%= (typeof errors !== 'undefined' && errors.role) ? errors.role : '' %>
+          </span>
+        </div>
+      </div>
+
+      <!-- Admin Access Code (Shown only when Admin is selected) -->
+      <div class="auth-form-group" id="adminCodeGroup" style="<%= (typeof values !== 'undefined' && values.role === 'admin') ? 'display: block;' : 'display: none;' %>">
+        <label for="admin_code" class="form-label">Admin access code <span class="required">*</span></label>
+        <div class="password-toggle-wrapper">
+          <input
+            type="password"
+            id="admin_code"
+            name="admin_code"
+            class="form-control field auth-input-tall"
+            placeholder="Enter departmental admin access code"
+            autocomplete="off"
+            aria-describedby="admin_code-hint admin_code-error"
+            aria-invalid="<%= (typeof errors !== 'undefined' && errors.admin_code) ? 'true' : 'false' %>"
+            style="padding-right: 65px;"
+          >
+          <button type="button" class="password-toggle-btn" data-target="admin_code" aria-label="Toggle admin access code visibility">Show</button>
+        </div>
+        <div id="admin_code-hint" class="form-hint" style="margin-top: 6px;">Required for administrator accounts. Kept confidential by department chairs.</div>
+        <span id="admin_code-error" class="field-error" role="alert" style="<%= (typeof errors !== 'undefined' && errors.admin_code) ? 'display: block;' : 'display: none;' %>">
+          <%= (typeof errors !== 'undefined' && errors.admin_code) ? errors.admin_code : '' %>
+        </span>
+      </div>
+
+      <!-- 2. College email -->
+      <div class="auth-form-group">
+        <label for="email" class="form-label">College email <span class="required">*</span></label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="form-control field auth-input-tall"
+          placeholder="name@kletech.ac.in"
+          value="<%= typeof values !== 'undefined' && values.email ? values.email : '' %>"
+          autocomplete="email"
+          required
+          aria-required="true"
+          aria-describedby="email-hint email-error"
+          aria-invalid="<%= (typeof errors !== 'undefined' && errors.email) ? 'true' : 'false' %>"
+        >
+        <div id="email-hint" class="form-hint" style="margin-top: 6px; font-size: 13px; color: var(--color-text-muted);">
+          Use your college email if you have one (@kletech.ac.in).
+        </div>
+        <span id="email-error" class="field-error" role="alert" style="<%= (typeof errors !== 'undefined' && errors.email) ? 'display: block;' : 'display: none;' %>">
+          <%= (typeof errors !== 'undefined' && errors.email) ? errors.email : '' %>
+        </span>
+      </div>
+
+      <!-- 3. Password -->
+      <div class="auth-form-group">
+        <label for="password" class="form-label">Password <span class="required">*</span></label>
+        <div class="password-toggle-wrapper">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control field auth-input-tall"
+            placeholder="Create a strong password"
+            autocomplete="new-password"
+            required
+            aria-required="true"
+            aria-describedby="password-checklist password-error"
+            aria-invalid="<%= (typeof errors !== 'undefined' && errors.password) ? 'true' : 'false' %>"
+            style="padding-right: 65px;"
+          >
+          <button type="button" class="password-toggle-btn" data-target="password" aria-label="Toggle password visibility">Show</button>
+        </div>
+
+        <!-- Dedicated clean block for password checklist -->
+        <div class="password-checklist-block">
+          <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); margin-bottom: 8px;">
+            Password Requirements
+          </div>
+          <ul id="passwordChecklist" class="password-checklist" aria-label="Password requirement checklist">
+            <li id="req-length" class="checklist-item">
+              <span class="checklist-icon" aria-hidden="true">&#9675;</span>
+              <span class="checklist-status">Unmet</span>
+              <span>8 to 64 characters</span>
+            </li>
+            <li id="req-uppercase" class="checklist-item">
+              <span class="checklist-icon" aria-hidden="true">&#9675;</span>
+              <span class="checklist-status">Unmet</span>
+              <span>At least one uppercase letter (A-Z)</span>
+            </li>
+            <li id="req-lowercase" class="checklist-item">
+              <span class="checklist-icon" aria-hidden="true">&#9675;</span>
+              <span class="checklist-status">Unmet</span>
+              <span>At least one lowercase letter (a-z)</span>
+            </li>
+            <li id="req-number" class="checklist-item">
+              <span class="checklist-icon" aria-hidden="true">&#9675;</span>
+              <span class="checklist-status">Unmet</span>
+              <span>At least one number (0-9)</span>
+            </li>
+            <li id="req-special" class="checklist-item">
+              <span class="checklist-icon" aria-hidden="true">&#9675;</span>
+              <span class="checklist-status">Unmet</span>
+              <span>At least one special character (!@#$%^&amp;*)</span>
+            </li>
+            <li id="req-spaces" class="checklist-item">
+              <span class="checklist-icon" aria-hidden="true">&#9675;</span>
+              <span class="checklist-status">Unmet</span>
+              <span>No leading or trailing spaces</span>
+            </li>
+          </ul>
+        </div>
+
+        <span id="password-error" class="field-error" role="alert" style="<%= (typeof errors !== 'undefined' && errors.password) ? 'display: block;' : 'display: none;' %>">
+          <%= (typeof errors !== 'undefined' && errors.password) ? errors.password : '' %>
+        </span>
+      </div>
+
+      <!-- 4. Confirm password -->
+      <div class="auth-form-group">
+        <label for="confirm_password" class="form-label">Confirm password <span class="required">*</span></label>
+        <div class="password-toggle-wrapper">
+          <input
+            type="password"
+            id="confirm_password"
+            name="confirm_password"
+            class="form-control field auth-input-tall"
+            placeholder="Re-enter your password"
+            autocomplete="new-password"
+            required
+            aria-required="true"
+            aria-describedby="confirm_password-error"
+            aria-invalid="<%= (typeof errors !== 'undefined' && errors.confirm_password) ? 'true' : 'false' %>"
+            style="padding-right: 65px;"
+          >
+          <button type="button" class="password-toggle-btn" data-target="confirm_password" aria-label="Toggle confirm password visibility">Show</button>
+        </div>
+        <span id="confirm_password-error" class="field-error" role="alert" style="<%= (typeof errors !== 'undefined' && errors.confirm_password) ? 'display: block;' : 'display: none;' %>">
+          <%= (typeof errors !== 'undefined' && errors.confirm_password) ? errors.confirm_password : '' %>
+        </span>
+      </div>
+
+      <!-- 5. Checkbox: Terms and Privacy Policy -->
+      <div class="auth-form-group">
+        <div class="form-check">
+          <input
+            type="checkbox"
+            id="terms"
+            name="terms"
+            class="form-check-input"
+            required
+            aria-required="true"
+            aria-describedby="terms-error"
+            aria-invalid="<%= (typeof errors !== 'undefined' && errors.terms) ? 'true' : 'false' %>"
+          >
+          <label for="terms" class="form-check-label" style="font-size: 14px;">
+            I agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>. <span class="required">*</span>
+          </label>
+        </div>
+        <span id="terms-error" class="field-error" role="alert" style="<%= (typeof errors !== 'undefined' && errors.terms) ? 'display: block;' : 'display: none;' %>">
+          <%= (typeof errors !== 'undefined' && errors.terms) ? errors.terms : '' %>
+        </span>
+      </div>
+
+      <!-- 6. Submit button -->
+      <button type="submit" id="submitBtn" class="btn-primary auth-submit-btn">
+        <span>Create account</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+    </form>
+
+    <div class="auth-secondary-link">
+      Already registered?
+      <a href="/auth/login">Sign in here</a>
+    </div>
+
+  </div>
+</main>
+
+<script src="/js/register.js"></script>
+<%- include('../../partials/footer') %>

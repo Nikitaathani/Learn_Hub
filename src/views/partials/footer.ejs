@@ -1,0 +1,82 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-columns">
+        <div class="footer-brand">
+          <div class="footer-brand-logos" style="display: flex; align-items: center; gap: 16px; margin-bottom: 12px; flex-wrap: wrap;">
+            <a href="/" aria-label="LearnHub Home">
+              <img src="/img/learnhub-logo-white.svg" alt="LearnHub" class="footer-brand-logo" width="160" height="38">
+            </a>
+            <div class="footer-kle-tile" style="background-color: #FFFFFF; border-radius: 6px; padding: 8px; display: inline-flex; align-items: center; justify-content: center;">
+              <img src="/img/kle-tech-logo.png" alt="KLE Technological University logo" style="height: 40px; width: auto; display: block;" height="40">
+            </div>
+          </div>
+          <div style="font-size: var(--font-size-12); font-weight: 700; color: #F7F3EE; text-transform: uppercase; letter-spacing: 0.05em; margin-top: var(--space-8);">
+            <%= departmentShort %>, <%= institutionName %>, <%= institutionCity %>
+          </div>
+          <p>
+            Centralized academic resource management system for students and teachers of the <%= departmentName %>, <%= institutionName %>.
+          </p>
+          <div style="margin-top: 12px; padding: 10px; background-color: var(--color-primary-dark); border: 1px solid var(--color-border); border-radius: var(--radius); font-size: var(--font-size-12); color: #FFFFFF; line-height: 1.5;">
+            LearnHub is a student project and is not an official website of <%= institutionName %>.
+          </div>
+          <div style="margin-top: 12px; font-size: var(--font-size-12); color: #F7F3EE;">
+            Supporting UN SDG 4: Quality Education (Targets 4.3, 4.4, 4.5).
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-heading">Browse Catalog</div>
+          <ul class="footer-link-list">
+            <li><a href="/browse" class="footer-link">All Subjects</a></li>
+            <li><a href="/browse?semester=1" class="footer-link">Semester 1</a></li>
+            <li><a href="/browse?semester=3" class="footer-link">Semester 3</a></li>
+            <li><a href="/browse?semester=5" class="footer-link">Semester 5</a></li>
+            <li><a href="/browse?semester=7" class="footer-link">Semester 7</a></li>
+            <li><a href="/quizzes" class="footer-link">Self-Assessment Quizzes</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Account</div>
+          <ul class="footer-link-list">
+            <% if (typeof user !== 'undefined' && user) { %>
+              <% if (user.role === 'teacher') { %>
+                <li><a href="/upload" class="footer-link">Upload material</a></li>
+                <li><a href="/my-uploads" class="footer-link">My uploads</a></li>
+              <% } else if (user.role === 'admin') { %>
+                <li><a href="/admin" class="footer-link">Admin Dashboard</a></li>
+                <li><a href="/upload" class="footer-link">Upload material</a></li>
+              <% } else { %>
+                <li><a href="/browse" class="footer-link">Browse Catalog</a></li>
+                <li><a href="/quizzes/history" class="footer-link">My Quiz Attempts</a></li>
+              <% } %>
+            <% } else { %>
+              <li><a href="/auth/login" class="footer-link">Student / Faculty Login</a></li>
+              <li><a href="/auth/register" class="footer-link">Create Account</a></li>
+            <% } %>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Legal & Support</div>
+          <ul class="footer-link-list">
+            <li><a href="/privacy-policy" class="footer-link">Privacy Policy</a></li>
+            <li><a href="/terms" class="footer-link">Terms and Conditions</a></li>
+            <li><a href="mailto:contact@example.com" class="footer-link">Contact: contact@example.com</a></li>
+            <li><a href="mailto:contact@example.com" class="footer-link">Privacy: contact@example.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>LearnHub for <%= departmentShort %>, <%= institutionName %>, <%= institutionCity %>. Built for undergraduate semester curriculum.</span>
+        <span>All timestamps UTC.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/js/dropdown.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>
