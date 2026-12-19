@@ -1,38 +1,28 @@
 {
   "name": "learn_hub",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "LearnHub - academic resource management system (React + Node/Express API + MySQL)",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "build:css": "tailwindcss -i ./src/styles/input.css -o ./public/css/app.css --minify",
-    "dev:css": "tailwindcss -i ./src/styles/input.css -o ./public/css/app.css --watch",
-    "prestart": "npm run build:css",
-    "start": "node src/server.js",
-    "dev": "node src/server.js",
-    "seed": "node src/db/seed.js",
-    "import:notes": "node src/db/import-notes.js",
-    "cleanup:dupes": "node src/db/cleanup-duplicates.js"
+    "dev": "concurrently -k -n server,client -c blue,magenta \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "seed": "npm --prefix server run seed",
+    "import:notes": "npm --prefix server run import:notes",
+    "migrate:sqlite": "npm --prefix server run migrate:sqlite",
+    "test": "npm --prefix server run test",
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
-  "dependencies": {
-    "bcrypt": "^6.0.0",
-    "better-sqlite3": "^13.2.0",
-    "dotenv": "^18.0.10",
-    "ejs": "^7.0.2",
-    "express": "^5.3.0",
-    "express-rate-limit": "^8.7.4",
-    "express-session": "^1.19.0",
-    "helmet": "^8.3.0",
-    "multer": "^2.5.0",
-    "nodemailer": "^10.6.1"
-  },
   "devDependencies": {
-    "@fontsource-variable/inter": "^5.3.0",
-    "@fontsource-variable/source-serif-4": "^5.3.1",
-    "pdfkit": "^0.21.0",
-    "tailwindcss": "3.4"
+    "concurrently": "^9.1.2"
   }
 }

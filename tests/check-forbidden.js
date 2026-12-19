@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const rootDir = path.resolve(__dirname, '..');
-const ignoreDirs = ['node_modules', '.git', 'uploads'];
+const ignoreDirs = ['node_modules', '.git', 'uploads', 'dist', 'build'];
 const emojiRegex = /[\u{1F300}-\u{1F6FF}\u{1F900}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u;
 const forbiddenPhrases = [
   'seamless',
@@ -30,7 +30,7 @@ function scanDir(dir) {
     } else {
       // Check file extensions
       const ext = path.extname(entry.name).toLowerCase();
-      if (['.js', '.ejs', '.css', '.html', '.md', '.sql', '.json', '.env'].includes(ext) || entry.name.startsWith('.env')) {
+      if (['.js', '.jsx', '.mjs', '.ejs', '.css', '.html', '.md', '.sql', '.json', '.env'].includes(ext) || entry.name.startsWith('.env')) {
         checkFile(fullPath);
       }
     }

@@ -31,21 +31,54 @@ LearnHub supports United Nations Sustainable Development Goal 4 (Quality Educati
 
 ## Tech Stack
 
-- **Frontend:** Plain HTML, CSS, and vanilla JavaScript (no React, no frontend frameworks, no CSS frameworks)
-- **Templating:** EJS (server-rendered templates with default output escaping)
-- **Backend:** Node.js with Express
-- **Database:** SQLite via `better-sqlite3` with Write-Ahead Logging (WAL) and foreign keys enabled
-- **Session Management:** `express-session` with SQLite-backed persistent session store
-- **Authentication:** `bcrypt` password hashing with salt rounds of 12
-- **CSRF Protection:** Cryptographically random session tokens verified on all state-changing forms
-- **Security:** `helmet` security headers, strict Content Security Policy, rate limiting, and parameterized SQL queries
-- **File Uploads:** `multer` stored in a private directory outside the public root, with file extension and binary magic-byte verification
+- **Frontend:** React 18 with Vite, React Router (client-side routing), a React Context for auth, and Tailwind CSS 3.4 (Inter and Source Serif 4 fonts). The UI markup and Tailwind tokens are carried over 1:1 from the previous server-rendered templates, so the interface is unchanged.
+- **Backend:** Node.js with Express. A JSON API is served under `/api`; responses are `{ data }` on success and `{ error: { code, message, fields } }` on failure. Code is layered: `routes -> controllers -> services -> repositories`.
+- **Database:** MySQL 8 (InnoDB, `utf8mb4`) accessed through a `mysql2/promise` connection pool. All SQL lives in `server/src/repositories` and uses parameterized (`?`) queries only.
+- **Session Management:** `express-session` with a small MySQL-backed store (`server/src/db/sessionStore.js`). Sessions are `httpOnly`, `sameSite=lax`, and `secure` in production.
+- **Authentication:** `bcrypt` password hashing with salt rounds of 12, an allowed email domain check (`ALLOWED_EMAIL_DOMAIN`), and a timing-safe (`crypto.timingSafeEqual`) administrator registration code.
+- **CSRF Protection:** A per-session token sent in the `X-CSRF-Token` header on every state-changing request, including multipart uploads.
+- **Security:** `helmet` security headers with a strict Content Security Policy tuned for the built React bundle, `express-rate-limit`, `trust proxy` in production, and parameterized SQL.
+- **File Uploads:** `multer` stored in a private directory (**`server/uploads/`**, outside any public root), with file extension, MIME, and binary magic-byte verification.
+
+---
+
+## Project Structure
+
+```text
+learn_hub/
+  client/                       # React (Vite) single-page app
+    public/                     # favicon, fonts, images
+    src/
+      api/                      # fetch wrapper + one module per area
+      components/               # Navbar, Footer, Breadcrumb, cards, etc.
+      context/                  # AuthContext, ConfigContext
+      pages/                    # one page per screen (auth, materials, quizzes, admin, legal)
+      styles/                   # input.css (+ base/components/responsive/variables)
+      App.jsx, main.jsx
+    index.html, tailwind.config.js, postcss.config.js, vite.config.js
+  server/                       # Node + Express JSON API
+    src/
+      config/                   # env loading
+      controllers/              # request handlers
+      services/                 # business rules
+      repositories/             # all SQL (parameterized)
+      routes/                   # /api route definitions
+      middleware/               # auth, csrf, upload, rateLimit, errorHandler
+      db/                       # pool, schema.sql, migrate, seed, sessionStore, import-notes, migrate-sqlite
+      app.js, server.js
+    tests/                      # API test suite + helpers
+    uploads/                    # private uploaded files
+  notes/                        # source study-notes for the bulk importer
+  docs/                         # migration-inventory.md (feature-parity checklist)
+  tests/check-forbidden.js      # repository scanner (no gradients/emoji/pills)
+  package.json                  # root scripts (dev, build, start, seed, import:notes, test)
+```
 
 ---
 
 ## Roles and Access
 
-- **Student:** Register, log in, search, browse, view and download approved materials, and take quizzes.
+- **Student:** Register, log in, search, browse, view and download approved materials, and take quizzes (never uploads).
 - **Teacher:** All student capabilities, plus upload materials (pending until an admin approves), manage own uploads (edit and delete), and create, edit, and delete own quizzes.
 - **Admin:** All teacher capabilities, plus upload with immediate publishing, moderate all submissions (approve or reject with reasons), edit and delete any material, and manage users.
 
@@ -61,16 +94,23 @@ Copy the example environment configuration to `.env`:
 cp .env.example .env
 ```
 
-Default configuration variables:
+Configuration variables:
 
 ```ini
 PORT=3000
 NODE_ENV=development
-SESSION_SECRET=learnhub_super_secret_session_key_replace_in_production_8732
+SESSION_SECRET=replace_with_a_long_random_secret
 SITE_URL=http://localhost:3000
 ADMIN_EMAIL=admin@learnhub.edu
 ADMIN_PASSWORD=AdminSecurePass2026!
 MAX_FILE_SIZE_MB=500
+
+# MySQL Database Configuration
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=
+DB_PASSWORD=
+DB_NAME=learnhub
 
 # Institution Context Configuration
 INSTITUTION_NAME="KLE Technological University"
@@ -78,9 +118,24 @@ DEPARTMENT_NAME="School of Computer Science and Engineering"
 DEPARTMENT_SHORT="SoCSE"
 INSTITUTION_CITY="Hubballi, Karnataka"
 CONTACT_EMAIL=contact@learnhub.edu
-ALLOWED_EMAIL_DOMAIN=
+ALLOWED_EMAIL_DOMAIN=kletech.ac.in
 ADMIN_REGISTRATION_CODE=your_secret_admin_registration_code_here
 ```
+
+### MySQL Setup
+
+Create the database and a user with privileges on it before running the seed (the app connects directly to `DB_NAME`, it does not create the database itself):
+
+```sql
+CREATE DATABASE learnhub CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'learnhub'@'localhost' IDENTIFIED BY 'your_password';
+GRANT ALL PRIVILEGES ON learnhub.* TO 'learnhub'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+Then set `DB_USER` / `DB_PASSWORD` in `.env` to that user (or to `root` if you prefer).
+
+> **Note:** MySQL 8 defaults to `caching_sha2_password`. The pool is configured with `allowPublicKeyRetrieval: true` so plain local TCP connections work; use TLS or a socket in production if you disable that.
 
 ### Upload Size Configuration
 The `MAX_FILE_SIZE_MB` variable defines the maximum file size limit in megabytes (defaults to 500 MB if unspecified).
@@ -88,7 +143,7 @@ The `MAX_FILE_SIZE_MB` variable defines the maximum file size limit in megabytes
 Key deployment considerations:
 - **Server Restart:** The application server must be restarted whenever `MAX_FILE_SIZE_MB` in `.env` is modified.
 - **Reverse Proxies and Web Hosts:** Upstream reverse proxies and hosting platforms enforce their own request body size limits that must be configured to match or exceed this threshold. For example, in Nginx, add or update `client_max_body_size 500m;` in the `http` or `server` configuration block.
-- **Host Request Limits and Disk Capacity:** Check the hosting provider request size limit and ensure that the persistent disk volume holding the private `uploads/` directory has sufficient available space for concurrent large uploads.
+- **Host Request Limits and Disk Capacity:** Check the hosting provider request size limit and ensure that the persistent disk volume holding the private `server/uploads/` directory has sufficient available space for concurrent large uploads.
 
 ### Admin Registration Code Security
 The `ADMIN_REGISTRATION_CODE` configuration variable enables secure registration for administrator accounts:
@@ -106,29 +161,47 @@ The `ADMIN_REGISTRATION_CODE` configuration variable enables secure registration
 ## Setup and Run Instructions
 
 ### 1. Install Dependencies
+Installs the root, `server/`, and `client/` dependencies:
 ```bash
-npm install
+npm run install:all
 ```
 
-### 2. Initialize Database and Seed Data
-Run the database migrations and seed script:
+### 2. Create the MySQL Database
+Run the SQL in [MySQL Setup](#mysql-setup) above and point `DB_*` in `.env` at it.
+
+### 3. Initialize Database and Seed Data
 ```bash
 npm run seed
 ```
-This initializes the SQLite schema (`database.sqlite`), creates 18 core undergraduate SoCSE CSE courses across semesters 1 to 8, and seeds the initial administrator account from `.env`. No fake materials, users, or statistics are seeded.
+This creates every table from `server/src/db/schema.sql` (idempotent), inserts the semester 1 to 8 subject catalog, and seeds the initial administrator account from `.env`. No fake materials, users, or statistics are seeded. The seed is safe to re-run.
 
-### 3. Start the Server
-Development or standard run:
+### 4. Run in Development
 ```bash
-npm start
+npm run dev
 ```
-The application will be accessible at the address configured in `SITE_URL` (by default `http://localhost:3000`).
+This starts the Express API on `http://localhost:3000` and the Vite dev server on `http://localhost:5173`. Open the Vite URL; the dev server proxies `/api` to Express so cookies and CSRF headers behave exactly as in production.
+
+### 5. Build and Run in Production
+```bash
+npm run build     # builds the React app into client/dist
+NODE_ENV=production npm start
+```
+In production the Express server serves `client/dist` and falls back to `index.html` for any non-`/api` route, so client-side routing works on refresh and deep links.
+
+---
+
+## Optional: Migrate Existing SQLite Data
+If a legacy `database.sqlite` file is present at the project root, an optional one-way, idempotent script copies its rows (users, subjects, materials, quizzes, attempts, and everything else) into MySQL, preserving IDs and relationships:
+```bash
+npm run migrate:sqlite
+```
+Existing MySQL rows with the same primary key are left untouched, so it is safe to run repeatedly. `better-sqlite3` is used only by this script and is a dev dependency.
 
 ---
 
 ## Importing Notes in Bulk
 
-Administrators can bulk-import pre-authored study notes from the `notes/` directory using the manual CLI importer (`src/db/import-notes.js`). This command never runs automatically on server startup.
+Administrators can bulk-import pre-authored study notes from the `notes/` directory using the manual CLI importer (`server/src/db/import-notes.js`). This command never runs automatically on server startup.
 
 ### Folder Layout
 Organize source files by semester (`sem1` through `sem8`) and subject code matching the `subjects` table:
@@ -144,30 +217,25 @@ Ensure the database is seeded first (`npm run seed`), then import a single semes
 ```bash
 npm run import:notes -- sem1
 npm run import:notes -- sem2
-npm run import:notes -- sem3
-npm run import:notes -- sem4
-npm run import:notes -- sem5
-npm run import:notes -- sem6
-npm run import:notes -- sem7
-npm run import:notes -- sem8
+# ... through sem8
 ```
 To scan and import all semester folders under `notes/` in one run:
 ```bash
 npm run import:notes
 ```
 
-> **Note on Placeholder Subject Lists:** The pre-seeded subjects and curriculum note folders (`sem1` through `sem8`, including placeholder elective tracks) use standard B.E. CSE placeholder codes and titles. Replace them with the official SoCSE curriculum subject list in `src/db/seed.js` once finalized.
+> **Note on Placeholder Subject Lists:** The pre-seeded subjects and curriculum note folders (`sem1` through `sem8`, including placeholder elective tracks) use standard B.E. CSE placeholder codes and titles. Replace them with the official SoCSE curriculum subject list in `server/src/db/seed.js` once finalized.
 
 ### Behavior and Idempotency
-- Validates file extension, maximum upload size, and binary magic bytes using the shared upload validator (`src/middleware/upload.js`).
+- Validates file extension, maximum upload size, and binary magic bytes using the shared upload validator (`server/src/middleware/upload.js`).
 - Skips unknown subject folders with a warning in the output summary.
 - Computes a SHA-256 `content_hash` for each file and skips files already present in `materials`, so re-running never creates duplicate records or files.
-- Copies accepted files into `uploads/` with UUID filenames and inserts rows as `approved` attributed to `ADMIN_EMAIL`.
+- Copies accepted files into `server/uploads/` with UUID filenames and inserts rows as `approved` attributed to `ADMIN_EMAIL`.
 
 ### Viewing and Downloading Materials
-- **View (`GET /materials/:id/view`)**: Opens PDF and image (`jpg`, `jpeg`, `png`) materials inline in a new browser tab (`Content-Disposition: inline`, `X-Content-Type-Options: nosniff`). Non-inline file types (such as `.docx`, `.pptx`, `.mp4`) hide the View button and return `400` if requested directly.
-- **Download (`GET /materials/:id/download`)**: Saves any allowed material type to the device using a sanitized original filename (`Content-Disposition: attachment`, `X-Content-Type-Options: nosniff`).
-- Both routes require an active logged-in user and restrict students to `approved` materials (admins and the uploading teacher can also access pending or rejected submissions).
+- **View (`GET /api/materials/:id/view`)**: Opens PDF and image (`jpg`, `jpeg`, `png`) materials inline in a new browser tab (`Content-Disposition: inline`, `X-Content-Type-Options: nosniff`). Non-inline file types (such as `.docx`, `.pptx`, `.mp4`) hide the View button and return `400` if requested directly.
+- **Download (`GET /api/materials/:id/download`)**: Saves any allowed material type to the device using a sanitized original filename (`Content-Disposition: attachment`, `X-Content-Type-Options: nosniff`).
+- Both routes require an active logged-in user and restrict students to `approved` materials (admins and the uploading teacher can also access pending or rejected submissions). File paths are resolved only from the database and are constrained to stay inside `server/uploads/`.
 
 ---
 
@@ -175,8 +243,8 @@ npm run import:notes
 
 The starter database includes a standard placeholder list of core CSE subjects. When the official SoCSE curriculum subject list is provided:
 
-1. Open `src/db/seed.js`.
-2. Locate the array `starterSubjects` under the comment `// TODO: Replace with the official SoCSE subject list`.
+1. Open `server/src/db/seed.js`.
+2. Locate the array `starterSubjects`.
 3. Update the array entries with the official subject codes and course titles:
    ```javascript
    const starterSubjects = [
@@ -195,7 +263,7 @@ The starter database includes a standard placeholder list of core CSE subjects. 
 
 ## Custom Domain and Production Deployment Guide
 
-LearnHub uses dynamic canonical tags, Open Graph meta tags, and absolute URLs driven by `SITE_URL` in `.env`. To point a custom domain (e.g., `learnhub.kletech.ac.in` or a custom server domain) to your deployment:
+LearnHub uses absolute URLs driven by `SITE_URL` in `.env`. To point a custom domain (e.g., `learnhub.kletech.ac.in` or a custom server domain) to your deployment:
 
 ### 1. Update Environment Variables
 In your production environment or hosting dashboard, set:
@@ -204,9 +272,15 @@ NODE_ENV=production
 SITE_URL=https://learnhub.yourdomain.edu
 PORT=3000
 SESSION_SECRET=<generate_a_cryptographically_secure_random_string>
+DB_HOST=<db_host>
+DB_PORT=3306
+DB_USER=<db_user>
+DB_PASSWORD=<db_password>
+DB_NAME=learnhub
 ADMIN_EMAIL=<secure_admin_email>
 ADMIN_PASSWORD=<secure_admin_password_at_least_8_characters>
 ```
+Build the client before starting: `npm run build`.
 
 ### 2. Configure DNS Records
 At your domain registrar or DNS management console:
@@ -227,7 +301,7 @@ server {
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
-        client_max_body_size 30M;
+        client_max_body_size 500m;
     }
 }
 ```
@@ -241,6 +315,5 @@ sudo certbot --nginx -d learnhub.yourdomain.edu
 
 ## Verification Test Scripts
 
-- `node tests/phase1-unit.js`: In-process route verification for home, legal, 404, and headers
-- `node tests/db-check.js`: SQLite schema, foreign keys, table indexes, and seed integrity check
-- `node tests/check-forbidden.js`: Repository-wide scanner ensuring zero em dashes, zero gradients, zero emoji, zero pill buttons, and zero AI marketing copy
+- `npm test`: Runs the API test suite (`server/tests/run-tests.js`), covering login/sessions, CSRF on multipart uploads, role restrictions, moderation, path-traversal safety, inline vs attachment View, and quiz scoring. Requires a reachable, seeded MySQL database.
+- `node tests/check-forbidden.js`: Repository-wide scanner ensuring zero em dashes, zero gradients, zero emoji, zero pill buttons, and zero AI marketing copy across the client and server sources.

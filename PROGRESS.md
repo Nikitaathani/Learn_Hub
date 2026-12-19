@@ -5,43 +5,66 @@
 - [x] Write docs/migration-inventory.md
 - [x] Commit to git branch `react-version`
 
-## Step 2: Project structure (In Progress)
-- [ ] Create `client/` (Vite + React)
-- [ ] Create `server/` structure
-- [ ] Root `package.json` scripts
+## Step 2: Project structure (Done)
+- [x] Root `package.json` scripts
+- [x] Create `server/` structure
+- [x] Create `client/` (Vite + React)
 
-## Step 3: Database: MySQL
-- [ ] Convert SQLite schema to MySQL (`server/src/db/schema.sql`)
-- [ ] Write seed runner (`npm run seed`)
-- [ ] Write SQLite to MySQL migration script
-- [ ] Update `.env.example`
+## Step 3: Database: MySQL (Done)
+- [x] Convert SQLite schema to MySQL (`server/src/db/schema.sql`)
+- [x] Write seed runner (`npm run seed`)
+- [x] Write SQLite to MySQL migration script
+- [x] Update `.env.example`
 
-## Step 4: Backend API (Node + Express)
-- [ ] Convert routes to JSON API
-- [ ] Implement Auth (JWT/Sessions)
-- [ ] CSRF protection for API
-- [ ] Roles and Permissions
-- [ ] Materials & Quizzes API
-- [ ] Port notes import script
+## Step 4: Backend API (Node + Express) (Done)
+- [x] Convert routes to JSON API
+- [x] Implement Auth (Sessions)
+- [x] CSRF protection for API
+- [x] Roles and Permissions
+- [x] Materials & Quizzes API
+- [x] Port notes import script
 
-## Step 5: Frontend (React)
-- [ ] React Router setup
-- [ ] AuthContext
-- [ ] Page components (Home, Login, Browse, etc.)
-- [ ] Shared components (Navbar, Footer, etc.)
-- [ ] Tailwind setup for React
+## Step 5: Frontend (React) (Done)
+- [x] React Router setup
+- [x] AuthContext
+- [x] Page components (Home, Login, Browse, etc.)
+- [x] Shared components (Navbar, Footer, etc.)
+- [x] Tailwind setup for React
 
-## Step 6: Connect and serve
-- [ ] Vite proxy configuration
-- [ ] Production build and serve setup
+## Step 6: Connect and serve (Done)
+- [x] Vite proxy configuration (`client/vite.config.js` proxies `/api` -> :3000)
+- [x] Root `dev` runs server + client together (concurrently)
+- [x] Production build and serve setup (`npm run build`; Express serves `client/dist` with SPA fallback)
 
-## Step 7: Tests
-- [ ] Update existing tests
-- [ ] Add new API tests
+## Step 7: Tests (Done - code written)
+- [x] Move and update existing tests (old EJS test scripts removed)
+- [x] New API tests (`server/tests/run-tests.js` + `helpers.js`): auth/sessions, CSRF on multipart, role checks, moderation, path traversal, inline vs attachment View, quiz scoring/history
+- [x] Update `tests/check-forbidden.js` to scan client source (`.jsx`/`.mjs`)
 
-## Step 8: Run and verify
-- [ ] Final parity check
+## Step 8: Run and verify (BLOCKED)
+- [ ] Final parity check against docs/migration-inventory.md
+- BLOCKED: MySQL is running locally (service `MySQL80`) but no DB user/password
+  is available in this environment. `npm run seed` fails with
+  `ER_ACCESS_DENIED_ERROR Access denied for user 'root'@'localhost'`.
+  Set `DB_USER` / `DB_PASSWORD` in `.env` (and create the `learnhub` database),
+  then run `npm run seed` and `npm run dev` to complete this step.
+- Closely related: `npm test` (Step 7 suite) also requires a reachable, seeded DB.
 
-## Step 9: Clean up and docs
-- [ ] Remove old EJS/SQLite code
-- [ ] Update README.md
+## Step 9: Clean up and docs (IN PROGRESS)
+- [x] Rewrite `README.md` for React + Node/Express + MySQL
+- [x] Update `.env.example` (placeholders only, includes DB_*) and `.gitignore`
+- [ ] Remove old EJS/SQLite code (`src/`, `public/`, root `uploads/`)
+  HOLD: Step 9 says remove old code "Only after parity is confirmed".
+  Parity (Step 8) is blocked, so the old code is intentionally kept as the
+  reference specification until the DB check passes.
+
+## Decisions made
+- Session store: wrote a small MySQL-backed store (`server/src/db/sessionStore.js`)
+  instead of adding `express-mysql-session`, to stay within the allowed deps.
+- `allowPublicKeyRetrieval: true` added to the pool/migrate connection so MySQL 8
+  `caching_sha2_password` works over plain local TCP.
+- The app connects directly to `DB_NAME`; the database itself must be created
+  first (`CREATE DATABASE learnhub ...`). Documented in README.
+- Result review: the legacy `attempts` table stores only score/total, not
+  per-question answers, so results list each question with its correct answer
+  (unchanged from the old app).

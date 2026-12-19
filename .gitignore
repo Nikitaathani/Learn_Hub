@@ -1,7 +1,11 @@
 node_modules/
+client/node_modules/
+server/node_modules/
 .env
-uploads/*
-!uploads/.gitkeep
+client/dist/
+server/uploads/*
+!server/uploads/.gitkeep
+uploads/
 database.sqlite
 database.sqlite-journal
 database.sqlite-wal
