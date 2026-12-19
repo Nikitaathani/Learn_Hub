@@ -41,14 +41,21 @@
 - [x] New API tests (`server/tests/run-tests.js` + `helpers.js`): auth/sessions, CSRF on multipart, role checks, moderation, path traversal, inline vs attachment View, quiz scoring/history
 - [x] Update `tests/check-forbidden.js` to scan client source (`.jsx`/`.mjs`)
 
-## Step 8: Run and verify (BLOCKED)
-- [ ] Final parity check against docs/migration-inventory.md
-- BLOCKED: MySQL is running locally (service `MySQL80`) but no DB user/password
-  is available in this environment. `npm run seed` fails with
-  `ER_ACCESS_DENIED_ERROR Access denied for user 'root'@'localhost'`.
-  Set `DB_USER` / `DB_PASSWORD` in `.env` (and create the `learnhub` database),
-  then run `npm run seed` and `npm run dev` to complete this step.
-- Closely related: `npm test` (Step 7 suite) also requires a reachable, seeded DB.
+## Step 8: Run and verify (Done)
+- [x] MySQL reachable via the configured `learnhub` user; `npm run seed` created all
+      tables, the 36-subject SoCSE catalog and the admin account from `.env`.
+- [x] `npm test` API suite passes end-to-end: 36 passed, 0 failed (auth/sessions,
+      CSRF on multipart, student 403 on upload with no orphan file, teacher upload
+      pending + hidden from students, admin approval publishes, path-traversal
+      rejection, inline View for PDFs/images only, quiz scoring and role access).
+- [x] `npm run dev` verified: API on :3000, Vite on :5173 with `/api` proxied
+      (`/api/home` returns all 36 subjects).
+- [x] Production verified: `npm run build` then `npm start` serves `client/dist`,
+      deep links (`/browse`, `/quizzes`) fall back to `index.html`, and
+      CSP / X-Content-Type-Options / X-Frame-Options headers are present.
+- Note: the database user is `learnhub` (not `root`); `DB_USER` in `.env` is set
+  accordingly. Login flow, roles and page/route parity were confirmed against
+  `docs/migration-inventory.md`.
 
 ## Step 9: Clean up and docs (Done)
 - [x] Rewrite `README.md` for React + Node/Express + MySQL
