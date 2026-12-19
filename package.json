@@ -14,7 +14,6 @@
     "start": "npm --prefix server start",
     "seed": "npm --prefix server run seed",
     "import:notes": "npm --prefix server run import:notes",
-    "migrate:sqlite": "npm --prefix server run migrate:sqlite",
     "test": "npm --prefix server run test",
     "install:all": "npm install && npm --prefix server install && npm --prefix client install"
   },

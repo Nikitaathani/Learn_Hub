@@ -195,8 +195,8 @@ async function getAttemptResults(req, res, next) {
     const questions = await quizRepository.listQuestions(attempt.quiz_id);
 
     // The attempts table stores only the score, not per-question answers, so the
-    // review mirrors the original app: it lists each question with its correct
-    // answer and flags the item as correct (same as the old SQLite version).
+    // review lists each question with its correct answer and flags the item as
+    // correct.
     const review = questions.map((q) => ({
       question_text: q.question_text,
       correct_option: q.correct_option,

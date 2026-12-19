@@ -24,8 +24,6 @@ const config = {
 
   // Private upload directory (outside any public/static root)
   uploadDir: path.resolve(__dirname, '../../uploads'),
-  // Legacy SQLite database (read only, used by the optional migration script)
-  sqlitePath: path.resolve(__dirname, '../../../database.sqlite'),
   // Static React build served in production
   clientDistDir: path.resolve(__dirname, '../../../client/dist'),
 

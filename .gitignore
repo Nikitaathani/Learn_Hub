@@ -3,11 +3,12 @@ client/node_modules/
 server/node_modules/
 .env
 client/dist/
+
+# Private uploaded files (keep the directory, ignore its contents)
 server/uploads/*
 !server/uploads/.gitkeep
-uploads/
-database.sqlite
-database.sqlite-journal
-database.sqlite-wal
-database.sqlite-shm
+
+# Full MySQL dump (contains user data and password hashes) - never commit
+database/learnhub_full_backup.sql
+
 *.log

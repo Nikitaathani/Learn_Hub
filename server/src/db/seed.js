@@ -3,7 +3,7 @@ const { pool } = require('./pool');
 const { runMigrations } = require('./migrate');
 const config = require('../config/env');
 
-// Same starter subject list as the original SQLite seed (kept identical for parity).
+// Starter subject catalog (semesters 1 to 8) used to bootstrap a fresh database.
 const starterSubjects = [
   // Semester 1 & 2 placeholders
   { code: 'MATH', name: 'Engineering Mathematics' },
@@ -57,13 +57,9 @@ async function seed() {
 
   console.log('Seeding CSE curriculum subjects for SoCSE, KLE Technological University...');
 
-  // Safely clean up unreferenced legacy starter subjects before (re)inserting subjects
-  await pool.query(
-    `DELETE FROM subjects
-     WHERE id NOT IN (SELECT DISTINCT subject_id FROM materials)
-       AND id NOT IN (SELECT DISTINCT subject_id FROM quizzes)`
-  );
-
+  // The seed only ever inserts new subjects or refreshes the name of an existing
+  // code. It never DELETEs or TRUNCATEs: existing subjects, materials, quizzes,
+  // users and uploads are always preserved.
   const subjectSql = `
     INSERT INTO subjects (code, name)
     VALUES (?, ?)

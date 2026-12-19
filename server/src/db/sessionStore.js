@@ -4,9 +4,9 @@ const { pool } = require('./pool');
 /**
  * MySQL-backed express-session store.
  *
- * Mirrors the original SqliteSessionStore interface (get/set/destroy/touch plus a
+ * Implements the express-session Store interface (get/set/destroy/touch plus a
  * periodic cleanup of expired rows). `expired` stores the absolute expiry time as
- * Unix milliseconds, matching the old Date.now() + maxAge semantics.
+ * Unix milliseconds.
  */
 class MysqlSessionStore extends session.Store {
   constructor(options = {}) {

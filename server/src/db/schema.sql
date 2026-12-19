@@ -1,6 +1,5 @@
 -- LearnHub MySQL Schema (InnoDB, utf8mb4)
--- Converted 1:1 from the original SQLite schema. Every table, column,
--- constraint, index and foreign key is preserved.
+-- Every table, column, constraint, index and foreign key is defined here.
 
 -- Sessions table for MySQL-backed express-session storage.
 -- `expired` stores the absolute expiry time as Unix milliseconds.

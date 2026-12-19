@@ -64,15 +64,46 @@ learn_hub/
       repositories/             # all SQL (parameterized)
       routes/                   # /api route definitions
       middleware/               # auth, csrf, upload, rateLimit, errorHandler
-      db/                       # pool, schema.sql, migrate, seed, sessionStore, import-notes, migrate-sqlite
+      db/                       # pool, schema.sql, migrate, seed, sessionStore, import-notes
       app.js, server.js
     tests/                      # API test suite + helpers
     uploads/                    # private uploaded files
+  database/                     # MySQL dumps + README (schema-only + full backup, git-ignored)
   notes/                        # source study-notes for the bulk importer
   docs/                         # migration-inventory.md (feature-parity checklist)
   tests/check-forbidden.js      # repository scanner (no gradients/emoji/pills)
   package.json                  # root scripts (dev, build, start, seed, import:notes, test)
 ```
+
+---
+
+## Database (MySQL)
+
+LearnHub uses a single MySQL 8 database (`DB_NAME`, InnoDB, `utf8mb4`) reached through a `mysql2/promise` connection pool. All SQL is parameterized (`?`) and lives in `server/src/repositories`. There is no file-based database in the project.
+
+**Tables:**
+
+| Table | Purpose |
+| --- | --- |
+| `users` | Accounts (student / teacher / admin) with bcrypt password hashes |
+| `subjects` | The semester 1 to 8 subject catalog |
+| `materials` | Uploaded notes / papers / assignments and their moderation status |
+| `quizzes` | Self-assessment quizzes per subject and topic |
+| `questions` | Questions belonging to a quiz |
+| `attempts` | A student's quiz attempt and score |
+| `sessions` | express-session rows (MySQL-backed session store) |
+
+**Database files:**
+
+- `server/src/db/pool.js` - MySQL connection pool (reads `DB_*` from `.env`)
+- `server/src/db/schema.sql` - all `CREATE TABLE` statements (InnoDB, `utf8mb4`, keys and indexes)
+- `server/src/db/migrate.js` - applies `schema.sql` (idempotent)
+- `server/src/db/seed.js` - seeds the admin account and the 36 subjects; never deletes data
+- `server/src/db/sessionStore.js` - MySQL-backed session store
+- `server/src/repositories/` - all SQL queries (parameterized)
+- `database/learnhub_schema.sql` - schema-only dump (`mysqldump --no-data`)
+- `database/learnhub_full_backup.sql` - full dump with data (git-ignored)
+- `database/README.md` - how to create the database and user, migrate, seed and restore
 
 ---
 
@@ -190,12 +221,43 @@ In production the Express server serves `client/dist` and falls back to `index.h
 
 ---
 
-## Optional: Migrate Existing SQLite Data
-If a legacy `database.sqlite` file is present at the project root, an optional one-way, idempotent script copies its rows (users, subjects, materials, quizzes, attempts, and everything else) into MySQL, preserving IDs and relationships:
+## Backup and Restore
+
+Back up the database and the uploaded files **together** so a restore is complete. The uploaded files are stored on disk in `server/uploads/` and are not part of the database, so both must be captured.
+
+### 1. Database (mysqldump)
+Create a full logical backup of the MySQL database:
 ```bash
-npm run migrate:sqlite
+mysqldump -u learnhub -p --default-character-set=utf8mb4 --single-transaction --routines --triggers learnhub > learnhub-backup.sql
 ```
-Existing MySQL rows with the same primary key are left untouched, so it is safe to run repeatedly. `better-sqlite3` is used only by this script and is a dev dependency.
+Restore it (into the same or a fresh `learnhub` database):
+```bash
+mysql -u learnhub -p learnhub < learnhub-backup.sql
+```
+
+> Ready-made dumps also live in `database/`: `learnhub_schema.sql` (schema only) and `learnhub_full_backup.sql` (full backup with data, git-ignored). See `database/README.md` for details.
+
+### 2. Uploaded files (server/uploads/)
+Copy the private upload directory alongside the dump:
+```bash
+# back up
+cp -r server/uploads server/uploads-backup
+
+# restore
+cp -r server/uploads-backup/. server/uploads/
+```
+On Windows (PowerShell):
+```powershell
+Copy-Item -Recurse -Force server\uploads server\uploads-backup
+Copy-Item -Recurse -Force server\uploads-backup\* server\uploads\
+```
+
+### 3. Keep a copy off the project directory
+For a full restore, keep the `learnhub-backup.sql` dump and the `server/uploads/` copy together - a MySQL dump on its own is not a complete backup without the uploaded files.
+
+> **Notes:**
+> - `npm run seed` never drops or truncates existing data. It only creates missing tables and inserts missing rows, so it is safe to run before or after any restore.
+> - Do not delete the `notes/` source folder or the off-project backup during cleanup; they are useful for re-importing content.
 
 ---
 

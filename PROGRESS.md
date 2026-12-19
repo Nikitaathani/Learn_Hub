@@ -11,9 +11,9 @@
 - [x] Create `client/` (Vite + React)
 
 ## Step 3: Database: MySQL (Done)
-- [x] Convert SQLite schema to MySQL (`server/src/db/schema.sql`)
+- [x] Define the MySQL schema (`server/src/db/schema.sql`)
 - [x] Write seed runner (`npm run seed`)
-- [x] Write SQLite to MySQL migration script
+- [x] Write a one-time data-restore script for the legacy data (later removed)
 - [x] Update `.env.example`
 
 ## Step 4: Backend API (Node + Express) (Done)
@@ -60,11 +60,11 @@
 ## Step 9: Clean up and docs (Done)
 - [x] Rewrite `README.md` for React + Node/Express + MySQL
 - [x] Update `.env.example` (placeholders only, includes DB_*) and `.gitignore`
-- [x] Remove old EJS/SQLite code: `src/` (views, controllers, db, middleware, styles)
+- [x] Remove old EJS code: `src/` (views, controllers, db, middleware, styles)
       and `public/` (css, js, assets) and the root uploads scaffold.
       The complete legacy version is preserved in git commit `fe34919`
       ("Initial commit (EJS version)") on branch `react-version`, so the removal is
-      fully reversible. Root `uploads/` files are left on disk but git-ignored.
+      fully reversible.
 - [x] Root `package-lock.json` regenerated (old ejs/nodemailer deps removed)
 
 ## Decisions made
@@ -74,6 +74,51 @@
   `caching_sha2_password` works over plain local TCP.
 - The app connects directly to `DB_NAME`; the database itself must be created
   first (`CREATE DATABASE learnhub ...`). Documented in README.
-- Result review: the legacy `attempts` table stores only score/total, not
-  per-question answers, so results list each question with its correct answer
-  (unchanged from the old app).
+- Result review: the `attempts` table stores only score/total, not per-question
+  answers, so results list each question with its correct answer.
+
+## Data restore (legacy data -> MySQL) (Done; migration script later removed - see below)
+- [x] Step 1 (read-only): reported row counts for every table in the legacy
+      database vs MySQL, counted files in the legacy `uploads/` folder and
+      `server/uploads/`, and confirmed `materials.file_path` is a bare filename
+      resolved against the upload directory.
+- [x] Step 2: added a one-time restore script (`server/src/db/copy-legacy-to-mysql.js`)
+      with a matching npm script. Idempotent (skip existing by PK, users by email,
+      subjects by code), single transaction, parameterized queries, no
+      drops/truncates, `sessions` not copied, FKs remapped, files copied from the
+      legacy `uploads/` folder into `server/uploads/`, per-table and per-semester
+      summary.
+- [x] Step 3: ran the restore and verified. MySQL counts match the legacy database
+      exactly (users 246, subjects 36, materials 156, quizzes 19, questions 38,
+      attempts 17; sessions left as-is at 27). Every `materials` row has its file in
+      `server/uploads/`; no orphan foreign keys. A student session sees approved
+      notes for all 8 semesters (14/20/21/20/20/20/20/16) and View/Download return
+      the file. Second run inserted nothing (idempotent).
+- [x] Step 4: added a "Backup and Restore" section to `README.md` (mysqldump +
+      copying `server/uploads/`) and removed the DELETE from `seed.js` so
+      `npm run seed` never drops or truncates existing data.
+
+### Restore decisions
+- The restore script replaced an earlier, simpler variant (which did not copy files
+  or remap foreign keys); the old file was removed to avoid two competing
+  implementations.
+- `server/uploads/` already held 1 unrelated file, so 158 were copied (skipped 0 by
+  name); the directory now holds 159 files.
+- The legacy database, the legacy `uploads/` folder, `notes/` and
+  `D:\learn_hub_backup` were left untouched.
+
+## One-time data migration removed (Done)
+The one-time restore is complete, so the legacy-import path was removed and LearnHub
+now runs on MySQL only:
+- [x] Deleted the one-time restore script from `server/src/db/`.
+- [x] Removed the data-restore npm scripts from the root and server `package.json`.
+- [x] Removed the legacy storage-engine devDependency (`server/package.json`).
+- [x] Removed the legacy database path from `server/src/config/env.js`.
+- [x] Fixed a stale session-store comment in `server/src/db/sessionStore.js`.
+- [x] Updated `README.md` and this file.
+- [x] `npm test` re-run and passing after the removal.
+- Note: the legacy database, legacy `uploads/`, `notes/` and `D:\learn_hub_backup`
+  were left on disk untouched; the legacy database and the legacy `uploads/` folder
+  were later moved out of the project into `D:\learn_hub_archive`. An audit (code
+  search, live MySQL proof, and a server smoke test) confirmed nothing depends on
+  the legacy storage engine.
