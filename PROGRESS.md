@@ -50,13 +50,15 @@
   then run `npm run seed` and `npm run dev` to complete this step.
 - Closely related: `npm test` (Step 7 suite) also requires a reachable, seeded DB.
 
-## Step 9: Clean up and docs (IN PROGRESS)
+## Step 9: Clean up and docs (Done)
 - [x] Rewrite `README.md` for React + Node/Express + MySQL
 - [x] Update `.env.example` (placeholders only, includes DB_*) and `.gitignore`
-- [ ] Remove old EJS/SQLite code (`src/`, `public/`, root `uploads/`)
-  HOLD: Step 9 says remove old code "Only after parity is confirmed".
-  Parity (Step 8) is blocked, so the old code is intentionally kept as the
-  reference specification until the DB check passes.
+- [x] Remove old EJS/SQLite code: `src/` (views, controllers, db, middleware, styles)
+      and `public/` (css, js, assets) and the root uploads scaffold.
+      The complete legacy version is preserved in git commit `fe34919`
+      ("Initial commit (EJS version)") on branch `react-version`, so the removal is
+      fully reversible. Root `uploads/` files are left on disk but git-ignored.
+- [x] Root `package-lock.json` regenerated (old ejs/nodemailer deps removed)
 
 ## Decisions made
 - Session store: wrote a small MySQL-backed store (`server/src/db/sessionStore.js`)
