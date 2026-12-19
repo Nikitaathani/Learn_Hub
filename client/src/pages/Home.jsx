@@ -402,7 +402,7 @@ export default function Home() {
                 <details className="card-lift p-5 reveal" style={{ '--i': 4 }}>
                   <summary className="font-bold text-ink cursor-pointer focus:outline-none">What is the maximum file size limit?</summary>
                   <div className="mt-3 text-sm text-bark leading-relaxed">
-                    The maximum upload size is {terminologyNote()} MB per file. Files exceeding this threshold are blocked during upload validation.
+                    The maximum upload size is {maxMb} MB per file. Files exceeding this threshold are blocked during upload validation.
                   </div>
                 </details>
               </>
