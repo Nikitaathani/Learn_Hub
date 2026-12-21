@@ -87,6 +87,26 @@ async function main() {
     const loginStudent = await student.postJson('/api/auth/login', { email: studentEmail, password: 'StudentPass1!' });
     check('POST /api/auth/login succeeds for the student', loginStudent.status === 200 && loginStudent.body.data.user.email === studentEmail);
 
+    // ---------- CSRF token lifecycle on login ----------
+    // Regression for "CSRF security token was invalid or expired": logout
+    // destroys the session, so a client that keeps sending the old token is
+    // rejected until it re-fetches a token bound to the new session.
+    const csrfClient = new TestClient(baseUrl);
+    const issued = await csrfClient.getCsrf();
+    check('a CSRF token is issued before the first submit', typeof issued === 'string' && issued.length === 64, issued && issued.length);
+
+    const loginWithToken = await csrfClient.postJson('/api/auth/login', { email: studentEmail, password: 'StudentPass1!' });
+    check('login with an explicit CSRF token succeeds (200)', loginWithToken.status === 200 && loginWithToken.body.data.user.email === studentEmail, loginWithToken.status);
+
+    await csrfClient.postJson('/api/auth/logout', {});
+    const loginWithStaleToken = await csrfClient.postJson('/api/auth/login', { email: studentEmail, password: 'StudentPass1!' });
+    check('login with a stale token after logout is rejected (403 CSRF_INVALID)', loginWithStaleToken.status === 403 && loginWithStaleToken.body.error.code === 'CSRF_INVALID', loginWithStaleToken.status);
+
+    const refreshed = await csrfClient.getCsrf();
+    check('a fresh CSRF token differs from the stale one', typeof refreshed === 'string' && refreshed !== issued);
+    const loginWithFreshToken = await csrfClient.postJson('/api/auth/login', { email: studentEmail, password: 'StudentPass1!' });
+    check('login succeeds after refreshing the CSRF token (200)', loginWithFreshToken.status === 200 && loginWithFreshToken.body.data.user.email === studentEmail, loginWithFreshToken.status);
+
     // A second student for cross-account access checks.
     const student2 = new TestClient(baseUrl);
     await student2.getCsrf();

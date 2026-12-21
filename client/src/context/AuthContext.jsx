@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { authApi } from '../api/auth';
-import { setCsrfToken } from '../api/client';
+import { refreshCsrfToken } from '../api/client';
 
 const AuthContext = createContext(null);
 
@@ -18,8 +18,8 @@ export function AuthProvider({ children }) {
     let cancelled = false;
     (async () => {
       try {
-        const csrf = await authApi.fetchCsrf();
-        setCsrfToken(csrf.csrfToken);
+        // Fetch the CSRF token for the current session before any submit.
+        await refreshCsrfToken();
         const me = await authApi.me();
         if (!cancelled) setUser(me.user);
       } catch (err) {
@@ -35,18 +35,24 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(async (payload) => {
     const data = await authApi.login(payload);
+    // Login may rotate the session; re-bind the cached CSRF token to it.
+    await refreshCsrfToken();
     setUser(data.user);
     return data;
   }, []);
 
   const register = useCallback(async (payload) => {
     const data = await authApi.register(payload);
+    await refreshCsrfToken();
     setUser(data.user);
     return data;
   }, []);
 
   const logout = useCallback(async () => {
     await authApi.logout();
+    // Logout destroys the session, so the old token is gone. Fetch a fresh
+    // one for the new (anonymous) session so the next submit is accepted.
+    await refreshCsrfToken();
     setUser(null);
   }, []);
 

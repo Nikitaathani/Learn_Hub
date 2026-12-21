@@ -8,6 +8,22 @@ export function getCsrfToken() {
   return csrfToken;
 }
 
+/**
+ * Fetch a fresh CSRF token bound to the current session and cache it.
+ *
+ * The token lives in the server-side session, so it is lost whenever that
+ * session is reset - most importantly on logout, which destroys the session.
+ * The app refreshes it on startup and after login/logout, and the request
+ * wrapper retries once with a new token if the server rejects an old one.
+ */
+export async function refreshCsrfToken() {
+  const res = await fetch('/api/auth/csrf', { credentials: 'include' });
+  const contentType = res.headers.get('content-type') || '';
+  const payload = contentType.includes('application/json') ? await res.json() : null;
+  csrfToken = (payload && payload.data && payload.data.csrfToken) || null;
+  return csrfToken;
+}
+
 function buildError(res, payload) {
   const err = new Error(
     (payload && payload.error && payload.error.message) || `Request failed (${res.status})`
@@ -20,10 +36,10 @@ function buildError(res, payload) {
 }
 
 /**
- * Core fetch wrapper. Sends cookies, injects the CSRF header on state-changing
- * requests, and unwraps the { data } / { error } response envelope.
+ * Perform a single fetch and unwrap the { data } / { error } response envelope.
+ * Throws a structured error (with .code) for non-2xx responses.
  */
-async function request(path, { method = 'GET', body, headers = {} } = {}) {
+async function performRequest(path, { method, body, headers }) {
   const opts = {
     method,
     credentials: 'include',
@@ -52,6 +68,29 @@ async function request(path, { method = 'GET', body, headers = {} } = {}) {
   }
 
   return payload ? payload.data : null;
+}
+
+/**
+ * Core fetch wrapper. Sends cookies, injects the CSRF header on state-changing
+ * requests, and unwraps the { data } / { error } response envelope.
+ *
+ * If the server rejects a state-changing request because the cached CSRF token
+ * is stale (e.g. the session was reset by a previous login/logout), the token
+ * is refreshed once and the request retried. CSRF stays fully enforced - only
+ * a fresh, server-issued token is used.
+ */
+async function request(path, { method = 'GET', body, headers = {} } = {}) {
+  try {
+    return await performRequest(path, { method, body, headers });
+  } catch (err) {
+    const isStateChanging = !['GET', 'HEAD', 'OPTIONS'].includes(method.toUpperCase());
+    const isCsrfError = err && (err.code === 'CSRF_INVALID' || err.code === 'CSRF_MISSING');
+    if (isStateChanging && isCsrfError) {
+      await refreshCsrfToken();
+      return performRequest(path, { method, body, headers });
+    }
+    throw err;
+  }
 }
 
 export const api = {
