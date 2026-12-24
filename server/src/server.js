@@ -6,7 +6,49 @@ const { runMigrations } = require('./db/migrate');
 // the app. Some PaaS platforms inject HOST; never default to localhost-only.
 const host = process.env.HOST || '0.0.0.0';
 
+const SEMESTERS = ['sem1', 'sem2', 'sem3', 'sem4', 'sem5', 'sem6', 'sem7', 'sem8'];
+
 let server;
+
+/**
+ * One-off data import, only run when RUN_IMPORT=1 is set in the environment.
+ * Seeds the subject catalog + admin, then imports the bundled notes and quizzes.
+ * Every step is idempotent (notes dedupe on content_hash, quizzes on
+ * subject+title), so running it again never creates duplicates. It runs AFTER
+ * the server is listening, so a slow or failing import never delays startup or
+ * the platform health check. Errors are caught by the caller.
+ */
+async function runStartupImport() {
+  const { seed } = require('./db/seed');
+  const { importNotes } = require('./db/import-notes');
+  const { importSemester } = require('./db/import-quizzes');
+
+  console.log('[import] RUN_IMPORT=1 — seeding subjects/admin, then importing notes and quizzes...');
+  await seed();
+
+  const notes = await importNotes({});
+  console.log(`[import] notes succeeded: ${notes.imported}, failed: ${notes.failed.length}, already present: ${notes.skippedDuplicate}.`);
+  for (const failure of notes.failed) {
+    console.warn(`[import]   note failed: ${failure.file} — ${failure.reason}`);
+  }
+
+  let quizInserted = 0;
+  let quizSkipped = 0;
+  const quizFailed = [];
+  for (const sem of SEMESTERS) {
+    try {
+      const result = await importSemester(sem);
+      quizInserted += result.insertedQuizzes;
+      quizSkipped += result.skippedQuizzes;
+      console.log(`[import] ${sem}: ${result.insertedQuizzes} succeeded, ${result.skippedQuizzes} already present.`);
+    } catch (err) {
+      quizFailed.push(sem);
+      console.warn(`[import] ${sem} failed: ${err.message}`);
+    }
+  }
+  console.log(`[import] quizzes succeeded: ${quizInserted}, failed semesters: ${quizFailed.length}${quizFailed.length ? ' (' + quizFailed.join(', ') + ')' : ''}, already present: ${quizSkipped}.`);
+  console.log('[import] Startup import finished.');
+}
 
 async function start() {
   // Create any missing tables before accepting traffic. schema.sql only ever
@@ -17,6 +59,15 @@ async function start() {
   server = app.listen(config.port, host, () => {
     console.log(`LearnHub API server listening on ${host}:${config.port} (${config.siteUrl})`);
     console.log(`Environment: ${config.nodeEnv}`);
+
+    // Optional one-off import. Started only AFTER the server is listening so the
+    // platform health check can never time out waiting for it; run in the
+    // background and never let a failure take the server down.
+    if (process.env.RUN_IMPORT === '1') {
+      runStartupImport().catch((err) => {
+        console.error('[import] Startup import failed. The server keeps running:', err.message);
+      });
+    }
   });
 
   // Configure HTTP timeouts for large file uploads (up to 500 MB)

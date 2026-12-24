@@ -30,6 +30,10 @@ WORKDIR /app
 COPY --from=server-deps /app/server/node_modules ./server/node_modules
 COPY server/ ./server/
 COPY --from=client-build /app/client/dist ./client/dist
+# Seed content for the optional one-off import (RUN_IMPORT=1): notes/ PDFs and
+# quiz-data/ JSON. Kept out of the runtime path otherwise.
+COPY notes/ ./notes/
+COPY quiz-data/ ./quiz-data/
 # Root package.json so a platform-supplied `npm start` at /app also resolves
 # (its start script delegates to the server package).
 COPY package.json ./package.json

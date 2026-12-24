@@ -44,6 +44,16 @@ if (databaseUrl) {
   }
 }
 
+// Optional S3-compatible object storage (Backblaze B2, Cloudflare R2, ...).
+// When the endpoint, bucket and credentials are all present, uploaded files are
+// stored in the bucket instead of the local uploads/ folder so they survive
+// container restarts. Left unset (the local default) the app keeps using disk.
+const s3Endpoint = (process.env.S3_ENDPOINT || '').trim();
+const s3Bucket = (process.env.S3_BUCKET || '').trim();
+const s3AccessKeyId = (process.env.S3_ACCESS_KEY_ID || '').trim();
+const s3SecretAccessKey = (process.env.S3_SECRET_ACCESS_KEY || '').trim();
+const s3Enabled = Boolean(s3Endpoint && s3Bucket && s3AccessKeyId && s3SecretAccessKey);
+
 const config = {
   port: parseInt(process.env.PORT, 10) || 3000,
   nodeEnv: process.env.NODE_ENV || 'development',
@@ -69,6 +79,20 @@ const config = {
 
   // Private upload directory (outside any public/static root)
   uploadDir: path.resolve(__dirname, '../../uploads'),
+
+  // S3-compatible object storage, enabled only when fully configured. Null means
+  // files stay on the local disk (development / default).
+  s3: s3Enabled
+    ? {
+        endpoint: s3Endpoint,
+        region: (process.env.S3_REGION || 'auto').trim(),
+        bucket: s3Bucket,
+        accessKeyId: s3AccessKeyId,
+        secretAccessKey: s3SecretAccessKey,
+        forcePathStyle: /^(1|true|yes|on)$/i.test((process.env.S3_FORCE_PATH_STYLE || '').trim())
+      }
+    : null,
+
   // Static React build served in production
   clientDistDir: path.resolve(__dirname, '../../../client/dist'),
 

@@ -16,8 +16,6 @@ client/dist
 server/uploads
 
 # Big / irrelevant to the runtime image
-notes
-quiz-data
 selenium
 tests
 docs

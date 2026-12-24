@@ -4,7 +4,8 @@ const crypto = require('crypto');
 const { pool } = require('./pool');
 const { runMigrations } = require('./migrate');
 const config = require('../config/env');
-const { validateFileForUpload, computeFileHash, safeDeleteFile } = require('../middleware/upload');
+const { validateFileForUpload, computeFileHash } = require('../middleware/upload');
+const storageService = require('../services/storageService');
 
 const LOWERCASE_WORDS = new Set(['and', 'or', 'of', 'the', 'in', 'to', 'for', 'with', 'on', 'at', 'by', 'as']);
 
@@ -141,14 +142,14 @@ async function importNotes(options = {}) {
         }
 
         const destFilename = `${crypto.randomUUID()}.${validation.ext}`;
-        const destPath = path.join(config.uploadDir, destFilename);
 
         const title = deriveReadableTitle(fileEntry.name);
         const topic = title.slice(0, 100);
         const description = `Student-prepared study notes for ${subject.name} (Semester ${semDir.semester}).`;
 
         try {
-          fs.copyFileSync(srcPath, destPath);
+          // Local mode copies into uploads/; a configured bucket stores it remotely.
+          await storageService.uploadFile(srcPath, destFilename, validation.mimeType);
 
           await pool.query(
             `INSERT INTO materials (
@@ -176,7 +177,7 @@ async function importNotes(options = {}) {
           summary.imported++;
           log(`Imported: ${relLabel} -> "${title}"`);
         } catch (err) {
-          safeDeleteFile(destPath);
+          await storageService.deleteObject(destFilename);
           summary.failed.push({ file: relLabel, reason: err.message });
         }
       }

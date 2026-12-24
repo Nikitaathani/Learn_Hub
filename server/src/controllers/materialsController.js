@@ -3,6 +3,7 @@ const config = require('../config/env');
 const materialsRepository = require('../repositories/materialsRepository');
 const subjectsRepository = require('../repositories/subjectsRepository');
 const materialsService = require('../services/materialsService');
+const storageService = require('../services/storageService');
 const { validateCsrfToken } = require('../middleware/csrf');
 const { validateFileForUpload, computeFileHash, safeDeleteFile } = require('../middleware/upload');
 
@@ -101,6 +102,8 @@ async function postUpload(req, res, next) {
       });
     }
 
+    const fileKey = req.file.filename;
+
     try {
       const sanitizedOriginalName = path.basename(req.file.originalname).replace(/[\r\n\0]/g, '').trim();
       const contentHash = await computeFileHash(req.file.path);
@@ -110,13 +113,21 @@ async function postUpload(req, res, next) {
       const reviewedBy = isAdmin ? req.session.user.id : null;
       const reviewedAt = isAdmin ? new Date() : null;
 
+      // Move the file into durable storage when a bucket is configured; the
+      // container's local upload directory is wiped on every deploy. In local
+      // mode the file already sits in uploads/ under fileKey, so nothing to do.
+      if (storageService.remoteEnabled()) {
+        await storageService.uploadFile(req.file.path, fileKey, req.file.mimetype);
+        safeDeleteFile(req.file.path);
+      }
+
       const id = await materialsRepository.create({
         title: values.title,
         description: values.description || null,
         subject_id: parsedSubjectId,
         topic: values.topic,
         semester: parsedSemester,
-        file_path: req.file.filename,
+        file_path: fileKey,
         original_filename: sanitizedOriginalName,
         file_size: req.file.size,
         mime_type: req.file.mimetype,
@@ -136,7 +147,11 @@ async function postUpload(req, res, next) {
 
       return res.status(201).json({ data: { id, status: initialStatus, redirect, message } });
     } catch (insertErr) {
-      if (req.file) safeDeleteFile(req.file.path);
+      if (storageService.remoteEnabled()) {
+        await storageService.deleteObject(fileKey);
+      } else if (req.file) {
+        safeDeleteFile(req.file.path);
+      }
       return next(insertErr);
     }
   } catch (err) {
@@ -222,8 +237,7 @@ async function postDeleteMaterial(req, res, next) {
       return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'You can only delete your own uploaded materials.' } });
     }
 
-    const absPath = materialsService.resolveSafeUploadPath(material.file_path);
-    if (absPath) safeDeleteFile(absPath);
+    await storageService.deleteObject(material.file_path);
 
     await materialsRepository.remove(id);
 
@@ -254,8 +268,8 @@ async function downloadMaterial(req, res, next) {
       return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'File not found.' } });
     }
 
-    const absPath = materialsService.resolveSafeUploadPath(material.file_path);
-    if (!absPath) {
+    const file = await storageService.openReadStream(material.file_path);
+    if (!file) {
       return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'File not found.' } });
     }
 
@@ -263,7 +277,9 @@ async function downloadMaterial(req, res, next) {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Content-Type', material.mime_type || 'application/octet-stream');
     res.setHeader('Content-Disposition', `attachment; filename="${safeFilename}"`);
-    res.sendFile(absPath);
+    if (file.contentLength) res.setHeader('Content-Length', String(file.contentLength));
+    file.stream.on('error', () => { if (!res.headersSent) res.status(500); res.end(); });
+    return file.stream.pipe(res);
   } catch (err) {
     next(err);
   }
@@ -295,8 +311,8 @@ async function viewMaterial(req, res, next) {
       });
     }
 
-    const absPath = materialsService.resolveSafeUploadPath(material.file_path);
-    if (!absPath) {
+    const file = await storageService.openReadStream(material.file_path);
+    if (!file) {
       return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'File not found.' } });
     }
 
@@ -305,7 +321,9 @@ async function viewMaterial(req, res, next) {
     res.setHeader('Content-Type', material.mime_type || 'application/octet-stream');
     res.setHeader('Content-Disposition', `inline; filename="${safeFilename}"`);
     res.setHeader('Content-Security-Policy', "default-src 'self'; object-src 'self'; img-src 'self'; frame-ancestors 'none';");
-    res.sendFile(absPath);
+    if (file.contentLength) res.setHeader('Content-Length', String(file.contentLength));
+    file.stream.on('error', () => { if (!res.headersSent) res.status(500); res.end(); });
+    return file.stream.pipe(res);
   } catch (err) {
     next(err);
   }

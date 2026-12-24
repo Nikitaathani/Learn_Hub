@@ -84,12 +84,14 @@ async function seed() {
   console.log('Seeding initial administrator account from configuration...');
   const passwordHash = await bcrypt.hash(config.adminPassword, 12);
 
+  // Only create the admin on first run. On later runs (e.g. the one-off import
+  // or every restart) the existing account is left untouched, so a password
+  // changed in the app is never reset back to ADMIN_PASSWORD.
   await pool.query(
     `INSERT INTO users (name, email, password_hash, role, is_active)
      VALUES (?, ?, ?, 'admin', 1)
      ON DUPLICATE KEY UPDATE
        name = VALUES(name),
-       password_hash = VALUES(password_hash),
        role = 'admin',
        is_active = 1,
        updated_at = CURRENT_TIMESTAMP`,
