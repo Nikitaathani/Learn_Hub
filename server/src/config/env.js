@@ -11,6 +11,39 @@ dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
 const dbSslEnabled = /^(1|true|yes|on)$/i.test((process.env.DB_SSL || '').trim());
 const dbSsl = dbSslEnabled ? { minVersion: 'TLSv1.2', rejectUnauthorized: true } : undefined;
 
+// Managed hosts (EthioDeploy, Render, Railway, Aiven, PlanetScale, TiDB, ...)
+// expose a single connection string. When DATABASE_URL is set it takes
+// precedence over the individual DB_* variables; otherwise the DB_* variables
+// are used, which is what local development needs.
+function parseDatabaseUrl(raw) {
+  const url = new URL(raw);
+  const sslFlag = (
+    url.searchParams.get('ssl') ||
+    url.searchParams.get('ssl-mode') ||
+    url.searchParams.get('sslmode') ||
+    ''
+  ).toLowerCase();
+  const wantsSsl = /^(1|true|yes|on|require|required|verify_ca|verify_identity)$/.test(sslFlag);
+  return {
+    host: url.hostname,
+    port: url.port ? parseInt(url.port, 10) : 3306,
+    user: decodeURIComponent(url.username || ''),
+    password: decodeURIComponent(url.password || ''),
+    database: decodeURIComponent((url.pathname || '').replace(/^\/+/, '')) || 'learnhub',
+    ssl: wantsSsl ? { minVersion: 'TLSv1.2', rejectUnauthorized: true } : undefined
+  };
+}
+
+const databaseUrl = (process.env.DATABASE_URL || '').trim();
+let dbFromUrl = null;
+if (databaseUrl) {
+  try {
+    dbFromUrl = parseDatabaseUrl(databaseUrl);
+  } catch (err) {
+    throw new Error(`Invalid DATABASE_URL: ${err.message}`);
+  }
+}
+
 const config = {
   port: parseInt(process.env.PORT, 10) || 3000,
   nodeEnv: process.env.NODE_ENV || 'development',
@@ -20,15 +53,19 @@ const config = {
   adminPassword: process.env.ADMIN_PASSWORD || 'AdminSecurePass2026!',
   maxFileSizeMb: parseInt(process.env.MAX_FILE_SIZE_MB, 10) || 500,
 
-  // MySQL connection pool configuration
-  db: {
-    host: process.env.DB_HOST || 'localhost',
-    port: parseInt(process.env.DB_PORT, 10) || 3306,
-    user: process.env.DB_USER || '',
-    password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'learnhub',
-    ssl: dbSsl
-  },
+  // MySQL connection pool configuration. DATABASE_URL (managed host) wins;
+  // otherwise the DB_HOST / DB_PORT / DB_USER / DB_PASSWORD / DB_NAME block is
+  // used, which is what local development and docker-compose rely on.
+  db: dbFromUrl
+    ? { ...dbFromUrl, ssl: dbFromUrl.ssl || dbSsl }
+    : {
+        host: process.env.DB_HOST || 'localhost',
+        port: parseInt(process.env.DB_PORT, 10) || 3306,
+        user: process.env.DB_USER || '',
+        password: process.env.DB_PASSWORD || '',
+        database: process.env.DB_NAME || 'learnhub',
+        ssl: dbSsl
+      },
 
   // Private upload directory (outside any public/static root)
   uploadDir: path.resolve(__dirname, '../../uploads'),

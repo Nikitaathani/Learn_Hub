@@ -1,8 +1,12 @@
 const app = require('./app');
 const config = require('./config/env');
 
-const server = app.listen(config.port, () => {
-  console.log(`LearnHub API server running at ${config.siteUrl} on port ${config.port}`);
+// Bind to every interface so the platform proxy / container network can reach
+// the app. Some PaaS platforms inject HOST; never default to localhost-only.
+const host = process.env.HOST || '0.0.0.0';
+
+const server = app.listen(config.port, host, () => {
+  console.log(`LearnHub API server listening on ${host}:${config.port} (${config.siteUrl})`);
   console.log(`Environment: ${config.nodeEnv}`);
 });
 
