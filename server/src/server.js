@@ -59,6 +59,19 @@ async function start() {
   server = app.listen(config.port, host, () => {
     console.log(`LearnHub API server listening on ${host}:${config.port} (${config.siteUrl})`);
     console.log(`Environment: ${config.nodeEnv}`);
+    console.log(
+      '[storage] S3 env present -> endpoint:%s region:%s bucket:%s keyId:%s secret:%s',
+      Boolean(process.env.S3_ENDPOINT),
+      Boolean(process.env.S3_REGION),
+      Boolean(process.env.S3_BUCKET),
+      Boolean(process.env.S3_ACCESS_KEY_ID),
+      Boolean(process.env.S3_SECRET_ACCESS_KEY)
+    );
+    console.log(
+      config.s3
+        ? `[storage] Object storage enabled: bucket "${config.s3.bucket}" at ${config.s3.endpoint} (region ${config.s3.region}).`
+        : '[storage] Object storage NOT configured — uploads go to local disk and are lost on redeploy.'
+    );
 
     // Optional one-off import. Started only AFTER the server is listening so the
     // platform health check can never time out waiting for it; run in the

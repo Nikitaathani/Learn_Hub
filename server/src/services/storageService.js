@@ -66,6 +66,7 @@ async function uploadFile(sourcePath, key, contentType) {
     if (path.resolve(sourcePath) !== path.resolve(dest)) {
       fs.copyFileSync(sourcePath, dest);
     }
+    console.log(`[storage] saved to local disk: ${safe}`);
     return safe;
   }
 
@@ -78,6 +79,7 @@ async function uploadFile(sourcePath, key, contentType) {
       ContentType: contentType || 'application/octet-stream'
     })
   );
+  console.log(`[storage] uploaded to bucket "${config.s3.bucket}": ${safe}`);
   return safe;
 }
 
