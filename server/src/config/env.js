@@ -4,6 +4,13 @@ const dotenv = require('dotenv');
 // Load environment variables from the project root .env file.
 dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
 
+// TLS for the database connection. Managed MySQL-compatible services (TiDB
+// Cloud, PlanetScale, Aiven, ...) require an encrypted connection: set
+// DB_SSL=true there. A local MySQL normally has no TLS, so leave DB_SSL unset
+// for local development and nothing changes.
+const dbSslEnabled = /^(1|true|yes|on)$/i.test((process.env.DB_SSL || '').trim());
+const dbSsl = dbSslEnabled ? { minVersion: 'TLSv1.2', rejectUnauthorized: true } : undefined;
+
 const config = {
   port: parseInt(process.env.PORT, 10) || 3000,
   nodeEnv: process.env.NODE_ENV || 'development',
@@ -19,7 +26,8 @@ const config = {
     port: parseInt(process.env.DB_PORT, 10) || 3306,
     user: process.env.DB_USER || '',
     password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'learnhub'
+    database: process.env.DB_NAME || 'learnhub',
+    ssl: dbSsl
   },
 
   // Private upload directory (outside any public/static root)

@@ -1,0 +1,29 @@
+.git
+.gitignore
+node_modules
+**/node_modules
+
+# Secrets and local env (never bake into an image)
+.env
+.env.production
+.env.*
+!.env.example
+
+# Build output is produced inside the image, not copied in
+client/dist
+
+# Local uploaded files (provided at runtime via a volume)
+server/uploads
+
+# Big / irrelevant to the runtime image
+notes
+quiz-data
+selenium
+tests
+docs
+database
+scripts
+*.log
+PROGRESS.md
+README.md
+run-demo.ps1

@@ -2,6 +2,7 @@ node_modules/
 client/node_modules/
 server/node_modules/
 .env
+.env.production
 client/dist/
 
 # Private uploaded files (keep the directory, ignore its contents)

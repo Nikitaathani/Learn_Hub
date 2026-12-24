@@ -21,6 +21,7 @@ async function runMigrations() {
     user: config.db.user,
     password: config.db.password,
     database: config.db.database,
+    ssl: config.db.ssl,
     charset: 'utf8mb4_unicode_ci',
     multipleStatements: true,
     allowPublicKeyRetrieval: true
