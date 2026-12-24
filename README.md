@@ -380,4 +380,5 @@ sudo certbot --nginx -d learnhub.yourdomain.edu
 - `npm test`: Runs the API test suite (`server/tests/run-tests.js`), covering login/sessions, CSRF on multipart uploads, role restrictions, moderation, path-traversal safety, inline vs attachment View, and quiz scoring. Requires a reachable, seeded MySQL database.
 - `node tests/check-forbidden.js`: Repository-wide scanner ensuring zero em dashes, zero gradients, zero emoji, zero pill buttons, and zero AI marketing copy across the client and server sources.
 #   L e a r n _ H u b  
+ #   L e a r n _ H u b  
  
