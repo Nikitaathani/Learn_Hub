@@ -30,10 +30,16 @@ WORKDIR /app
 COPY --from=server-deps /app/server/node_modules ./server/node_modules
 COPY server/ ./server/
 COPY --from=client-build /app/client/dist ./client/dist
+# Root package.json so a platform-supplied `npm start` at /app also resolves
+# (its start script delegates to the server package).
+COPY package.json ./package.json
 
 # Private upload directory (mount a volume here so files survive restarts).
 RUN mkdir -p /app/server/uploads
 
 EXPOSE 3000
-# server/src/server.js binds config.port (PORT above).
-CMD ["node", "server/src/server.js"]
+# Run the API from the server package: server/package.json's start script is
+# `node src/server.js`. server/src/server.js binds config.port (PORT above) on
+# 0.0.0.0 and creates any missing tables before it starts listening.
+WORKDIR /app/server
+CMD ["node", "src/server.js"]
