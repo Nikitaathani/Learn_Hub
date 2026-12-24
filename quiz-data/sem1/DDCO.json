@@ -1,0 +1,316 @@
+{
+  "subject": "DDCO",
+  "semester": 1,
+  "quizzes": [
+    {
+      "title": "Number Systems and Binary Arithmetic",
+      "topic": "Number Systems",
+      "questions": [
+        {
+          "question": "The binary representation of the decimal number 13 is:",
+          "options": ["1101", "1011", "1110", "1001"],
+          "correct": "A"
+        },
+        {
+          "question": "The decimal value of the binary number 1010 is:",
+          "options": ["12", "10", "8", "14"],
+          "correct": "B"
+        },
+        {
+          "question": "The hexadecimal representation of the binary number 1111 0000 is:",
+          "options": ["0F", "FF", "F0", "E0"],
+          "correct": "C"
+        },
+        {
+          "question": "The 2's complement of the 4-bit binary number 0110 is:",
+          "options": ["1001", "1010", "0110", "1011"],
+          "correct": "B"
+        },
+        {
+          "question": "The 4-bit 2's complement representation of the decimal number -5 is:",
+          "options": ["1101", "1010", "0101", "1011"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Boolean Algebra and Logic Gates",
+      "topic": "Boolean Algebra",
+      "questions": [
+        {
+          "question": "The output of a two-input AND gate is 1 only when:",
+          "options": ["both inputs are 1", "either input is 1", "both inputs are 0", "the inputs differ"],
+          "correct": "A"
+        },
+        {
+          "question": "The Boolean expression A + A*B simplifies to:",
+          "options": ["B", "A", "A + B", "A*B"],
+          "correct": "B"
+        },
+        {
+          "question": "The output of a NAND gate is 0 only when:",
+          "options": ["all inputs are 0", "the inputs differ", "any input is 1", "all inputs are 1"],
+          "correct": "D"
+        },
+        {
+          "question": "According to De Morgan's theorem, the complement of (A*B) equals:",
+          "options": ["A' + B'", "A' * B'", "A + B", "A*B"],
+          "correct": "A"
+        },
+        {
+          "question": "The Boolean expression A*(A + B) simplifies to:",
+          "options": ["B", "A + B", "A", "A*B"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Karnaugh Maps and Logic Simplification",
+      "topic": "K-Maps",
+      "questions": [
+        {
+          "question": "A Karnaugh map is primarily used to:",
+          "options": ["count clock pulses", "measure voltage", "simplify Boolean expressions", "store data"],
+          "correct": "C"
+        },
+        {
+          "question": "In a Karnaugh map, two adjacent cells differ by how many variables?",
+          "options": ["two variables", "one variable", "three variables", "zero variables"],
+          "correct": "B"
+        },
+        {
+          "question": "The number of cells in a 3-variable Karnaugh map is:",
+          "options": ["4", "8", "6", "16"],
+          "correct": "B"
+        },
+        {
+          "question": "Grouping a pair of adjacent 1s in a Karnaugh map eliminates:",
+          "options": ["one variable", "two variables", "three variables", "no variable"],
+          "correct": "A"
+        },
+        {
+          "question": "The minimal sum-of-products form of the function F(A, B, C) = sum of minterms m(0, 1, 2, 3) is:",
+          "options": ["A", "B'", "C'", "A'"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Combinational Logic Circuits",
+      "topic": "Combinational Logic",
+      "questions": [
+        {
+          "question": "The output of a combinational circuit depends only on:",
+          "options": ["past inputs only", "the clock only", "future inputs", "the current inputs only"],
+          "correct": "D"
+        },
+        {
+          "question": "Which of the following is NOT a combinational circuit?",
+          "options": ["half adder", "multiplexer", "flip-flop", "decoder"],
+          "correct": "C"
+        },
+        {
+          "question": "The number of inputs of a full adder is:",
+          "options": ["2", "3", "4", "1"],
+          "correct": "B"
+        },
+        {
+          "question": "A decoder with 3 input lines can activate at most how many output lines?",
+          "options": ["3", "6", "8", "9"],
+          "correct": "C"
+        },
+        {
+          "question": "The Boolean function implemented by a 2-to-1 multiplexer with select line S and data inputs I0 and I1 is:",
+          "options": ["S*I0 + S'*I1", "S'*I0 + S*I1", "S*I0 + S*I1", "I0 + I1"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Adders, Subtractors and Comparators",
+      "topic": "Arithmetic Circuits",
+      "questions": [
+        {
+          "question": "A half adder produces which two outputs?",
+          "options": ["sum and carry", "sum and difference", "carry and borrow", "quotient and remainder"],
+          "correct": "A"
+        },
+        {
+          "question": "The sum output of a half adder is obtained using which gate?",
+          "options": ["AND", "OR", "XOR", "NOT"],
+          "correct": "C"
+        },
+        {
+          "question": "The carry output of a half adder is obtained using which gate?",
+          "options": ["XOR", "AND", "OR", "NAND"],
+          "correct": "B"
+        },
+        {
+          "question": "A full adder can be built from:",
+          "options": ["two half adders and an AND gate", "one half adder and a NOT gate", "three half adders", "two half adders and an OR gate"],
+          "correct": "D"
+        },
+        {
+          "question": "Binary subtraction A - B using 2's complement is performed as:",
+          "options": ["A + B", "A + (2's complement of B)", "A - B directly", "(1's complement of A) + B"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Multiplexers, Decoders and Encoders",
+      "topic": "MSI Combinational Blocks",
+      "questions": [
+        {
+          "question": "A multiplexer with n select lines has how many data inputs?",
+          "options": ["n", "n^2", "2^n", "2n"],
+          "correct": "C"
+        },
+        {
+          "question": "A multiplexer is also known as a:",
+          "options": ["data distributor", "data selector", "code converter", "counter"],
+          "correct": "B"
+        },
+        {
+          "question": "An encoder performs:",
+          "options": ["many-to-one conversion", "one-to-many conversion", "analog-to-digital conversion only", "multiplication"],
+          "correct": "A"
+        },
+        {
+          "question": "A 4-to-1 multiplexer requires how many select lines?",
+          "options": ["1", "2", "3", "4"],
+          "correct": "B"
+        },
+        {
+          "question": "A decoder with 2 select lines and an enable input is commonly used to:",
+          "options": ["multiplex signals", "count pulses", "amplify signals", "select one of four outputs"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Latches and Flip-Flops",
+      "topic": "Sequential Storage Elements",
+      "questions": [
+        {
+          "question": "A flip-flop is best described as a:",
+          "options": ["combinational circuit", "decoder", "memory storage element", "multiplexer"],
+          "correct": "C"
+        },
+        {
+          "question": "The two inputs of a basic SR latch are called:",
+          "options": ["set and reset", "clock and data", "sum and carry", "read and write"],
+          "correct": "A"
+        },
+        {
+          "question": "The next state of a D flip-flop is:",
+          "options": ["the complement of D", "equal to D", "always 0", "always 1"],
+          "correct": "B"
+        },
+        {
+          "question": "A JK flip-flop with J = 1 and K = 1 will:",
+          "options": ["hold its state", "reset", "set", "toggle"],
+          "correct": "D"
+        },
+        {
+          "question": "A T flip-flop with T = 1 will:",
+          "options": ["hold its state", "toggle on each clock", "reset to 0", "set to 1"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Sequential Circuits and Counters",
+      "topic": "Counters",
+      "questions": [
+        {
+          "question": "The output of a sequential circuit depends on:",
+          "options": ["current inputs only", "current inputs and the present state", "future inputs", "only the clock frequency"],
+          "correct": "B"
+        },
+        {
+          "question": "An n-bit binary counter can count up to:",
+          "options": ["2^n - 1", "n", "2n", "n^2"],
+          "correct": "A"
+        },
+        {
+          "question": "The modulus (number of states) of a 4-bit binary counter is:",
+          "options": ["4", "16", "8", "15"],
+          "correct": "B"
+        },
+        {
+          "question": "A ripple counter is also called a/an:",
+          "options": ["synchronous counter", "ring counter", "shift register", "asynchronous counter"],
+          "correct": "D"
+        },
+        {
+          "question": "An n-stage ring counter built from n flip-flops has how many distinct states in a normal cycle?",
+          "options": ["2^n", "2n", "n", "n - 1"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Registers and Shift Registers",
+      "topic": "Registers",
+      "questions": [
+        {
+          "question": "A register is a group of flip-flops used to store:",
+          "options": ["one bit", "multiple bits of data", "analog signals", "instructions only"],
+          "correct": "B"
+        },
+        {
+          "question": "A shift register can move data:",
+          "options": ["only to the left", "only to the right", "vertically", "to the left or to the right"],
+          "correct": "D"
+        },
+        {
+          "question": "A serial-in serial-out (SISO) shift register has:",
+          "options": ["one data input and one data output", "parallel inputs only", "no clock input", "two select lines"],
+          "correct": "A"
+        },
+        {
+          "question": "A 4-bit parallel-in parallel-out register uses how many flip-flops?",
+          "options": ["2", "8", "4", "16"],
+          "correct": "C"
+        },
+        {
+          "question": "To convert serial data into parallel data, which register type is used?",
+          "options": ["SISO", "SIPO", "PISO", "PIPO"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Memory Hierarchy and Basic CPU Organization",
+      "topic": "Memory and CPU Basics",
+      "questions": [
+        {
+          "question": "The fastest memory in a computer is usually:",
+          "options": ["main memory", "cache", "secondary storage", "registers"],
+          "correct": "D"
+        },
+        {
+          "question": "RAM is classified as a:",
+          "options": ["volatile memory", "non-volatile memory", "read-only memory", "permanent storage"],
+          "correct": "A"
+        },
+        {
+          "question": "The CPU component that performs arithmetic and logic operations is the:",
+          "options": ["control unit", "cache", "ALU", "bus"],
+          "correct": "C"
+        },
+        {
+          "question": "The program counter (PC) holds the address of:",
+          "options": ["the last instruction executed", "the next instruction to be executed", "the stack pointer", "the accumulator"],
+          "correct": "B"
+        },
+        {
+          "question": "Moving from registers towards secondary storage in the memory hierarchy:",
+          "options": ["access time increases and cost per bit decreases", "access time decreases and cost per bit increases", "both access time and cost increase", "both access time and cost decrease"],
+          "correct": "A"
+        }
+      ]
+    }
+  ]
+}

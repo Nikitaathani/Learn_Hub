@@ -1,0 +1,316 @@
+{
+  "subject": "PE3",
+  "semester": 7,
+  "quizzes": [
+    {
+      "title": "Reinforcement Learning Foundations",
+      "topic": "Reinforcement Learning",
+      "questions": [
+        {
+          "question": "In reinforcement learning, an agent learns by:",
+          "options": ["supervised labels for every action", "interacting with an environment and receiving rewards", "reading a fixed dataset only", "sorting data"],
+          "correct": "B"
+        },
+        {
+          "question": "The reward signal in reinforcement learning defines:",
+          "options": ["the network size", "the learning rate", "what the agent should try to maximize", "the number of states"],
+          "correct": "C"
+        },
+        {
+          "question": "A policy in reinforcement learning maps:",
+          "options": ["states to actions", "rewards to losses", "layers to weights", "data to labels"],
+          "correct": "A"
+        },
+        {
+          "question": "The exploration-exploitation trade-off concerns:",
+          "options": ["training time", "memory use", "network speed", "trying new actions versus using known good actions"],
+          "correct": "D"
+        },
+        {
+          "question": "Unlike supervised learning, reinforcement learning typically lacks:",
+          "options": ["immediate correct labels for each action", "any feedback", "a reward signal", "states"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Markov Decision Processes and Value Functions",
+      "topic": "MDPs",
+      "questions": [
+        {
+          "question": "A Markov Decision Process is defined by states, actions, transitions, rewards and:",
+          "options": ["a sort key", "an encryption key", "a discount factor", "a color map"],
+          "correct": "C"
+        },
+        {
+          "question": "The Markov property states that the next state depends on:",
+          "options": ["only the current state and action", "the entire history", "random noise only", "the future"],
+          "correct": "A"
+        },
+        {
+          "question": "The value function V(s) of an MDP represents:",
+          "options": ["the number of actions", "the learning rate", "the state size", "the expected return starting from state s"],
+          "correct": "D"
+        },
+        {
+          "question": "The discount factor gamma (between 0 and 1) controls:",
+          "options": ["the learning rate", "how much future rewards are valued relative to immediate ones", "the batch size", "the number of states"],
+          "correct": "B"
+        },
+        {
+          "question": "An optimal policy maximizes:",
+          "options": ["the number of states", "the memory used", "the expected cumulative discounted reward", "the number of actions"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Q-Learning and Policy Gradients",
+      "topic": "Q-Learning",
+      "questions": [
+        {
+          "question": "Q-learning estimates:",
+          "options": ["the number of states", "the value of taking an action in a given state", "the learning rate", "the reward only"],
+          "correct": "B"
+        },
+        {
+          "question": "Q-learning is an off-policy method because:",
+          "options": ["it requires the current policy", "it ignores rewards", "it cannot explore", "it learns the optimal value regardless of the behavior policy"],
+          "correct": "D"
+        },
+        {
+          "question": "The Q-learning update rule uses:",
+          "options": ["the maximum Q-value of the next state", "only the current reward", "the previous state only", "the discount factor only"],
+          "correct": "A"
+        },
+        {
+          "question": "Policy gradient methods directly:",
+          "options": ["store a Q-table", "sort states", "optimize the policy parameters to maximize expected reward", "remove the environment"],
+          "correct": "C"
+        },
+        {
+          "question": "The exploration parameter epsilon in epsilon-greedy controls:",
+          "options": ["the learning rate", "the chance of choosing a random action", "the discount factor", "the batch size"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Blockchain Fundamentals",
+      "topic": "Blockchain",
+      "questions": [
+        {
+          "question": "A blockchain is best described as:",
+          "options": ["a single central database", "a type of CPU", "a network cable", "a distributed, append-only ledger of transactions"],
+          "correct": "D"
+        },
+        {
+          "question": "Each block in a blockchain typically contains:",
+          "options": ["only a timestamp", "a hash of the previous block and a set of transactions", "a password", "an image"],
+          "correct": "B"
+        },
+        {
+          "question": "Immutability of a blockchain means that:",
+          "options": ["blocks are deleted often", "data is never stored", "once recorded, past data is very hard to alter", "entries can be edited freely"],
+          "correct": "C"
+        },
+        {
+          "question": "Cryptographic hashes link blocks so that:",
+          "options": ["altering an earlier block would change all later hashes", "blocks become random", "data is compressed", "users are hidden"],
+          "correct": "A"
+        },
+        {
+          "question": "The first widely known blockchain implementation was:",
+          "options": ["Ethernet", "the World Wide Web", "SMTP", "Bitcoin"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Distributed Ledgers and Consensus",
+      "topic": "Distributed Ledgers",
+      "questions": [
+        {
+          "question": "A distributed ledger is:",
+          "options": ["maintained by a single authority", "replicated across many participants who agree on its state", "stored on one disk", "never shared"],
+          "correct": "B"
+        },
+        {
+          "question": "Proof of Work achieves consensus by:",
+          "options": ["voting equally", "random selection", "requiring participants to solve a computationally hard puzzle", "central approval"],
+          "correct": "C"
+        },
+        {
+          "question": "Proof of Stake selects validators based on:",
+          "options": ["the amount of stake they hold", "their physical location", "their network speed", "a random draw only"],
+          "correct": "A"
+        },
+        {
+          "question": "A key goal of blockchain consensus is to:",
+          "options": ["maximize latency", "hide transactions", "delete history", "agree on a single valid history despite faulty or malicious nodes"],
+          "correct": "D"
+        },
+        {
+          "question": "Practical Byzantine Fault Tolerance is designed to tolerate:",
+          "options": ["no faults", "crash faults only", "byzantine nodes that may behave arbitrarily", "network speed issues"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Smart Contracts",
+      "topic": "Smart Contracts",
+      "questions": [
+        {
+          "question": "A smart contract is:",
+          "options": ["a legal document on paper", "a self-executing program stored on a blockchain", "a hardware device", "a type of wallet"],
+          "correct": "B"
+        },
+        {
+          "question": "Smart contracts are executed:",
+          "options": ["only manually by a lawyer", "once a year", "automatically when predefined conditions are met", "never"],
+          "correct": "C"
+        },
+        {
+          "question": "The main language used for smart contracts on Ethereum is:",
+          "options": ["Solidity", "HTML", "SQL", "Bash"],
+          "correct": "A"
+        },
+        {
+          "question": "Because smart contract code lives on a blockchain, it is:",
+          "options": ["easily editable", "hidden from everyone", "never executed", "generally immutable once deployed"],
+          "correct": "D"
+        },
+        {
+          "question": "A common risk of smart contracts is:",
+          "options": ["they cannot store data", "bugs that are hard to fix after deployment", "too much human intervention", "they require no gas"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Parallel Computing and High-Performance Computing",
+      "topic": "Parallel Computing",
+      "questions": [
+        {
+          "question": "Parallel computing improves performance by:",
+          "options": ["running one instruction at a time", "executing multiple computations simultaneously", "reducing the dataset", "slowing the CPU"],
+          "correct": "B"
+        },
+        {
+          "question": "Amdahl's law describes:",
+          "options": ["the maximum speedup limited by the sequential portion of a program", "the number of processors", "the memory size", "the network speed"],
+          "correct": "A"
+        },
+        {
+          "question": "Shared-memory parallelism means:",
+          "options": ["processors have no memory", "processors exchange messages only", "multiple processors access a common memory space", "each processor has a private disk"],
+          "correct": "C"
+        },
+        {
+          "question": "Message passing is a model in which processes:",
+          "options": ["share one variable", "never communicate", "use no memory", "communicate by sending messages to each other"],
+          "correct": "D"
+        },
+        {
+          "question": "Strong scaling refers to:",
+          "options": ["reducing the problem size", "increasing the number of processors while keeping the problem size fixed", "increasing the problem size with processors", "using one processor"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "OpenMP and Shared-Memory Parallelism",
+      "topic": "OpenMP",
+      "questions": [
+        {
+          "question": "OpenMP is primarily used for:",
+          "options": ["distributed message passing", "GPU kernels", "shared-memory multiprocessor programming", "web design"],
+          "correct": "C"
+        },
+        {
+          "question": "OpenMP parallel regions are expressed using:",
+          "options": ["compiler directives (pragmas)", "function calls only", "assembly code", "HTML tags"],
+          "correct": "A"
+        },
+        {
+          "question": "A data race in a parallel program occurs when:",
+          "options": ["only one thread runs", "no threads exist", "the program is sequential", "multiple threads access shared data concurrently without proper synchronization"],
+          "correct": "D"
+        },
+        {
+          "question": "A critical section in OpenMP ensures that:",
+          "options": ["threads are deleted", "only one thread executes the enclosed code at a time", "memory is freed", "loops run once"],
+          "correct": "B"
+        },
+        {
+          "question": "The 'reduction' clause in OpenMP is used to:",
+          "options": ["combine values from threads using an operator such as sum", "duplicate all variables", "stop all threads", "encrypt data"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "CUDA and GPU Computing",
+      "topic": "GPU Computing",
+      "questions": [
+        {
+          "question": "CUDA is a platform for:",
+          "options": ["web development", "database design", "network routing", "general-purpose computing on NVIDIA GPUs"],
+          "correct": "D"
+        },
+        {
+          "question": "GPU computing is well suited to:",
+          "options": ["highly data-parallel tasks like matrix operations", "sequential control-heavy code", "file editing", "printing"],
+          "correct": "A"
+        },
+        {
+          "question": "In CUDA, a kernel is:",
+          "options": ["the operating system", "a function that runs on the GPU in parallel across many threads", "a file format", "a network protocol"],
+          "correct": "B"
+        },
+        {
+          "question": "Warps in CUDA group threads so that they:",
+          "options": ["run on different GPUs", "never execute", "execute instructions together in a coordinated way", "store data"],
+          "correct": "C"
+        },
+        {
+          "question": "A major limitation of GPU computation is:",
+          "options": ["it cannot do arithmetic", "it needs no memory", "it runs only one thread", "it handles only parallel workloads with limited support for complex branching"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Cloud-Native SRE and Observability",
+      "topic": "Cloud-Native SRE",
+      "questions": [
+        {
+          "question": "Observability in cloud-native systems refers to the ability to:",
+          "options": ["hide all failures", "understand internal system state from its outputs", "remove logs", "reduce replicas"],
+          "correct": "B"
+        },
+        {
+          "question": "The three main pillars of observability are:",
+          "options": ["CPU, memory and disk", "write, read and delete", "metrics, logs and traces", "design, build and deploy"],
+          "correct": "C"
+        },
+        {
+          "question": "An SLO (service level objective) specifies:",
+          "options": ["a target reliability level for a service", "a hardware budget", "a programming language", "a network cable type"],
+          "correct": "A"
+        },
+        {
+          "question": "An error budget in SRE is:",
+          "options": ["money for hardware", "a logging tool", "a backup disk", "the acceptable amount of unreliability allowed by an SLO"],
+          "correct": "D"
+        },
+        {
+          "question": "Distributed tracing helps engineers to:",
+          "options": ["delete logs", "follow a request across multiple services", "compress data", "increase latency"],
+          "correct": "B"
+        }
+      ]
+    }
+  ]
+}

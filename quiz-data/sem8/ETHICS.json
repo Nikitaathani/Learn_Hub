@@ -1,0 +1,316 @@
+{
+  "subject": "ETHICS",
+  "semester": 8,
+  "quizzes": [
+    {
+      "title": "Engineering Ethics and Codes of Conduct",
+      "topic": "Engineering Ethics",
+      "questions": [
+        {
+          "question": "A professional code of conduct for engineers primarily exists to:",
+          "options": ["guide ethical behaviour and protect the public interest", "increase salaries", "replace all laws", "prevent innovation"],
+          "correct": "A"
+        },
+        {
+          "question": "A central principle in most engineering codes is to:",
+          "options": ["maximise profit at any cost", "ignore safety concerns", "hold the safety, health and welfare of the public paramount", "avoid accountability"],
+          "correct": "C"
+        },
+        {
+          "question": "If a design is found to be unsafe, an ethical engineer should:",
+          "options": ["hide the finding", "ignore it", "proceed anyway", "report and address the safety issue"],
+          "correct": "D"
+        },
+        {
+          "question": "Acting only within one's area of competence is important because it:",
+          "options": ["limits growth", "prevents harm that could result from unqualified decisions", "is not required", "always slows progress"],
+          "correct": "B"
+        },
+        {
+          "question": "Professional codes of conduct are typically:",
+          "options": ["guidelines that inform, but do not replace, individual ethical judgement", "legally binding contracts only", "irrelevant to practice", "optional slogans"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Moral Reasoning and Ethical Theories",
+      "topic": "Ethical Theory",
+      "questions": [
+        {
+          "question": "A consequentialist theory judges actions mainly by:",
+          "options": ["the intentions alone", "their outcomes or consequences", "the person's social status", "the rules followed"],
+          "correct": "B"
+        },
+        {
+          "question": "Deontological ethics focuses on:",
+          "options": ["duties and rules regardless of consequences", "only the results", "maximising pleasure", "personal gain"],
+          "correct": "A"
+        },
+        {
+          "question": "Utilitarianism evaluates an action by:",
+          "options": ["its author", "its legality alone", "the overall balance of benefits and harms it produces", "its tradition"],
+          "correct": "C"
+        },
+        {
+          "question": "Virtue ethics asks primarily:",
+          "options": ["what is most profitable", "what is popular", "what the law says", "what a person of good character would do"],
+          "correct": "D"
+        },
+        {
+          "question": "Rights-based ethics emphasises:",
+          "options": ["maximising efficiency", "respecting the entitlements and dignity of individuals", "obeying authority only", "avoiding all rules"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Data Privacy and Protection",
+      "topic": "Data Ethics",
+      "questions": [
+        {
+          "question": "Data minimisation as a privacy principle means:",
+          "options": ["collecting as much data as possible", "keeping data forever", "sharing data widely", "collecting only the data actually needed for a purpose"],
+          "correct": "D"
+        },
+        {
+          "question": "Informed consent for personal data requires that users:",
+          "options": ["are not told anything", "are clearly told how their data will be used and agree to it", "sign without reading", "have no choice"],
+          "correct": "B"
+        },
+        {
+          "question": "Anonymisation of data aims to:",
+          "options": ["remove or alter identifiers so individuals cannot reasonably be identified", "add more names", "publish raw records", "increase the chance of re-identification"],
+          "correct": "A"
+        },
+        {
+          "question": "A data breach occurs when:",
+          "options": ["data is backed up", "data is encrypted", "personal data is accessed or disclosed without authorisation", "data is deleted by its owner"],
+          "correct": "C"
+        },
+        {
+          "question": "Purpose limitation in privacy law means data should:",
+          "options": ["be used for any purpose", "never be stored", "be shared with everyone", "be used only for the purpose for which it was collected"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Algorithmic Fairness and Bias",
+      "topic": "Responsible AI",
+      "questions": [
+        {
+          "question": "Algorithmic bias can arise when:",
+          "options": ["the model is unbiased by design", "data is perfectly representative", "training data or design choices reflect historical unfairness", "the algorithm is never trained"],
+          "correct": "C"
+        },
+        {
+          "question": "A biased training dataset can lead to:",
+          "options": ["perfectly fair outcomes", "no predictions at all", "faster hardware", "unfair or discriminatory model decisions"],
+          "correct": "D"
+        },
+        {
+          "question": "A useful step to reduce bias in a model is to:",
+          "options": ["ignore the data", "audit the data and model for disparate impact across groups", "remove all documentation", "increase the model size only"],
+          "correct": "B"
+        },
+        {
+          "question": "Fairness in machine learning is challenging partly because:",
+          "options": ["different fairness definitions can conflict with each other", "it is fully solved", "it never matters", "models cannot be measured"],
+          "correct": "A"
+        },
+        {
+          "question": "A proxy variable is problematic because it:",
+          "options": ["improves fairness", "can indirectly encode a protected attribute despite not naming it", "has no effect on outcomes", "always removes bias"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Responsible AI",
+      "topic": "Responsible AI",
+      "questions": [
+        {
+          "question": "Responsible AI primarily means developing and using AI systems that are:",
+          "options": ["fair, transparent, accountable and safe", "fast only", "cheap only", "profitable only"],
+          "correct": "A"
+        },
+        {
+          "question": "Explainability in AI is important because it:",
+          "options": ["hides decisions", "helps users understand and trust how decisions are made", "adds bias", "removes accountability"],
+          "correct": "B"
+        },
+        {
+          "question": "Accountability in an AI system means:",
+          "options": ["no one is responsible", "the system is blameless", "clear responsibility exists for the system's outcomes", "users accept all blame"],
+          "correct": "C"
+        },
+        {
+          "question": "Human oversight of a high-stakes AI system is important because it:",
+          "options": ["slows everything down needlessly", "is legally forbidden", "removes transparency", "allows humans to catch errors and exercise judgement"],
+          "correct": "D"
+        },
+        {
+          "question": "Transparency in AI typically involves:",
+          "options": ["disclosing how the system works and where it is used", "hiding its purpose", "concealing its limitations", "denying its use"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Safety-Critical Systems",
+      "topic": "Engineering Ethics",
+      "questions": [
+        {
+          "question": "A safety-critical system is one where failure could:",
+          "options": ["cause minor inconvenience only", "improve performance", "have no consequence", "result in serious harm or loss of life"],
+          "correct": "D"
+        },
+        {
+          "question": "A fail-safe design ensures that when a system fails it:",
+          "options": ["causes maximum damage", "continues unsafely", "enters a safe state", "shuts down randomly"],
+          "correct": "C"
+        },
+        {
+          "question": "Redundancy in a safety-critical system is used to:",
+          "options": ["provide backup so a single failure does not cause system failure", "increase cost without benefit", "introduce more single points of failure", "remove the need for testing"],
+          "correct": "A"
+        },
+        {
+          "question": "The purpose of a hazard analysis is to:",
+          "options": ["increase risk", "identify potential hazards and their causes so they can be mitigated", "approve unsafe designs", "ignore failures"],
+          "correct": "B"
+        },
+        {
+          "question": "Thorough testing and formal verification are especially important for safety-critical systems because:",
+          "options": ["the consequences of failure are trivial", "they are never used in practice", "the consequences of failure can be severe and often irreversible", "they have no requirements"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Whistleblowing and Professional Responsibility",
+      "topic": "Professional Responsibility",
+      "questions": [
+        {
+          "question": "Whistleblowing refers to:",
+          "options": ["hiding wrongdoing", "disclosing wrongdoing within or outside an organisation to correct serious harm", "a marketing strategy", "a legal contract"],
+          "correct": "B"
+        },
+        {
+          "question": "Before blowing the whistle externally, it is often advisable to:",
+          "options": ["try internal channels first, where safe and appropriate", "publish confidential data immediately", "stay silent forever", "destroy the evidence"],
+          "correct": "A"
+        },
+        {
+          "question": "Professional responsibility may require an engineer to:",
+          "options": ["follow orders regardless of harm", "ignore risks", "maximise profit only", "report genuine risks to public safety"],
+          "correct": "D"
+        },
+        {
+          "question": "A common risk faced by whistleblowers is:",
+          "options": ["guaranteed promotion", "immediate popularity", "retaliation such as demotion or dismissal", "no consequence at all"],
+          "correct": "C"
+        },
+        {
+          "question": "Legal protections for whistleblowers exist to:",
+          "options": ["encourage the reporting of serious wrongdoing without fear of unjust retaliation", "punish honest workers", "hide misconduct", "ban internal reporting"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Cyber Law and Digital Rights",
+      "topic": "Cyber Law",
+      "questions": [
+        {
+          "question": "Unauthorised access to a computer system is generally:",
+          "options": ["always a right", "a mere formality", "a criminal offence under cyber law", "encouraged"],
+          "correct": "C"
+        },
+        {
+          "question": "Digital rights typically include:",
+          "options": ["the right to harm others", "privacy, freedom of expression and data protection", "the right to steal data", "the right to bypass the law"],
+          "correct": "B"
+        },
+        {
+          "question": "A data protection law usually gives individuals:",
+          "options": ["rights over their personal data, such as access and correction", "no rights at all", "ownership of others' data", "permission to breach privacy"],
+          "correct": "A"
+        },
+        {
+          "question": "Intellectual property law in cyberspace protects:",
+          "options": ["only physical goods", "nothing digital", "public domain facts", "creative works such as software, text, music and images"],
+          "correct": "D"
+        },
+        {
+          "question": "Engaging in cybercrime, even as a prank, can:",
+          "options": ["never have consequences", "lead to serious legal penalties", "be legally ignored", "earn a reward"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Conflicts of Interest and Professionalism",
+      "topic": "Professional Practice",
+      "questions": [
+        {
+          "question": "A conflict of interest occurs when:",
+          "options": ["personal interests could improperly influence professional judgement", "you follow company policy", "you take a scheduled break", "you meet a deadline"],
+          "correct": "A"
+        },
+        {
+          "question": "The appropriate way to handle a conflict of interest is to:",
+          "options": ["ignore it", "hide it", "exploit it for personal gain", "disclose it and, where necessary, recuse from the decision"],
+          "correct": "D"
+        },
+        {
+          "question": "Accepting a large undisclosed gift from a supplier you evaluate could:",
+          "options": ["improve objectivity", "be ethically neutral always", "create a conflict of interest and undermine objectivity", "strengthen the law"],
+          "correct": "C"
+        },
+        {
+          "question": "Professionalism in the workplace includes:",
+          "options": ["ignoring deadlines", "integrity, accountability and respect for colleagues", "revealing confidential data", "blaming others"],
+          "correct": "B"
+        },
+        {
+          "question": "Recusal from a decision means:",
+          "options": ["ignoring the issue", "secretly deciding anyway", "reporting the wrongdoer", "withdrawing from the decision to avoid bias"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Environmental and Social Responsibility",
+      "topic": "Social Responsibility",
+      "questions": [
+        {
+          "question": "Sustainable engineering aims to:",
+          "options": ["maximise short-term output only", "ignore environmental impact", "meet present needs without harming future generations", "increase waste"],
+          "correct": "C"
+        },
+        {
+          "question": "An environmental impact assessment is used to:",
+          "options": ["identify and evaluate the environmental effects of a proposed project", "increase pollution", "avoid regulation", "hide risks"],
+          "correct": "A"
+        },
+        {
+          "question": "Corporate social responsibility refers to:",
+          "options": ["maximising profit only", "a company's responsibility to act in the interests of society and the environment", "ignoring stakeholders", "avoiding all laws"],
+          "correct": "B"
+        },
+        {
+          "question": "Designing products for recyclability and reduced energy use is an example of:",
+          "options": ["planned obsolescence", "greenwashing", "sustainable design", "excessive consumption"],
+          "correct": "C"
+        },
+        {
+          "question": "Greenwashing refers to:",
+          "options": ["genuinely reducing impact", "auditing emissions", "recycling materials", "falsely marketing a product as environmentally friendly"],
+          "correct": "D"
+        }
+      ]
+    }
+  ]
+}

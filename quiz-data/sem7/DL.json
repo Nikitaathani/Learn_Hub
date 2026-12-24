@@ -1,0 +1,316 @@
+{
+  "subject": "DL",
+  "semester": 7,
+  "quizzes": [
+    {
+      "title": "Neural Networks and Perceptrons",
+      "topic": "Neural Networks",
+      "questions": [
+        {
+          "question": "A perceptron computes its output by:",
+          "options": ["storing the input unchanged", "sorting the inputs", "applying a weighted sum of inputs followed by an activation", "hashing the inputs"],
+          "correct": "C"
+        },
+        {
+          "question": "A single perceptron without hidden layers can only solve problems that are:",
+          "options": ["linearly separable", "nonlinear and complex", "always XOR", "unsolvable"],
+          "correct": "A"
+        },
+        {
+          "question": "The weights of a perceptron are adjusted during:",
+          "options": ["inference only", "rendering", "printing", "training"],
+          "correct": "D"
+        },
+        {
+          "question": "The classic example of a problem a single perceptron cannot solve is:",
+          "options": ["AND", "XOR", "OR", "NOT"],
+          "correct": "B"
+        },
+        {
+          "question": "A bias term in a neuron allows the activation to:",
+          "options": ["be removed", "ignore all weights", "be shifted independently of the inputs", "double the output"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Multilayer Perceptrons and Backpropagation",
+      "topic": "Backpropagation",
+      "questions": [
+        {
+          "question": "A multilayer perceptron differs from a single perceptron by:",
+          "options": ["having no weights", "having one or more hidden layers", "removing activation functions", "using no inputs"],
+          "correct": "B"
+        },
+        {
+          "question": "Backpropagation computes gradients using:",
+          "options": ["random guessing", "matrix inversion only", "the chain rule of calculus", "sorting"],
+          "correct": "C"
+        },
+        {
+          "question": "The loss function in training measures:",
+          "options": ["the number of layers", "the size of the dataset", "the training time", "the difference between predicted and target outputs"],
+          "correct": "D"
+        },
+        {
+          "question": "In backpropagation, gradients are propagated:",
+          "options": ["from the output layer back toward the input layer", "from input to output only", "randomly", "not at all"],
+          "correct": "A"
+        },
+        {
+          "question": "A hidden layer helps a network by:",
+          "options": ["removing the need for data", "learning intermediate feature representations", "reducing accuracy", "deleting gradients"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Activation Functions and Optimizers",
+      "topic": "Activations and Optimizers",
+      "questions": [
+        {
+          "question": "The ReLU activation function is defined as:",
+          "options": ["1/(1+e^-x)", "tanh(x)", "x^2", "max(0, x)"],
+          "correct": "D"
+        },
+        {
+          "question": "A common problem of the sigmoid activation is:",
+          "options": ["vanishing gradients for large magnitudes", "unbounded output", "too few parameters", "no gradient"],
+          "correct": "A"
+        },
+        {
+          "question": "Stochastic gradient descent updates parameters using:",
+          "options": ["the entire dataset each step", "gradients from small mini-batches", "no data", "random weights"],
+          "correct": "B"
+        },
+        {
+          "question": "The Adam optimizer combines ideas from:",
+          "options": ["only momentum", "only RMSProp", "momentum and adaptive learning rates", "sorting"],
+          "correct": "C"
+        },
+        {
+          "question": "The softmax function is commonly used:",
+          "options": ["as a loss function", "to initialize weights", "to reduce layers", "in the output layer for multi-class classification"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Regularization and Dropout",
+      "topic": "Regularization",
+      "questions": [
+        {
+          "question": "Regularization is used to:",
+          "options": ["increase overfitting", "reduce overfitting and improve generalization", "speed up the CPU", "remove layers"],
+          "correct": "B"
+        },
+        {
+          "question": "L2 regularization adds a penalty proportional to:",
+          "options": ["the number of samples", "the learning rate", "the sum of squared weights", "the batch size"],
+          "correct": "C"
+        },
+        {
+          "question": "Dropout during training works by:",
+          "options": ["randomly deactivating a fraction of neurons each step", "removing the output layer", "doubling all weights", "adding more data"],
+          "correct": "A"
+        },
+        {
+          "question": "At inference time, dropout is typically:",
+          "options": ["applied more strongly", "increased randomly", "applied only to the input", "turned off"],
+          "correct": "D"
+        },
+        {
+          "question": "Early stopping is a regularization technique that:",
+          "options": ["removes the loss function", "deletes the dataset", "stops training when validation performance stops improving", "increases the learning rate forever"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Convolutional Neural Networks",
+      "topic": "CNNs",
+      "questions": [
+        {
+          "question": "The main purpose of a convolutional layer is to:",
+          "options": ["store the whole image as-is", "reduce the number of classes", "detect local patterns such as edges using learned filters", "sort pixels"],
+          "correct": "C"
+        },
+        {
+          "question": "A convolutional filter (kernel) slides across the input to produce:",
+          "options": ["feature maps", "a loss value", "a sorted list", "a random image"],
+          "correct": "A"
+        },
+        {
+          "question": "Pooling layers are used to:",
+          "options": ["increase the spatial resolution", "add more parameters", "encrypt the input", "downsample feature maps and reduce dimensionality"],
+          "correct": "D"
+        },
+        {
+          "question": "Weight sharing in CNNs means:",
+          "options": ["each pixel has its own weight", "the same filter weights are reused across positions", "there are no weights", "weights are random each step"],
+          "correct": "B"
+        },
+        {
+          "question": "The 'stride' of a convolution controls:",
+          "options": ["the activation function", "the learning rate", "how many pixels the filter moves each step", "the number of classes"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "CNN Architectures (ResNet and Beyond)",
+      "topic": "CNN Architectures",
+      "questions": [
+        {
+          "question": "ResNet introduced skip (residual) connections to help:",
+          "options": ["train very deep networks by easing gradient flow", "increase the number of parameters", "remove convolutions", "reduce image size"],
+          "correct": "A"
+        },
+        {
+          "question": "A residual block computes the output as:",
+          "options": ["only the convolution output", "a random value", "the input minus the output", "F(x) + x, adding the input to the transformed output"],
+          "correct": "D"
+        },
+        {
+          "question": "The vanishing gradient problem is especially severe in:",
+          "options": ["very shallow networks", "very deep networks", "linear models", "datasets"],
+          "correct": "B"
+        },
+        {
+          "question": "Inception modules in GoogLeNet use:",
+          "options": ["only one filter size", "no pooling", "multiple filter sizes in parallel", "a single path"],
+          "correct": "C"
+        },
+        {
+          "question": "Transfer learning with pretrained CNNs means:",
+          "options": ["reusing features learned on a large dataset for a new task", "deleting the weights", "training from scratch only", "removing all layers"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Recurrent Neural Networks",
+      "topic": "RNNs",
+      "questions": [
+        {
+          "question": "RNNs are designed for data that is:",
+          "options": ["random noise", "static images only", "sequential, with order-dependent dependencies", "sorted numbers"],
+          "correct": "C"
+        },
+        {
+          "question": "An RNN maintains a hidden state that:",
+          "options": ["carries information from previous timesteps", "is reset every timestep", "stores the loss", "is a constant"],
+          "correct": "A"
+        },
+        {
+          "question": "A common problem of basic RNNs is:",
+          "options": ["too few parameters", "no training possible", "perfect memory", "difficulty learning long-range dependencies due to vanishing gradients"],
+          "correct": "D"
+        },
+        {
+          "question": "In an RNN, the word 'unrolled' refers to the fact that:",
+          "options": ["weights are shuffled", "the same cell is applied repeatedly across time steps", "the input is deleted", "the network is compressed"],
+          "correct": "B"
+        },
+        {
+          "question": "Many-to-one RNNs are commonly used for:",
+          "options": ["sentiment classification of a sequence", "image generation", "sorting", "encryption"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "LSTM and GRU",
+      "topic": "LSTM and GRU",
+      "questions": [
+        {
+          "question": "LSTMs address vanishing gradients by introducing:",
+          "options": ["fewer layers", "a cell state with gating mechanisms", "random weights", "no hidden state"],
+          "correct": "B"
+        },
+        {
+          "question": "The 'forget gate' in an LSTM decides:",
+          "options": ["the output class", "the learning rate", "what information to discard from the cell state", "the input size"],
+          "correct": "C"
+        },
+        {
+          "question": "The GRU is simpler than the LSTM because it:",
+          "options": ["uses fewer gates, typically two instead of three", "has no gates", "uses no recurrent connections", "requires no training"],
+          "correct": "A"
+        },
+        {
+          "question": "The cell state in an LSTM acts as:",
+          "options": ["a random value", "the output layer", "a loss function", "a memory highway carrying information across timesteps"],
+          "correct": "D"
+        },
+        {
+          "question": "An advantage of gated RNNs over plain RNNs is:",
+          "options": ["fewer parameters always", "no need for data", "better capture of long-term dependencies", "faster than any other model"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Attention Mechanisms",
+      "topic": "Attention",
+      "questions": [
+        {
+          "question": "Attention allows a model to:",
+          "options": ["ignore the input", "focus on relevant parts of the input when producing each output", "remove all weights", "sort the input"],
+          "correct": "B"
+        },
+        {
+          "question": "In attention, the query is compared with keys to compute:",
+          "options": ["the loss", "the learning rate", "attention weights", "the batch size"],
+          "correct": "C"
+        },
+        {
+          "question": "The output of attention is typically a weighted sum of:",
+          "options": ["the value vectors", "the biases", "the losses", "the gradients"],
+          "correct": "A"
+        },
+        {
+          "question": "Self-attention means that:",
+          "options": ["the model attends to unrelated data", "there are no queries", "only the last token matters", "queries, keys and values all come from the same sequence"],
+          "correct": "D"
+        },
+        {
+          "question": "Scaled dot-product attention divides the dot product by a factor to:",
+          "options": ["slow training", "increase the size", "keep the softmax gradients stable", "remove the keys"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Transformers",
+      "topic": "Transformers",
+      "questions": [
+        {
+          "question": "The Transformer architecture relies on:",
+          "options": ["recurrence and convolutions", "self-attention and feedforward layers without recurrence", "only recurrent layers", "no attention"],
+          "correct": "B"
+        },
+        {
+          "question": "Positional encodings in Transformers are needed because:",
+          "options": ["self-attention has no inherent sense of order", "they reduce parameters", "they replace attention", "they encrypt tokens"],
+          "correct": "A"
+        },
+        {
+          "question": "Multi-head attention allows the model to:",
+          "options": ["use only one representation", "ignore the keys", "attend to information from different representation subspaces", "reduce the vocabulary"],
+          "correct": "C"
+        },
+        {
+          "question": "A key advantage of Transformers over RNNs is:",
+          "options": ["they require sequential computation", "they have no parameters", "they cannot be trained", "they process tokens in parallel"],
+          "correct": "D"
+        },
+        {
+          "question": "The feedforward network in a Transformer block:",
+          "options": ["applies a position-wise transformation to each token", "removes tokens", "sorts the sequence", "encrypts the output"],
+          "correct": "A"
+        }
+      ]
+    }
+  ]
+}

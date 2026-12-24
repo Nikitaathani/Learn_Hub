@@ -1,0 +1,316 @@
+{
+  "subject": "PHYS",
+  "semester": 2,
+  "quizzes": [
+    {
+      "title": "Quantum Mechanics and Matter Waves",
+      "topic": "Quantum Mechanics",
+      "questions": [
+        {
+          "question": "The de Broglie wavelength of a particle is given by:",
+          "options": ["lambda = h p", "lambda = h / p", "lambda = p / h", "lambda = h / E"],
+          "correct": "B"
+        },
+        {
+          "question": "The energy of a photon of frequency nu is:",
+          "options": ["h nu", "h / nu", "nu / h", "h^2 nu"],
+          "correct": "A"
+        },
+        {
+          "question": "The Schrodinger equation is used to find the:",
+          "options": ["classical trajectory of a particle", "photon energy", "wave function of a quantum system", "magnetic moment"],
+          "correct": "C"
+        },
+        {
+          "question": "The quantity |psi|^2 represents the:",
+          "options": ["energy of the particle", "momentum of the particle", "charge density", "probability density of finding the particle"],
+          "correct": "D"
+        },
+        {
+          "question": "The photoelectric effect gives evidence for the:",
+          "options": ["wave nature of light", "particle (photon) nature of light", "gravitational nature of light", "magnetic nature of light"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Wave-Particle Duality and the Uncertainty Principle",
+      "topic": "Wave-Particle Duality",
+      "questions": [
+        {
+          "question": "The Heisenberg uncertainty principle states that the product of the uncertainties dx and dp is:",
+          "options": ["equal to zero", "greater than or equal to h/(4 pi)", "exactly h", "negative"],
+          "correct": "B"
+        },
+        {
+          "question": "The Davisson-Germer experiment demonstrated the:",
+          "options": ["particle nature of electrons", "quantization of charge", "diffraction (wave nature) of electrons", "existence of the neutron"],
+          "correct": "C"
+        },
+        {
+          "question": "The uncertainty principle applies to:",
+          "options": ["conjugate pairs such as position and momentum", "only macroscopic objects", "only photons", "static systems only"],
+          "correct": "A"
+        },
+        {
+          "question": "If the position of a particle is known exactly (dx tends to 0), then dp:",
+          "options": ["also becomes zero", "becomes very large (tends to infinity)", "stays constant", "becomes negative"],
+          "correct": "B"
+        },
+        {
+          "question": "The de Broglie hypothesis states that:",
+          "options": ["only light has wave-particle duality", "waves carry no energy", "particles cannot diffract", "every moving particle has an associated matter wave"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Band Theory of Solids and Semiconductors",
+      "topic": "Band Theory",
+      "questions": [
+        {
+          "question": "In a conductor, the valence band and the conduction band:",
+          "options": ["are separated by a large band gap", "overlap", "are separated by a small gap", "do not exist"],
+          "correct": "B"
+        },
+        {
+          "question": "An insulator is characterised by:",
+          "options": ["a very large forbidden energy gap", "overlapping energy bands", "a small band gap", "a zero band gap"],
+          "correct": "A"
+        },
+        {
+          "question": "A semiconductor has a forbidden energy gap of roughly:",
+          "options": ["0 eV", "more than 15 eV", "about 1 eV", "infinity"],
+          "correct": "C"
+        },
+        {
+          "question": "The forbidden energy gap is the energy gap between the:",
+          "options": ["two atoms", "electron and proton", "nuclei", "valence band and the conduction band"],
+          "correct": "D"
+        },
+        {
+          "question": "As temperature increases, the conductivity of a semiconductor:",
+          "options": ["decreases", "increases", "stays constant", "becomes zero"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Intrinsic and Extrinsic Semiconductors",
+      "topic": "Semiconductors",
+      "questions": [
+        {
+          "question": "An intrinsic semiconductor is:",
+          "options": ["doped with donor atoms", "doped with acceptor atoms", "a pure semiconductor with equal electron and hole concentrations", "a metal"],
+          "correct": "C"
+        },
+        {
+          "question": "Adding a pentavalent impurity to silicon produces a:",
+          "options": ["p-type semiconductor", "insulator", "conductor", "n-type semiconductor"],
+          "correct": "D"
+        },
+        {
+          "question": "Adding a trivalent impurity to silicon produces a:",
+          "options": ["p-type semiconductor", "n-type semiconductor", "insulator", "intrinsic semiconductor"],
+          "correct": "A"
+        },
+        {
+          "question": "In an n-type semiconductor, the majority charge carriers are:",
+          "options": ["holes", "protons", "electrons", "ions"],
+          "correct": "C"
+        },
+        {
+          "question": "In a p-type semiconductor, the majority charge carriers are:",
+          "options": ["holes", "electrons", "neutrons", "ions"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Lasers: Principles and Applications",
+      "topic": "Lasers",
+      "questions": [
+        {
+          "question": "Laser action requires:",
+          "options": ["spontaneous emission only", "population inversion", "a thermal source only", "a strong magnetic field"],
+          "correct": "B"
+        },
+        {
+          "question": "The acronym LASER stands for light amplification by:",
+          "options": ["stimulated emission of radiation", "spontaneous emission of radiation", "static emission of radiation", "scattered emission of radiation"],
+          "correct": "A"
+        },
+        {
+          "question": "In stimulated emission, an incoming photon makes an excited atom emit a second photon that is:",
+          "options": ["at a different frequency", "absorbed by the atom", "in phase and of the same frequency (coherent)", "randomly polarised"],
+          "correct": "C"
+        },
+        {
+          "question": "The process that maintains population inversion in a laser is called:",
+          "options": ["diffraction", "refraction", "polarisation", "pumping"],
+          "correct": "D"
+        },
+        {
+          "question": "The optical resonator of a laser is usually formed by:",
+          "options": ["two mirrors", "a prism", "a single lens", "a diffraction grating"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Optical Fibers and Optical Communication",
+      "topic": "Optical Fibers",
+      "questions": [
+        {
+          "question": "Optical fibers guide light by the principle of:",
+          "options": ["total internal reflection", "diffraction", "polarisation", "absorption"],
+          "correct": "A"
+        },
+        {
+          "question": "Total internal reflection occurs when light travels from:",
+          "options": ["a rarer to a denser medium", "a denser to a rarer medium at an angle greater than the critical angle", "any two media", "vacuum into glass"],
+          "correct": "B"
+        },
+        {
+          "question": "The numerical aperture of an optical fiber is a measure of its:",
+          "options": ["length", "colour", "light-gathering ability (acceptance angle)", "electrical resistance"],
+          "correct": "C"
+        },
+        {
+          "question": "An optical fiber consists of a core surrounded by a:",
+          "options": ["cladding of higher refractive index", "mirror coating", "metal jacket", "cladding of lower refractive index"],
+          "correct": "D"
+        },
+        {
+          "question": "The main advantage of optical fiber communication is:",
+          "options": ["high bandwidth and low signal loss", "high electrical resistance only", "low cost of copper", "ability to carry only DC"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Electromagnetic Waves and Maxwell's Equations",
+      "topic": "Electromagnetic Waves",
+      "questions": [
+        {
+          "question": "Electromagnetic waves consist of oscillating:",
+          "options": ["only electric fields", "only magnetic fields", "mutually perpendicular electric and magnetic fields", "acoustic fields"],
+          "correct": "C"
+        },
+        {
+          "question": "In vacuum, electromagnetic waves travel at a speed of approximately:",
+          "options": ["3 x 10^6 m/s", "3 x 10^8 m/s", "3 x 10^10 m/s", "340 m/s"],
+          "correct": "B"
+        },
+        {
+          "question": "The speed of light in vacuum c is related to permittivity epsilon_0 and permeability mu_0 by:",
+          "options": ["c = 1 / sqrt(mu_0 epsilon_0)", "c = sqrt(mu_0 epsilon_0)", "c = mu_0 epsilon_0", "c = 1 / (mu_0 epsilon_0)"],
+          "correct": "A"
+        },
+        {
+          "question": "Which equation expresses that a changing magnetic field produces an electric field?",
+          "options": ["Gauss's law for electricity", "Gauss's law for magnetism", "Ampere-Maxwell law", "Faraday's law of induction"],
+          "correct": "D"
+        },
+        {
+          "question": "The Poynting vector represents the:",
+          "options": ["energy flux (power per unit area) of an electromagnetic wave", "charge density", "magnetic moment", "wavelength of the wave"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Interference and Diffraction",
+      "topic": "Interference and Diffraction",
+      "questions": [
+        {
+          "question": "Constructive interference occurs when the path difference is:",
+          "options": ["an odd multiple of half a wavelength", "an integral multiple of the wavelength", "always zero", "a quarter of a wavelength"],
+          "correct": "B"
+        },
+        {
+          "question": "In Young's double-slit experiment, the fringe width is proportional to:",
+          "options": ["the wavelength and the screen distance, and inversely proportional to the slit separation", "the slit separation", "the square of the screen distance", "nothing else"],
+          "correct": "A"
+        },
+        {
+          "question": "Diffraction is the:",
+          "options": ["reflection of light", "absorption of light", "bending or spreading of waves around obstacles or through apertures", "polarisation of light"],
+          "correct": "C"
+        },
+        {
+          "question": "In a single-slit diffraction pattern, the central maximum is:",
+          "options": ["the narrowest fringe", "absent", "as wide as the others", "the broadest and brightest fringe"],
+          "correct": "D"
+        },
+        {
+          "question": "For thin-film interference at normal incidence, the condition for maxima depends on:",
+          "options": ["the optical path difference and any phase change on reflection", "only the film thickness", "only the wavelength", "the film's conductivity"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Polarization of Light",
+      "topic": "Polarization",
+      "questions": [
+        {
+          "question": "Polarisation of light refers to the orientation of its:",
+          "options": ["electric field oscillations", "propagation direction", "wavelength", "speed"],
+          "correct": "A"
+        },
+        {
+          "question": "Light can be polarised by all of the following EXCEPT:",
+          "options": ["reflection", "double refraction", "passing through a polaroid", "heating the light source"],
+          "correct": "D"
+        },
+        {
+          "question": "Malus's law states that the transmitted intensity through an analyser varies as:",
+          "options": ["cos(theta)", "sin(theta)", "cos^2(theta)", "tan(theta)"],
+          "correct": "C"
+        },
+        {
+          "question": "When unpolarised light passes through an ideal polaroid, its intensity:",
+          "options": ["is halved", "is unchanged", "becomes zero", "doubles"],
+          "correct": "A"
+        },
+        {
+          "question": "A quarter-wave plate converts plane-polarised light into:",
+          "options": ["unpolarised light", "natural light", "a standing wave", "circularly polarised light"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Introduction to the Special Theory of Relativity",
+      "topic": "Special Relativity",
+      "questions": [
+        {
+          "question": "Special relativity postulates that the speed of light in vacuum is the same for all:",
+          "options": ["inertial observers", "accelerating observers only", "sources at rest only", "media"],
+          "correct": "A"
+        },
+        {
+          "question": "The Lorentz factor gamma is given by:",
+          "options": ["sqrt(1 - v^2/c^2)", "1 - v/c", "1 / sqrt(1 - v^2/c^2)", "v/c"],
+          "correct": "C"
+        },
+        {
+          "question": "As the speed of a body approaches the speed of light, its relativistic mass:",
+          "options": ["decreases", "increases", "stays constant", "becomes zero"],
+          "correct": "B"
+        },
+        {
+          "question": "The mass-energy equivalence relation is:",
+          "options": ["E = mc", "E = m/c^2", "E = m^2 c^2", "E = mc^2"],
+          "correct": "D"
+        },
+        {
+          "question": "A consequence of special relativity for a moving clock is that it:",
+          "options": ["runs faster", "runs slower (time dilation)", "runs at the same rate", "runs backward"],
+          "correct": "B"
+        }
+      ]
+    }
+  ]
+}

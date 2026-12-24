@@ -1,0 +1,316 @@
+{
+  "subject": "CA",
+  "semester": 4,
+  "quizzes": [
+    {
+      "title": "Performance Metrics and Instruction Set Architecture",
+      "topic": "ISA and Performance",
+      "questions": [
+        {
+          "question": "CPU execution time can be computed as:",
+          "options": ["instruction count × CPI × clock cycle time", "instruction count + CPI", "clock rate only", "memory size ÷ CPI"],
+          "correct": "A"
+        },
+        {
+          "question": "CPI stands for:",
+          "options": ["central processing index", "cycles per instruction", "cache performance indicator", "clock pulse interval"],
+          "correct": "B"
+        },
+        {
+          "question": "MIPS as a performance metric measures:",
+          "options": ["memory accesses per second", "instructions fetched per cycle", "millions of instructions per second", "megabytes of memory"],
+          "correct": "C"
+        },
+        {
+          "question": "In an instruction set architecture, the collection of available operations is called the:",
+          "options": ["register file", "address space", "data path", "instruction set"],
+          "correct": "D"
+        },
+        {
+          "question": "A load-store architecture is characterised by:",
+          "options": ["arithmetic operations working only on registers", "arithmetic operations working directly on memory", "having no registers at all", "containing only branch instructions"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Instruction Pipelining",
+      "topic": "Pipelining",
+      "questions": [
+        {
+          "question": "Pipelining improves performance primarily by:",
+          "options": ["overlapping the execution of multiple instructions", "reducing the clock speed", "increasing the instruction count", "removing the need for registers"],
+          "correct": "A"
+        },
+        {
+          "question": "In a classic five-stage RISC pipeline, the stages are IF, ID, EX, MEM and:",
+          "options": ["IO", "WB (write back)", "ALU", "CACHE"],
+          "correct": "B"
+        },
+        {
+          "question": "The speedup of an ideal k-stage pipeline is:",
+          "options": ["k/2", "2k", "up to k times", "always 1"],
+          "correct": "C"
+        },
+        {
+          "question": "The latency of a single instruction in a pipelined processor is generally:",
+          "options": ["always reduced to one cycle", "unaffected by the number of stages", "removed entirely", "the sum of all stage times plus pipeline register overhead"],
+          "correct": "D"
+        },
+        {
+          "question": "The ideal CPI of a perfectly pipelined processor is approximately:",
+          "options": ["1", "k", "2k", "0"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Pipeline Hazards and Branch Prediction",
+      "topic": "Pipelining",
+      "questions": [
+        {
+          "question": "A data hazard in a pipeline arises when:",
+          "options": ["an instruction needs a result that is not yet available", "two instructions use the same clock", "the cache is too large", "the program has no branches"],
+          "correct": "A"
+        },
+        {
+          "question": "Forwarding (bypassing) is used to:",
+          "options": ["slow down the pipeline", "supply a needed value from a later pipeline stage", "eliminate all stalls permanently", "increase the cache size"],
+          "correct": "B"
+        },
+        {
+          "question": "A control hazard is caused by:",
+          "options": ["data dependencies", "memory stalls", "branch instructions changing the program counter", "register renaming"],
+          "correct": "C"
+        },
+        {
+          "question": "A structural hazard occurs when:",
+          "options": ["data is missing", "branches are mispredicted", "the clock stops", "two instructions need the same hardware resource in the same cycle"],
+          "correct": "D"
+        },
+        {
+          "question": "Dynamic branch prediction uses:",
+          "options": ["run-time history to predict branch direction", "the source code only", "the linker", "the cache size"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Cache Memory Organization",
+      "topic": "Cache Memory",
+      "questions": [
+        {
+          "question": "The principle that programs tend to access the same data repeatedly is called:",
+          "options": ["temporal locality", "spatial locality", "hashing", "paging"],
+          "correct": "A"
+        },
+        {
+          "question": "Spatial locality refers to the tendency to access:",
+          "options": ["the same address repeatedly", "addresses near recently accessed ones", "random addresses", "addresses stored on disk"],
+          "correct": "B"
+        },
+        {
+          "question": "A cache hit means the requested block was found:",
+          "options": ["in main memory", "on the disk", "in the cache", "in the register file"],
+          "correct": "C"
+        },
+        {
+          "question": "Average memory access time includes hit time plus:",
+          "options": ["only the cache size", "only the clock speed", "only the disk latency", "the miss penalty weighted by the miss rate"],
+          "correct": "D"
+        },
+        {
+          "question": "Increasing the cache block size generally improves:",
+          "options": ["the exploitation of spatial locality", "the clock rate", "the register count", "the disk capacity"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Cache Mapping and Replacement Policies",
+      "topic": "Cache Memory",
+      "questions": [
+        {
+          "question": "In a direct-mapped cache, each memory block maps to:",
+          "options": ["exactly one cache line", "any cache line", "two cache lines", "a set of cache lines"],
+          "correct": "A"
+        },
+        {
+          "question": "A fully associative cache allows a block to be placed in:",
+          "options": ["one fixed line", "any cache line", "only the first line", "only the last line"],
+          "correct": "B"
+        },
+        {
+          "question": "In a set-associative cache with n ways, a block maps to:",
+          "options": ["one fixed line", "any line in the cache", "one set and any of its n lines", "no line at all"],
+          "correct": "C"
+        },
+        {
+          "question": "The LRU replacement policy evicts the line that is:",
+          "options": ["most frequently used", "the newest", "the largest", "least recently used"],
+          "correct": "D"
+        },
+        {
+          "question": "A write-through cache policy:",
+          "options": ["writes to both the cache and lower memory on a store", "writes only to the cache", "never writes to memory", "writes only on a miss"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Advanced Caches and Virtual Memory",
+      "topic": "Cache Memory",
+      "questions": [
+        {
+          "question": "A multi-level cache hierarchy is used to:",
+          "options": ["balance fast access with large capacity", "eliminate main memory", "slow down the CPU", "increase the disk size"],
+          "correct": "A"
+        },
+        {
+          "question": "A victim cache is used to:",
+          "options": ["store branch targets", "hold recently evicted blocks", "replace the TLB", "store instructions only"],
+          "correct": "B"
+        },
+        {
+          "question": "The TLB is a cache of:",
+          "options": ["data blocks", "branch history", "page table entries", "instructions only"],
+          "correct": "C"
+        },
+        {
+          "question": "Write-back caching updates lower memory:",
+          "options": ["on every store", "never", "on every load", "only when the dirty line is evicted"],
+          "correct": "D"
+        },
+        {
+          "question": "Cache coherence becomes a significant issue in:",
+          "options": ["multiprocessors that share memory", "single-core systems only", "disk arrays", "printers"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Instruction-Level Parallelism",
+      "topic": "ILP",
+      "questions": [
+        {
+          "question": "Instruction-level parallelism refers to:",
+          "options": ["executing multiple independent instructions in parallel", "running multiple programs at once", "using multiple disks", "increasing the clock speed"],
+          "correct": "A"
+        },
+        {
+          "question": "Superscalar processors are able to:",
+          "options": ["execute only one instruction per cycle", "issue multiple instructions per cycle", "never stall", "avoid caches entirely"],
+          "correct": "B"
+        },
+        {
+          "question": "Out-of-order execution allows instructions to:",
+          "options": ["execute only in program order", "skip the fetch stage", "execute as soon as their operands are ready", "avoid using registers"],
+          "correct": "C"
+        },
+        {
+          "question": "Register renaming helps to eliminate:",
+          "options": ["data caches", "branch delays", "memory latency", "false (name) dependencies"],
+          "correct": "D"
+        },
+        {
+          "question": "A Very Long Instruction Word (VLIW) architecture relies on:",
+          "options": ["the compiler to schedule parallel operations", "the hardware alone", "the operating system", "the cache controller"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Multicore Processors and Cache Coherence",
+      "topic": "Multicore",
+      "questions": [
+        {
+          "question": "A multicore processor places multiple processing cores:",
+          "options": ["on the same chip", "on separate machines", "on the disk", "inside main memory"],
+          "correct": "A"
+        },
+        {
+          "question": "Cache coherence protocols ensure that:",
+          "options": ["caches are always empty", "all cores see a consistent view of shared data", "memory is never accessed", "cores always run at the same speed"],
+          "correct": "B"
+        },
+        {
+          "question": "The MESI protocol is a:",
+          "options": ["disk scheduling scheme", "branch predictor", "cache coherence protocol", "pipeline stage"],
+          "correct": "C"
+        },
+        {
+          "question": "False sharing occurs when:",
+          "options": ["true data is genuinely shared", "caches are invalidated unnecessarily", "cores are idle", "independent variables used by different cores share a cache line"],
+          "correct": "D"
+        },
+        {
+          "question": "Snooping-based coherence relies on:",
+          "options": ["broadcasting cache events on a shared bus", "the disk controller", "the compiler alone", "the operating system"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "RISC versus CISC Architectures",
+      "topic": "ISA",
+      "questions": [
+        {
+          "question": "A typical RISC instruction set features:",
+          "options": ["a small set of fixed-length instructions", "very many variable-length instructions", "no load-store instructions", "only microcode"],
+          "correct": "A"
+        },
+        {
+          "question": "CISC architectures often rely on:",
+          "options": ["no instructions at all", "complex instructions executed via microcode", "only fixed 32-bit instructions", "no registers"],
+          "correct": "B"
+        },
+        {
+          "question": "RISC designs typically execute most instructions in:",
+          "options": ["many cycles", "the disk", "a single cycle", "ten or more cycles"],
+          "correct": "C"
+        },
+        {
+          "question": "The load-store architecture is most characteristic of:",
+          "options": ["CISC", "both equally", "neither", "RISC"],
+          "correct": "D"
+        },
+        {
+          "question": "A microprogrammed control unit decodes instructions using:",
+          "options": ["a small control store of micro-instructions", "the cache", "the disk", "the pipeline alone"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "I/O Organization and Interrupts",
+      "topic": "I/O",
+      "questions": [
+        {
+          "question": "An interrupt is a mechanism that:",
+          "options": ["signals the CPU to handle an external event", "stores data on disk", "increases the clock speed", "compiles code"],
+          "correct": "A"
+        },
+        {
+          "question": "Polling differs from interrupts because polling:",
+          "options": ["is always faster", "repeatedly checks a device status", "never uses the CPU", "avoids the bus"],
+          "correct": "B"
+        },
+        {
+          "question": "Memory-mapped I/O means that:",
+          "options": ["devices have no addresses", "only the CPU can access memory", "device registers are accessed like memory locations", "the disk is the same as memory"],
+          "correct": "C"
+        },
+        {
+          "question": "Direct Memory Access (DMA) allows a device to:",
+          "options": ["read only one byte at a time", "never transfer data", "require the CPU for each word", "transfer data to memory without per-word CPU involvement"],
+          "correct": "D"
+        },
+        {
+          "question": "An interrupt vector provides:",
+          "options": ["the address of the interrupt handler", "the device file name", "the number of devices", "the clock frequency"],
+          "correct": "A"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "subject": "PSTAT",
+  "semester": 3,
+  "quizzes": [
+    {
+      "title": "Descriptive Statistics and Data Summarization",
+      "topic": "Descriptive Statistics",
+      "questions": [
+        {
+          "question": "The arithmetic mean of the numbers 2, 4, 6, 8 is:",
+          "options": ["5", "4", "6", "20"],
+          "correct": "A"
+        },
+        {
+          "question": "The median of the data set 3, 7, 5, 9, 1 is:",
+          "options": ["7", "5", "9", "3"],
+          "correct": "B"
+        },
+        {
+          "question": "The value that occurs most frequently in a data set is called the:",
+          "options": ["mean", "median", "mode", "range"],
+          "correct": "C"
+        },
+        {
+          "question": "The range of a data set is:",
+          "options": ["the average of the values", "the middle value", "the most frequent value", "the difference between the maximum and the minimum"],
+          "correct": "D"
+        },
+        {
+          "question": "The standard deviation of a data set measures:",
+          "options": ["the spread of the data about the mean", "the central value only", "the sample size", "the maximum value"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Probability Axioms and Rules",
+      "topic": "Probability",
+      "questions": [
+        {
+          "question": "The probability of any event always lies between:",
+          "options": ["0 and 1", "-1 and 1", "1 and 2", "0 and infinity"],
+          "correct": "A"
+        },
+        {
+          "question": "For a fair six-sided die, the probability of rolling a 3 is:",
+          "options": ["1/3", "1/6", "1/2", "1/36"],
+          "correct": "B"
+        },
+        {
+          "question": "For two mutually exclusive events A and B, P(A union B) equals:",
+          "options": ["P(A) P(B)", "P(A) - P(B)", "P(A) + P(B)", "1"],
+          "correct": "C"
+        },
+        {
+          "question": "The sum of the probabilities of all elementary outcomes of an experiment equals:",
+          "options": ["0", "undefined", "0.5", "1"],
+          "correct": "D"
+        },
+        {
+          "question": "For two independent events A and B, P(A and B) equals:",
+          "options": ["P(A) P(B)", "P(A) + P(B)", "P(A) - P(B)", "P(A) / P(B)"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Conditional Probability and Bayes' Theorem",
+      "topic": "Conditional Probability",
+      "questions": [
+        {
+          "question": "The conditional probability P(A given B) is defined as:",
+          "options": ["P(A and B) / P(B)", "P(A) + P(B)", "P(A) P(B)", "P(B) / P(A)"],
+          "correct": "A"
+        },
+        {
+          "question": "Bayes' theorem relates the posterior probability to:",
+          "options": ["two independent events only", "the likelihood and the prior probability", "only disjoint events", "the mean and the variance"],
+          "correct": "B"
+        },
+        {
+          "question": "Two events A and B are independent if P(A and B) equals:",
+          "options": ["P(A) + P(B)", "0", "P(A) P(B)", "P(A given B) + 1"],
+          "correct": "C"
+        },
+        {
+          "question": "If P(A) = 0.5, P(B) = 0.4 and A and B are independent, then P(A and B) is:",
+          "options": ["0.9", "0.1", "0.5", "0.2"],
+          "correct": "D"
+        },
+        {
+          "question": "The total probability rule expresses P(B) as a sum over:",
+          "options": ["a partition of the sample space", "random variables", "the mean", "the variance"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Random Variables and Probability Distributions",
+      "topic": "Random Variables",
+      "questions": [
+        {
+          "question": "A random variable that takes on countable values is called:",
+          "options": ["continuous", "a discrete random variable", "a constant", "a parameter"],
+          "correct": "B"
+        },
+        {
+          "question": "For a discrete random variable, the sum of all probabilities P(X = x) equals:",
+          "options": ["0", "0.5", "1", "the mean"],
+          "correct": "C"
+        },
+        {
+          "question": "The expected value E(X) of a discrete random variable is:",
+          "options": ["the maximum value", "the variance", "the median", "the weighted sum of x times P(X = x)"],
+          "correct": "D"
+        },
+        {
+          "question": "The variance of a random variable measures:",
+          "options": ["the spread of values about the mean", "the maximum value", "the sample size", "the mode"],
+          "correct": "A"
+        },
+        {
+          "question": "The cumulative distribution function F(x) equals:",
+          "options": ["P(X > x)", "P(X is at most x)", "P(X = x)", "x"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Discrete Distributions (Binomial and Poisson)",
+      "topic": "Discrete Distributions",
+      "questions": [
+        {
+          "question": "The binomial distribution models the number of successes in:",
+          "options": ["a single trial", "a fixed number of independent Bernoulli trials", "infinitely many trials", "a continuous interval"],
+          "correct": "B"
+        },
+        {
+          "question": "In a binomial distribution with n trials and success probability p, the mean is:",
+          "options": ["p", "np(1 - p)", "np", "n / p"],
+          "correct": "C"
+        },
+        {
+          "question": "The Poisson distribution is often used to model:",
+          "options": ["continuous measurements", "the variance of a sample", "a binomial with p = 1", "the number of events in a fixed interval"],
+          "correct": "D"
+        },
+        {
+          "question": "In a Poisson distribution with mean lambda, the variance equals:",
+          "options": ["lambda", "lambda squared", "the square root of lambda", "0"],
+          "correct": "A"
+        },
+        {
+          "question": "The binomial distribution is well approximated by the Poisson when:",
+          "options": ["p is close to 1", "n is large and p is small", "n equals 1", "p equals 0.5 and n is small"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Continuous Distributions (Normal and Exponential)",
+      "topic": "Continuous Distributions",
+      "questions": [
+        {
+          "question": "The normal distribution is symmetric about its:",
+          "options": ["median only", "mode only", "mean", "range"],
+          "correct": "C"
+        },
+        {
+          "question": "For a standard normal distribution, the mean and standard deviation are:",
+          "options": ["0 and 1", "1 and 0", "0 and 0", "1 and 1"],
+          "correct": "A"
+        },
+        {
+          "question": "In a normal distribution, about what percentage of values lie within one standard deviation of the mean?",
+          "options": ["50%", "99%", "95%", "68%"],
+          "correct": "D"
+        },
+        {
+          "question": "The exponential distribution is often used to model:",
+          "options": ["the time between events", "dice rolls", "the number of successes", "sorted data"],
+          "correct": "A"
+        },
+        {
+          "question": "The total area under a probability density curve is:",
+          "options": ["0", "1", "100", "undefined"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Correlation and Regression",
+      "topic": "Correlation and Regression",
+      "questions": [
+        {
+          "question": "The correlation coefficient r always lies between:",
+          "options": ["-1 and +1", "0 and 1", "minus infinity and plus infinity", "1 and 2"],
+          "correct": "A"
+        },
+        {
+          "question": "A correlation coefficient of r = 0 indicates:",
+          "options": ["a perfect positive linear relationship", "no linear relationship", "a perfect negative linear relationship", "a perfect nonlinear relationship"],
+          "correct": "B"
+        },
+        {
+          "question": "The line of best fit in simple linear regression is found by minimizing:",
+          "options": ["the largest error", "the mean", "the sum of squared residuals", "the variance of x"],
+          "correct": "C"
+        },
+        {
+          "question": "In the regression line y = a + bx, the slope b represents:",
+          "options": ["the intercept", "the mean of y", "the correlation", "the change in y for a unit change in x"],
+          "correct": "D"
+        },
+        {
+          "question": "A correlation of r = -0.9 indicates a:",
+          "options": ["strong positive relationship", "weak positive relationship", "strong negative relationship", "complete absence of relationship"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Central Limit Theorem",
+      "topic": "Sampling Distributions",
+      "questions": [
+        {
+          "question": "The central limit theorem states that the sampling distribution of the mean approaches:",
+          "options": ["a normal distribution as the sample size grows", "a uniform distribution", "an exponential distribution", "a constant"],
+          "correct": "A"
+        },
+        {
+          "question": "The standard deviation of the sample mean is called the:",
+          "options": ["median", "standard error", "variance", "range"],
+          "correct": "B"
+        },
+        {
+          "question": "The standard error of the mean equals (sigma / square root of n), where sigma is the:",
+          "options": ["sample mean", "sample size", "population standard deviation", "median"],
+          "correct": "C"
+        },
+        {
+          "question": "The central limit theorem holds approximately even when the population is:",
+          "options": ["always normal", "always symmetric", "always continuous", "not normally distributed (for a large sample)"],
+          "correct": "D"
+        },
+        {
+          "question": "As the sample size n increases, the standard error of the mean:",
+          "options": ["decreases", "increases", "stays the same", "becomes negative"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Estimation and Confidence Intervals",
+      "topic": "Estimation",
+      "questions": [
+        {
+          "question": "A common point estimate of a population mean is:",
+          "options": ["the sample mean", "the sample variance", "the range", "the population mode"],
+          "correct": "A"
+        },
+        {
+          "question": "A 95% confidence interval for a mean is:",
+          "options": ["the sample size", "an interval that contains the true mean in about 95% of repeated samples", "exactly the range", "always the sample mean"],
+          "correct": "B"
+        },
+        {
+          "question": "If the confidence level is increased from 90% to 99%, the width of the interval:",
+          "options": ["decreases", "stays the same", "increases", "becomes zero"],
+          "correct": "C"
+        },
+        {
+          "question": "Increasing the sample size makes the confidence interval:",
+          "options": ["wider", "unchanged", "of zero width", "narrower"],
+          "correct": "D"
+        },
+        {
+          "question": "An unbiased estimator is one whose expected value equals:",
+          "options": ["the true parameter", "zero", "the sample size", "the sample variance"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Hypothesis Testing",
+      "topic": "Hypothesis Testing",
+      "questions": [
+        {
+          "question": "In hypothesis testing, the null hypothesis H0 is:",
+          "options": ["the statement tested for possible rejection", "always rejected", "the same as the alternative", "a random guess"],
+          "correct": "A"
+        },
+        {
+          "question": "A Type I error occurs when we:",
+          "options": ["accept a true H0", "reject a true H0", "reject a false H0", "accept a false H0"],
+          "correct": "B"
+        },
+        {
+          "question": "The probability of making a Type I error is denoted by:",
+          "options": ["beta", "1 - alpha", "alpha", "the p-value"],
+          "correct": "C"
+        },
+        {
+          "question": "The p-value is the probability of results at least as extreme as the sample, assuming:",
+          "options": ["the sample is wrong", "the variance is zero", "the alternative hypothesis is true", "the null hypothesis is true"],
+          "correct": "D"
+        },
+        {
+          "question": "If the p-value is less than the significance level alpha, we:",
+          "options": ["reject the null hypothesis", "accept the null hypothesis", "increase alpha", "ignore the result"],
+          "correct": "A"
+        }
+      ]
+    }
+  ]
+}

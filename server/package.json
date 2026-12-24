@@ -9,10 +9,11 @@
   },
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
+    "dev": "node src/server.js",
     "migrate": "node src/db/migrate.js",
     "seed": "node src/db/seed.js",
     "import:notes": "node src/db/import-notes.js",
+    "import:quizzes": "node src/db/import-quizzes.js",
     "test": "node tests/run-tests.js"
   },
   "keywords": [],

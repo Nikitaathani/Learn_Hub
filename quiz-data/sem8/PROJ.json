@@ -1,0 +1,316 @@
+{
+  "subject": "PROJ",
+  "semester": 8,
+  "quizzes": [
+    {
+      "title": "Choosing and Scoping a Capstone Topic",
+      "topic": "Project Scoping",
+      "questions": [
+        {
+          "question": "The main purpose of scoping a capstone project topic is to:",
+          "options": ["gather every possible idea without any limits", "define clear boundaries for what the project will and will not cover", "select the shortest possible title", "avoid writing any documentation"],
+          "correct": "B"
+        },
+        {
+          "question": "A well-scoped capstone topic should primarily be:",
+          "options": ["impossibly broad to impress evaluators", "identical to an existing published project", "chosen only because it sounds trendy", "feasible within the available time and resources"],
+          "correct": "D"
+        },
+        {
+          "question": "When a capstone topic turns out to be too broad, the most appropriate action is to:",
+          "options": ["narrow it to a specific, achievable problem", "abandon all planning", "add unrelated features", "increase the team size only"],
+          "correct": "A"
+        },
+        {
+          "question": "The feasibility of a capstone project mainly depends on:",
+          "options": ["the font used in the report", "how many references are listed", "the available time, skills, tools and budget", "the number of slides in the demo"],
+          "correct": "C"
+        },
+        {
+          "question": "A good capstone topic should ideally:",
+          "options": ["duplicate an existing product exactly", "address a real problem with a clear scope", "require no evaluation", "avoid any measurable outcome"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Literature Survey Techniques",
+      "topic": "Research Methods",
+      "questions": [
+        {
+          "question": "The main goal of a literature survey is to:",
+          "options": ["understand existing work and identify gaps relevant to your project", "list every paper ever written", "copy results directly", "avoid reading prior work"],
+          "correct": "A"
+        },
+        {
+          "question": "A reliable literature survey should draw on:",
+          "options": ["a single blog post", "only social media", "unverified forum comments", "credible sources such as peer-reviewed papers and reputable databases"],
+          "correct": "D"
+        },
+        {
+          "question": "A research gap in a literature survey refers to:",
+          "options": ["a spelling mistake in a paper", "a missing reference number", "an area or question not adequately addressed by existing work", "an empty page in a thesis"],
+          "correct": "C"
+        },
+        {
+          "question": "Reading the abstract and conclusion of a paper first is useful because it:",
+          "options": ["helps you quickly judge relevance before a full read", "replaces the need to read anything else", "guarantees the paper is correct", "avoids the need for citations"],
+          "correct": "A"
+        },
+        {
+          "question": "A good literature survey should:",
+          "options": ["present claims without sources", "critically compare sources rather than just summarising each one", "ignore methodology details", "list titles with no commentary"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Problem Definition and Objectives",
+      "topic": "Problem Definition",
+      "questions": [
+        {
+          "question": "A clear problem statement should describe:",
+          "options": ["the colour scheme of the interface", "the names of all team members", "the specific issue the project aims to address", "the software licence used"],
+          "correct": "C"
+        },
+        {
+          "question": "Project objectives are best written when they are:",
+          "options": ["vague and open ended", "long paragraphs with no measurable target", "purely decorative", "specific, measurable and achievable"],
+          "correct": "D"
+        },
+        {
+          "question": "The difference between a problem and an objective is that an objective:",
+          "options": ["is another name for the problem", "states what the project intends to achieve about the problem", "is always a hypothesis", "describes competitors"],
+          "correct": "B"
+        },
+        {
+          "question": "A scope statement is useful in problem definition because it:",
+          "options": ["clarifies what is inside and outside the project boundary", "lists the budget in detail", "replaces the objectives", "defines the grading scheme"],
+          "correct": "A"
+        },
+        {
+          "question": "Project objectives should align primarily with:",
+          "options": ["personal hobbies only", "the latest news headlines", "the identified problem and stakeholder needs", "unrelated coursework"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "System Architecture and Design",
+      "topic": "System Design",
+      "questions": [
+        {
+          "question": "A system architecture mainly describes:",
+          "options": ["the colour palette of the user interface", "the team's meeting schedule", "only the database brand", "the high-level structure and interaction of components"],
+          "correct": "D"
+        },
+        {
+          "question": "A modular design is beneficial because it:",
+          "options": ["makes components easier to develop, test and replace independently", "removes the need for interfaces", "guarantees zero defects", "avoids any documentation"],
+          "correct": "A"
+        },
+        {
+          "question": "A design diagram such as a component or deployment diagram is used to:",
+          "options": ["replace all source code", "communicate how the system is structured", "store the project budget", "list references"],
+          "correct": "B"
+        },
+        {
+          "question": "Choosing an inappropriate architecture early can:",
+          "options": ["have no effect later", "improve maintainability automatically", "guarantee success", "cause costly rework during implementation"],
+          "correct": "D"
+        },
+        {
+          "question": "Interface definitions between modules are important because they:",
+          "options": ["are optional decoration", "hide bugs deliberately", "specify how parts interact, enabling independent work", "replace requirement analysis"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Project Planning and Scheduling",
+      "topic": "Project Management",
+      "questions": [
+        {
+          "question": "A project schedule is used to:",
+          "options": ["sequence tasks with time estimates and dependencies", "list only the final results", "replace the design", "store source code"],
+          "correct": "A"
+        },
+        {
+          "question": "In project planning, a milestone represents:",
+          "options": ["a broken task", "a random date", "a significant checkpoint marking the completion of a key stage", "a tool vendor"],
+          "correct": "C"
+        },
+        {
+          "question": "The critical path in a project schedule is:",
+          "options": ["any optional task", "the longest dependent chain that determines the minimum project duration", "the list of team members", "the report appendix"],
+          "correct": "B"
+        },
+        {
+          "question": "If a task on the critical path slips, then:",
+          "options": ["the project finishes early", "nothing changes", "other tasks automatically speed up", "the overall project completion is likely delayed"],
+          "correct": "D"
+        },
+        {
+          "question": "A Gantt chart is commonly used to:",
+          "options": ["visualise task durations and overlaps over time", "compile the program", "write references", "test the software"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Prototyping and Iterative Development",
+      "topic": "Development Process",
+      "questions": [
+        {
+          "question": "A prototype is best described as:",
+          "options": ["the final delivered product", "an early, simplified version used to explore and validate ideas", "a kind of reference list", "a testing tool only"],
+          "correct": "B"
+        },
+        {
+          "question": "Iterative development is valuable because it:",
+          "options": ["avoids all feedback", "delivers the product in a single step", "allows the design to be refined through repeated cycles of feedback", "removes the need for testing"],
+          "correct": "C"
+        },
+        {
+          "question": "An advantage of a throwaway prototype is that it:",
+          "options": ["helps clarify requirements without committing to the final implementation", "must always ship to users", "replaces testing", "guarantees performance"],
+          "correct": "A"
+        },
+        {
+          "question": "A common risk of skipping prototyping is:",
+          "options": ["fewer meetings", "faster delivery guaranteed", "lower cost always", "building the wrong solution before problems are discovered"],
+          "correct": "D"
+        },
+        {
+          "question": "In iterative development, regular reviews primarily help the team to:",
+          "options": ["ignore user feedback", "adjust priorities based on what has been learned", "freeze the design early", "avoid version control"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Testing and Validation of a Project",
+      "topic": "Testing",
+      "questions": [
+        {
+          "question": "The main purpose of validation testing is to:",
+          "options": ["speed up compilation", "reduce the number of files", "confirm the system meets the intended requirements and needs", "replace documentation"],
+          "correct": "C"
+        },
+        {
+          "question": "The difference between verification and validation is best described as:",
+          "options": ["they are identical", "verification is optional", "validation is done only by machines", "verification asks whether we are building it right, while validation asks whether we are building the right thing"],
+          "correct": "D"
+        },
+        {
+          "question": "A test case should normally include:",
+          "options": ["inputs, expected results and the conditions being tested", "only the test name", "the full source code", "the project budget"],
+          "correct": "A"
+        },
+        {
+          "question": "Regression testing is performed to:",
+          "options": ["design the interface", "estimate the budget", "check that recent changes have not broken existing functionality", "write the report"],
+          "correct": "C"
+        },
+        {
+          "question": "Using real users to evaluate a prototype is a form of:",
+          "options": ["unit testing", "user acceptance testing", "static analysis", "compilation"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Structuring the Project Report",
+      "topic": "Report Writing",
+      "questions": [
+        {
+          "question": "A typical project report begins with:",
+          "options": ["an abstract that summarises the work", "the source code listing", "the acknowledgements only", "a random appendix"],
+          "correct": "A"
+        },
+        {
+          "question": "The literature review section of a report should:",
+          "options": ["list references with no comment", "repeat the abstract", "contain only figures", "critically situate the work within prior research"],
+          "correct": "D"
+        },
+        {
+          "question": "The methodology chapter of a report describes:",
+          "options": ["the references", "how the work was carried out", "the table of contents", "the author's hobbies"],
+          "correct": "B"
+        },
+        {
+          "question": "A conclusion section should typically:",
+          "options": ["introduce brand new topics", "list unrelated citations", "summarise findings and note limitations and future work", "duplicate the abstract verbatim only"],
+          "correct": "C"
+        },
+        {
+          "question": "Consistent structure and numbering in a report mainly help to:",
+          "options": ["make the document easier to navigate and understand", "increase the page count", "avoid citing sources", "hide results"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Citations and Referencing",
+      "topic": "Academic Writing",
+      "questions": [
+        {
+          "question": "Citing sources in a project report is important mainly because it:",
+          "options": ["increases word count", "is decorative", "avoids the need for a bibliography", "acknowledges others' work and lets readers trace claims"],
+          "correct": "D"
+        },
+        {
+          "question": "Plagiarism occurs when someone:",
+          "options": ["paraphrases with a citation", "quotes with quotation marks and a reference", "presents another's work or ideas as their own without attribution", "summarises many sources"],
+          "correct": "C"
+        },
+        {
+          "question": "A consistent citation style such as APA or IEEE is used to:",
+          "options": ["replace the need for references", "present references in a uniform, checkable format", "hide the sources", "avoid academic integrity rules"],
+          "correct": "B"
+        },
+        {
+          "question": "Paraphrasing a source correctly still requires:",
+          "options": ["an appropriate citation", "no acknowledgement", "copying the exact sentences", "removing the reference list"],
+          "correct": "A"
+        },
+        {
+          "question": "A reference list should include:",
+          "options": ["only the sources you find interesting", "fabricated entries", "every source actually cited in the text", "unused links"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Demo Presentation and Academic Integrity",
+      "topic": "Presentation",
+      "questions": [
+        {
+          "question": "During a project demo, the presenters should mainly:",
+          "options": ["read the report aloud word for word", "avoid showing the working system", "list every reference", "explain the problem, the solution and demonstrate the working system"],
+          "correct": "D"
+        },
+        {
+          "question": "Academic integrity in a project means:",
+          "options": ["reusing another team's code without credit", "honestly representing your own contribution and crediting others' work", "fabricating results", "ignoring the rules"],
+          "correct": "B"
+        },
+        {
+          "question": "If a teammate's idea is used, the honest practice is to:",
+          "options": ["acknowledge the contribution", "claim it as your own", "hide it", "change the topic"],
+          "correct": "A"
+        },
+        {
+          "question": "Presenting fabricated experimental results is:",
+          "options": ["acceptable if it looks good", "encouraged", "a minor style choice", "a serious violation of research and academic integrity"],
+          "correct": "D"
+        },
+        {
+          "question": "A good demo presentation should be:",
+          "options": ["as long as possible", "full of unexplained jargon", "clear, well rehearsed and focused on the key contributions", "read entirely from notes"],
+          "correct": "C"
+        }
+      ]
+    }
+  ]
+}

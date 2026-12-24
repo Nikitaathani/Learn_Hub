@@ -1,0 +1,316 @@
+{
+  "subject": "INTSEM",
+  "semester": 8,
+  "quizzes": [
+    {
+      "title": "Internship Preparation and Expectations",
+      "topic": "Internship Practice",
+      "questions": [
+        {
+          "question": "Before starting an internship, a student should mainly:",
+          "options": ["memorise the company's entire codebase", "avoid asking questions", "understand the role, its expectations and the skills required", "ignore the onboarding process"],
+          "correct": "C"
+        },
+        {
+          "question": "A key expectation of an intern in a professional setting is to:",
+          "options": ["be punctual, professional and willing to learn", "work without supervision at all times", "skip team meetings", "share confidential data"],
+          "correct": "A"
+        },
+        {
+          "question": "Setting learning goals before an internship helps to:",
+          "options": ["increase the workload", "avoid all feedback", "guarantee a job offer", "focus effort on the skills the internship is meant to develop"],
+          "correct": "D"
+        },
+        {
+          "question": "When a task is unclear during an internship, the professional response is to:",
+          "options": ["guess silently", "ask a clarifying question at an appropriate time", "skip the task", "blame a colleague"],
+          "correct": "B"
+        },
+        {
+          "question": "An internship is best viewed as an opportunity to:",
+          "options": ["avoid academic work", "collect a certificate only", "apply and extend knowledge in a real workplace", "relax full time"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Maintaining Worklogs and Documentation",
+      "topic": "Documentation",
+      "questions": [
+        {
+          "question": "A daily worklog primarily helps an intern to:",
+          "options": ["replace the final report", "record tasks, time and observations for later reference", "avoid doing work", "list references"],
+          "correct": "B"
+        },
+        {
+          "question": "Maintaining documentation of your work is valuable because it:",
+          "options": ["hides progress", "replaces testing", "increases errors", "supports accountability, knowledge sharing and report writing"],
+          "correct": "D"
+        },
+        {
+          "question": "A good worklog entry should be:",
+          "options": ["specific, dated and concise", "vague and undated", "a single word", "copied from others"],
+          "correct": "A"
+        },
+        {
+          "question": "Documentation of code and processes should ideally be:",
+          "options": ["written months later from memory only", "avoided entirely", "kept up to date as work progresses", "written in a secret code"],
+          "correct": "C"
+        },
+        {
+          "question": "Which item is least appropriate to include in a shared worklog?",
+          "options": ["a colleague's confidential password", "a task completed today", "a blocker you encountered", "a question for your mentor"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Selecting and Reading Research Papers",
+      "topic": "Research Skills",
+      "questions": [
+        {
+          "question": "When selecting research papers for a topic, a sensible first filter is:",
+          "options": ["the font used in the paper", "the number of authors", "the publication country", "relevance to your topic and credibility of the venue"],
+          "correct": "D"
+        },
+        {
+          "question": "The abstract of a research paper is useful because it:",
+          "options": ["contains the full proofs", "briefly states the problem, method and main results", "lists every reference", "replaces the conclusion"],
+          "correct": "B"
+        },
+        {
+          "question": "The related work section of a paper primarily:",
+          "options": ["repeats the abstract", "shows the authors' bibliography style", "positions the paper among existing research", "provides the source code"],
+          "correct": "C"
+        },
+        {
+          "question": "Skimming a paper before a detailed read is a good strategy because it:",
+          "options": ["helps you decide whether a full read is worthwhile", "replaces understanding the method", "guarantees you can cite it", "avoids note taking"],
+          "correct": "A"
+        },
+        {
+          "question": "A primary source in research is one that:",
+          "options": ["summarises many other papers", "is a textbook chapter", "is an encyclopedia entry", "reports original research or data directly"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Literature Review and Summarization",
+      "topic": "Research Skills",
+      "questions": [
+        {
+          "question": "The purpose of a literature review is to:",
+          "options": ["synthesise existing knowledge and identify gaps", "list titles only", "copy abstracts", "avoid citing sources"],
+          "correct": "A"
+        },
+        {
+          "question": "A good summary of a paper should:",
+          "options": ["include every detail", "omit the main finding", "capture the key problem, method and conclusions", "be longer than the paper"],
+          "correct": "C"
+        },
+        {
+          "question": "Grouping sources by theme in a review helps to:",
+          "options": ["hide disagreements", "reveal patterns and debates across the literature", "increase the word count", "avoid referencing"],
+          "correct": "B"
+        },
+        {
+          "question": "When two sources disagree, a good review should:",
+          "options": ["report and discuss the disagreement rather than ignore it", "delete both sources", "pretend they agree", "cite neither"],
+          "correct": "A"
+        },
+        {
+          "question": "Paraphrasing sources in a review is acceptable when:",
+          "options": ["no source is mentioned", "the original idea is properly cited", "the wording is identical", "the reference list is removed"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Writing the Internship Report",
+      "topic": "Report Writing",
+      "questions": [
+        {
+          "question": "An internship report typically documents:",
+          "options": ["only the company's history", "unrelated coursework", "the tasks performed, learning outcomes and reflection on the experience", "a work of fiction"],
+          "correct": "C"
+        },
+        {
+          "question": "The main body of an internship report should be organised around:",
+          "options": ["random notes", "the reference list", "the table of contents only", "a logical sequence of the work and its outcomes"],
+          "correct": "D"
+        },
+        {
+          "question": "A reflective section in an internship report is valuable because it:",
+          "options": ["lists the references", "connects the experience to learning and professional growth", "replaces the introduction", "contains only figures"],
+          "correct": "B"
+        },
+        {
+          "question": "Confidential company information in an internship report should be:",
+          "options": ["published fully", "shared freely", "handled according to the organisation's confidentiality rules", "ignored"],
+          "correct": "C"
+        },
+        {
+          "question": "An internship report should usually include:",
+          "options": ["an introduction, the work done, results and a conclusion", "only the abstract", "only photographs", "no structure"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Writing the Seminar Report",
+      "topic": "Report Writing",
+      "questions": [
+        {
+          "question": "A seminar report is mainly intended to:",
+          "options": ["replace the presentation entirely", "document the topic researched and the analysis presented", "list the audience", "record the budget"],
+          "correct": "B"
+        },
+        {
+          "question": "A seminar report on a technical topic should be:",
+          "options": ["purely personal opinion with no sources", "a copy of a textbook chapter", "well structured with clear sources and reasoned analysis", "undefined in scope"],
+          "correct": "C"
+        },
+        {
+          "question": "The introduction of a seminar report should:",
+          "options": ["state the topic, its relevance and the report's aim", "contain the conclusion", "list only the references", "show the raw data only"],
+          "correct": "A"
+        },
+        {
+          "question": "Discussing limitations or open issues in a seminar report:",
+          "options": ["weakens the report", "is unnecessary", "should never be done", "demonstrates critical thinking"],
+          "correct": "D"
+        },
+        {
+          "question": "Citations in a seminar report are needed to:",
+          "options": ["increase length", "credit sources and let readers verify claims", "avoid a bibliography", "replace analysis"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Preparing Effective Seminar Presentations",
+      "topic": "Presentation",
+      "questions": [
+        {
+          "question": "An effective seminar slide should:",
+          "options": ["contain as much text as possible", "be purely decorative", "convey one main idea clearly with minimal text", "replicate the whole report"],
+          "correct": "C"
+        },
+        {
+          "question": "Rehearsing a seminar presentation helps to:",
+          "options": ["avoid understanding the topic", "increase nervousness always", "replace preparation", "improve timing, clarity and confidence"],
+          "correct": "D"
+        },
+        {
+          "question": "The opening of a seminar presentation should mainly:",
+          "options": ["state the topic and why it matters to the audience", "list all references", "show raw data tables", "apologise repeatedly"],
+          "correct": "A"
+        },
+        {
+          "question": "Visual aids in a presentation are most effective when they:",
+          "options": ["distract from the speaker", "contain no labels", "support and clarify the spoken message", "replace the speaker"],
+          "correct": "C"
+        },
+        {
+          "question": "Anticipating likely questions before a seminar helps the presenter to:",
+          "options": ["avoid the topic", "respond confidently and accurately", "skip the conclusion", "ignore the audience"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Public Speaking and Delivery",
+      "topic": "Presentation",
+      "questions": [
+        {
+          "question": "Effective public speaking mainly depends on:",
+          "options": ["clear structure, good pacing and audience awareness", "speaking as fast as possible", "reading every word from the slides", "ignoring the audience"],
+          "correct": "A"
+        },
+        {
+          "question": "Managing nervousness during a talk is often helped by:",
+          "options": ["avoiding any preparation", "speaking without breathing", "hiding from the audience", "practising and using calm breathing techniques"],
+          "correct": "D"
+        },
+        {
+          "question": "Eye contact with the audience during a talk:",
+          "options": ["should always be avoided", "helps engage listeners and gauge understanding", "is unprofessional", "replaces the content"],
+          "correct": "B"
+        },
+        {
+          "question": "A well-paced talk means the speaker:",
+          "options": ["rushes the ending", "pauses never", "adjusts speed so the audience can follow", "speaks only in jargon"],
+          "correct": "C"
+        },
+        {
+          "question": "Answering audience questions professionally includes:",
+          "options": ["listening fully and responding honestly, admitting unknowns", "arguing with the questioner", "ignoring the question", "inventing facts"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Plagiarism and Academic Integrity",
+      "topic": "Academic Integrity",
+      "questions": [
+        {
+          "question": "Plagiarism is best defined as:",
+          "options": ["quoting with citation", "paraphrasing with attribution", "citing a source correctly", "using another's words or ideas without proper attribution"],
+          "correct": "D"
+        },
+        {
+          "question": "Self-plagiarism can occur when a student:",
+          "options": ["cites their own earlier published work", "writes a new original report", "reuses their own earlier submitted work without disclosure", "quotes a source with citation"],
+          "correct": "C"
+        },
+        {
+          "question": "To avoid plagiarism when using a source, a student should:",
+          "options": ["change just one word", "cite it and clearly mark any direct quotations", "remove the reference", "claim the idea as their own"],
+          "correct": "B"
+        },
+        {
+          "question": "Using an AI tool to write an entire report and submitting it as one's own work is:",
+          "options": ["a breach of academic integrity unless explicitly permitted and disclosed", "always acceptable", "required practice", "a citation style"],
+          "correct": "A"
+        },
+        {
+          "question": "A similarity-check report from plagiarism software should be:",
+          "options": ["ignored completely", "deleted", "interpreted carefully, since matched text may still be properly cited", "treated as proof of guilt always"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Professional Ethics in Industry",
+      "topic": "Professional Ethics",
+      "questions": [
+        {
+          "question": "Professional ethics in the workplace primarily involves:",
+          "options": ["maximising personal gain", "ignoring rules", "hiding mistakes", "acting honestly, responsibly and with respect for others"],
+          "correct": "D"
+        },
+        {
+          "question": "If an intern is asked to do something unethical, the appropriate response is to:",
+          "options": ["comply silently", "raise the concern through appropriate channels", "ignore it", "publicise it immediately on social media"],
+          "correct": "B"
+        },
+        {
+          "question": "Respecting confidentiality at work means:",
+          "options": ["not disclosing sensitive information to unauthorised people", "sharing company data freely", "posting company data online", "ignoring agreements"],
+          "correct": "A"
+        },
+        {
+          "question": "Honest reporting of results, including failures, is important because it:",
+          "options": ["wastes time", "is optional", "should be avoided", "supports trust and sound decision making"],
+          "correct": "D"
+        },
+        {
+          "question": "A conflict of interest at work arises when:",
+          "options": ["you follow the rules", "you meet a deadline", "personal interests could improperly influence professional decisions", "you take a lunch break"],
+          "correct": "C"
+        }
+      ]
+    }
+  ]
+}

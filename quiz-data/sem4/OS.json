@@ -1,0 +1,285 @@
+{
+  "subject": "OS",
+  "semester": 4,
+  "quizzes": [
+    {
+      "title": "Processes and Threads",
+      "topic": "Process Management",
+      "questions": [
+        {
+          "question": "A process is best defined as:",
+          "options": ["a program in execution", "a file stored on disk", "a hardware register", "a network connection"],
+          "correct": "A"
+        },
+        {
+          "question": "Which part of a process stores local variables and function call information?",
+          "options": ["the code segment", "the stack", "the heap", "the data segment"],
+          "correct": "B"
+        },
+        {
+          "question": "A thread differs from a process because threads:",
+          "options": ["always have their own separate address space", "cannot execute code", "share the address space of their process", "do not need a program counter"],
+          "correct": "C"
+        },
+        {
+          "question": "The process control block (PCB) contains:",
+          "options": ["only the source code", "only the file name", "the network address", "the process state and register values"],
+          "correct": "D"
+        },
+        {
+          "question": "A context switch involves:",
+          "options": ["saving the state of one process and restoring another", "compiling the program", "allocating a new disk", "creating a new file"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Process Synchronization",
+      "topic": "Synchronization",
+      "questions": [
+        {
+          "question": "The critical section problem concerns:",
+          "options": ["accessing shared data by multiple processes safely", "compiling shared code", "creating new files", "routing network packets"],
+          "correct": "A"
+        },
+        {
+          "question": "A semaphore is used to:",
+          "options": ["store files", "control access to shared resources", "compile programs", "format disks"],
+          "correct": "B"
+        },
+        {
+          "question": "A binary semaphore can take values:",
+          "options": ["any integer", "only negative numbers", "only 0 and 1", "only even numbers"],
+          "correct": "C"
+        },
+        {
+          "question": "A busy-waiting solution to synchronization:",
+          "options": ["puts the process to sleep", "never terminates", "avoids shared data", "repeatedly checks a condition while consuming CPU"],
+          "correct": "D"
+        },
+        {
+          "question": "The producer-consumer problem requires synchronization to:",
+          "options": ["prevent the buffer from being overfilled or underflowed", "speed up the CPU clock", "reduce disk size", "encrypt files"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Deadlocks",
+      "topic": "Deadlocks",
+      "questions": [
+        {
+          "question": "The four necessary conditions for a deadlock include mutual exclusion, hold and wait, no preemption and:",
+          "options": ["circular wait", "priority inversion", "context switching", "time slicing"],
+          "correct": "A"
+        },
+        {
+          "question": "A deadlock occurs when:",
+          "options": ["a process finishes early", "processes wait indefinitely for resources held by one another", "the CPU is idle", "a file is deleted"],
+          "correct": "B"
+        },
+        {
+          "question": "The banker's algorithm is used for:",
+          "options": ["deadlock recovery", "deadlock detection only", "deadlock avoidance", "disk scheduling"],
+          "correct": "C"
+        },
+        {
+          "question": "A resource allocation graph that contains a cycle is:",
+          "options": ["always deadlock-free", "a sign that no processes exist", "unrelated to deadlocks", "a necessary condition for deadlock"],
+          "correct": "D"
+        },
+        {
+          "question": "Which technique lets a system ignore deadlocks, assuming they rarely occur?",
+          "options": ["the ostrich approach", "deadlock prevention", "the banker's algorithm", "resource ordering"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Inter-Process Communication",
+      "topic": "IPC",
+      "questions": [
+        {
+          "question": "Two common models of inter-process communication are:",
+          "options": ["shared memory and message passing", "compiling and linking", "paging and segmentation", "reading and writing"],
+          "correct": "A"
+        },
+        {
+          "question": "In the shared memory model, processes communicate by:",
+          "options": ["sending messages over the network", "reading and writing a common memory region", "using separate disks", "invoking the compiler"],
+          "correct": "B"
+        },
+        {
+          "question": "A pipe in inter-process communication is:",
+          "options": ["a hardware bus", "a type of lock", "a unidirectional byte stream between processes", "a disk partition"],
+          "correct": "C"
+        },
+        {
+          "question": "Message passing is generally preferable to shared memory when:",
+          "options": ["processes share one CPU", "no synchronization is needed", "the data is static", "processes run on different machines"],
+          "correct": "D"
+        },
+        {
+          "question": "A blocking send operation means the sender:",
+          "options": ["waits until the message is delivered or buffered", "never sends data", "discards the message", "duplicates the message"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Memory Management",
+      "topic": "Memory Management",
+      "questions": [
+        {
+          "question": "Contiguous memory allocation suffers mainly from:",
+          "options": ["external fragmentation", "no fragmentation at all", "excessive parallelism", "network latency"],
+          "correct": "A"
+        },
+        {
+          "question": "First-fit, best-fit and worst-fit are strategies for:",
+          "options": ["page replacement", "choosing a free memory hole for a process", "scheduling the CPU", "disk head movement"],
+          "correct": "B"
+        },
+        {
+          "question": "Internal fragmentation occurs when:",
+          "options": ["a process needs more memory than available", "the disk is full", "allocated memory is larger than the requested size", "pages are swapped out"],
+          "correct": "C"
+        },
+        {
+          "question": "Address binding can happen at compile time, load time or:",
+          "options": ["formatting time", "shutdown time", "boot time only", "execution time"],
+          "correct": "D"
+        },
+        {
+          "question": "The memory management unit (MMU) maps:",
+          "options": ["virtual addresses to physical addresses", "files to disks", "threads to processes", "users to passwords"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Paging and Segmentation",
+      "topic": "Memory Management",
+      "questions": [
+        {
+          "question": "Paging divides memory into fixed-size blocks called:",
+          "options": ["frames and pages", "segments", "clusters", "sectors"],
+          "correct": "A"
+        },
+        {
+          "question": "In paging, a logical address consists of:",
+          "options": ["a segment number only", "a page number and an offset", "a file name and a path", "a priority and a burst"],
+          "correct": "B"
+        },
+        {
+          "question": "The page table is used to:",
+          "options": ["store user passwords", "schedule processes", "map page numbers to frame numbers", "format the disk"],
+          "correct": "C"
+        },
+        {
+          "question": "Segmentation divides a program into:",
+          "options": ["equal fixed-size pages", "network packets", "disk sectors", "logical units of varying size"],
+          "correct": "D"
+        },
+        {
+          "question": "A translation lookaside buffer (TLB) is:",
+          "options": ["a fast cache of page table entries", "a slow disk", "a type of semaphore", "a scheduling policy"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Virtual Memory and Page Replacement",
+      "topic": "Virtual Memory",
+      "questions": [
+        {
+          "question": "Virtual memory allows a process to:",
+          "options": ["use more memory than is physically available", "avoid using the CPU", "ignore page faults", "store data without disks"],
+          "correct": "A"
+        },
+        {
+          "question": "A page fault occurs when:",
+          "options": ["the CPU overheats", "a referenced page is not in physical memory", "a file is deleted", "a lock is released"],
+          "correct": "B"
+        },
+        {
+          "question": "The optimal page replacement algorithm:",
+          "options": ["replaces the most recently used page", "never causes faults", "replaces the page used furthest in the future", "requires no page table"],
+          "correct": "C"
+        },
+        {
+          "question": "The LRU page replacement policy replaces the page that is:",
+          "options": ["most frequently used", "newest in memory", "largest in size", "least recently used"],
+          "correct": "D"
+        },
+        {
+          "question": "Thrashing in a system refers to:",
+          "options": ["excessive page faults with little useful work", "fast CPU execution", "large disk size", "low memory usage"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "File Systems",
+      "topic": "File Systems",
+      "questions": [
+        {
+          "question": "A file is usually defined as:",
+          "options": ["a named collection of related data", "a hardware device", "a network protocol", "a type of lock"],
+          "correct": "A"
+        },
+        {
+          "question": "In a hierarchical directory structure, the topmost directory is called the:",
+          "options": ["home directory", "root directory", "shadow directory", "temp directory"],
+          "correct": "B"
+        },
+        {
+          "question": "A hard link to a file:",
+          "options": ["copies the entire file data", "cannot share data", "points to the same inode with a separate directory entry", "is always on another disk"],
+          "correct": "C"
+        },
+        {
+          "question": "A symbolic link differs from a hard link because a symbolic link:",
+          "options": ["contains a copy of the data", "cannot be broken", "shares the same inode", "stores a path name to the target"],
+          "correct": "D"
+        },
+        {
+          "question": "A part of a file system used to record free and allocated blocks is called:",
+          "options": ["an inode table or free-space map", "a directory", "a semaphore", "a page"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Disk Scheduling",
+      "topic": "Disk Scheduling",
+      "questions": [
+        {
+          "question": "The main goal of disk scheduling is to:",
+          "options": ["minimize seek time and access delay", "maximize disk size", "increase file count", "reduce CPU usage only"],
+          "correct": "A"
+        },
+        {
+          "question": "The FCFS disk scheduling algorithm services requests:",
+          "options": ["by shortest seek first", "in the order they arrive", "by elevator movement", "randomly"],
+          "correct": "B"
+        },
+        {
+          "question": "The SCAN (elevator) algorithm moves the disk arm:",
+          "options": ["randomly across the disk", "only to the outermost track", "in one direction servicing requests, then reverses", "only to the innermost track"],
+          "correct": "C"
+        },
+        {
+          "question": "The Shortest Seek Time First (SSTF) algorithm may cause:",
+          "options": ["zero seek time", "no request servicing", "disk corruption", "starvation of far requests"],
+          "correct": "D"
+        },
+        {
+          "question": "Rotational latency in a disk refers to the time for:",
+          "options": ["the desired sector to rotate under the head", "the disk head to move between tracks", "the CPU to decode an instruction", "a page to swap"],
+          "correct": "A"
+        }
+      ]
+    }
+  ]
+}

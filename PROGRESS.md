@@ -122,3 +122,138 @@ now runs on MySQL only:
   were later moved out of the project into `D:\learn_hub_archive`. An audit (code
   search, live MySQL proof, and a server smoke test) confirmed nothing depends on
   the legacy storage engine.
+
+## Quiz quality overhaul (in progress)
+Goal: every subject gets 10 distinct, accurate quizzes with 5 original MCQs each
+(4 options, exactly 1 correct, varied correct-option position). Plan in
+`docs/quiz-plan.md`; data in `quiz-data/semN/<CODE>.json`; idempotent importer
+`npm run import:quizzes -- semN` (`server/src/db/import-quizzes.js`).
+
+### Done before Semester 1 import
+- [x] Duplicate root cause fixed: legacy EJS test inserted a quiz on every run and
+      picked `subjects LIMIT 1` (AI) instead of OS. Added
+      `UNIQUE KEY uq_quizzes_subject_title (subject_id, title)` on `quizzes`.
+- [x] Backed up quiz data to `docs/backup-quizzes-2026-12-22.sql` (git-ignored);
+      removed duplicate quizzes; re-pointed attempts; attributed quizzes to the
+      seeded admin ("LearnHub").
+- [x] `docs/quiz-plan.md` written (36 subjects, semester mapping, topic lists).
+- [x] Importer `import-quizzes.js` + `import:quizzes` scripts (root + server).
+
+### Semester 1 (MATH, DDCO, OOP) - DONE
+- [x] `quiz-data/sem1/{MATH,DDCO,OOP}.json` - 10 quizzes x 5 questions each.
+- [x] Imported (`npm run import:quizzes -- sem1`); re-run twice = 0 inserted,
+      30 skipped -> idempotent.
+- [x] Verified: each subject 10 quizzes / 50 questions; no duplicate titles; no
+      duplicate question text; every question has 4 non-empty options + valid
+      correct option; correct answers spread across A/B/C/D.
+- [x] `npm test` -> 87 passed, 0 failed (added scoring all-correct=full /
+      all-wrong=0, quiz list role/filter checks, and import-validation tests).
+- [x] `npm run build` -> production build OK.
+- [x] DB state after sem1: 31 quizzes (1 OS + 30 new), 152 questions.
+- STOP after sem1 for review, per instruction.
+
+### Semester 2 (MATH2, PHYS, BEE, COMM) - DONE
+- [x] `quiz-data/sem2/{MATH2,PHYS,BEE,COMM}.json` - 10 quizzes x 5 questions each.
+- [x] Imported (`npm run import:quizzes -- sem2`); re-run = 0 inserted, 40 skipped
+      -> idempotent.
+- [x] Verified: each subject 10 quizzes / 50 questions; no duplicate titles; no
+      duplicate question text; every question has 4 non-empty options + valid
+      correct option; correct answers spread across A/B/C/D; file-vs-DB comparison
+      shows every title and question present (0 missing).
+- [x] `npm test` -> 87 passed, 0 failed.
+- [x] `npm run build` -> production build OK.
+- [x] DB state after sem2: 71 quizzes (1 OS + 70 new), 352 questions.
+- STOP after sem2 for review, per instruction.
+
+### Semester 3 (DM, DSA, PSTAT) - DONE
+- [x] `quiz-data/sem3/{DM,DSA,PSTAT}.json` - 10 quizzes x 5 questions each.
+      DSA and PSTAT each had 11 planned topics; kept the 10 that best cover the
+      subject (DSA dropped "Recursion and Recurrences", covered again in DAA;
+      PSTAT dropped "Joint Distributions and Covariance").
+- [x] Imported (`npm run import:quizzes -- sem3`); re-run = 0 inserted, 30 skipped
+      -> idempotent.
+- [x] Verified: each subject 10 quizzes / 50 questions; no duplicate titles; no
+      duplicate question text; every question has 4 non-empty options + valid
+      correct option; correct answers spread across A/B/C/D; file-vs-DB comparison
+      shows every title and question present (0 missing).
+- [x] `npm test` -> 87 passed, 0 failed.
+- [x] `npm run build` -> production build OK.
+- [x] DB state after sem3: 101 quizzes (1 OS + 100 new), 502 questions.
+- STOP after sem3 for review, per instruction.
+
+### Semester 4 (DAA, DBMS, OS, CA, TOC) - DONE
+- [x] `quiz-data/sem4/{DAA,DBMS,OS,CA,TOC}.json`. DAA/DBMS/CA/TOC each have 10
+      quizzes x 5 questions; OS.json has 9 quizzes because the existing OS quiz
+      "Operating Systems Scheduling & Concurrency" (id=1, topic "CPU Scheduling
+      Algorithms") counts as 1 of OS's 10. It already had its 3 extra questions
+      added (2 original + 3 new = 5 total), so no duplicate quiz was created.
+      DAA/DBMS/CA/TOC each had 11 planned topics; kept the 10 that best cover the
+      subject (DAA dropped "Amortized Analysis"; DBMS dropped "Views, Triggers and
+      Stored Procedures"; CA dropped "Memory Consistency and Parallelism"; TOC
+      dropped "The Chomsky Hierarchy").
+- [x] Imported (`npm run import:quizzes -- sem4`); re-run = 0 inserted, 49 skipped
+      -> idempotent.
+- [x] Verified: each subject 10 quizzes / 50 questions; no duplicate titles; no
+      duplicate question text; every question has 4 non-empty options + valid
+      correct option; no quiz has fewer than 5 questions; correct answers spread
+      across A/B/C/D; file-vs-DB comparison shows every title and question present
+      (0 missing, 0 mismatch).
+- [x] `npm test` -> 87 passed, 0 failed.
+- [x] `npm run build` -> production build OK.
+- [x] DB state after sem4: 150 quizzes (1 OS + 149 new), 750 questions.
+- STOP after sem4 for review, per instruction.
+
+### Semester 5 (CN, SE, CD, WT, PE1) - DONE
+- [x] `quiz-data/sem5/{CN,SE,CD,WT,PE1}.json` - 10 quizzes x 5 questions each
+      (50 new). CN/SE/CD/WT each had 12 planned topics and PE1 had 11; kept the
+      10 that best cover each subject. An earlier partial `sem5/CD.json`
+      (some quizzes had 6 questions) was overwritten with the standard shape.
+- [x] Imported (`npm run import:quizzes -- sem5`); re-run = 0 inserted, 50
+      skipped -> idempotent.
+- [x] Verified: each subject 10 quizzes / 50 questions; no duplicate titles; no
+      duplicate question text; every question 4 non-empty options + valid correct
+      option; exactly 5 questions per quiz; correct answers spread across A/B/C/D.
+- [x] DB state after sem5: 200 quizzes, 1000 questions.
+
+### Semester 6 (AI, ML, CC, INFOSEC, CNS, PE2, ES) - DONE
+- [x] `quiz-data/sem6/{AI,ML,CC,INFOSEC,CNS,PE2,ES}.json` - 10 quizzes x 5
+      questions each (70 new). AI/ML/CC/INFOSEC/PE2/ES each had 11 planned topics
+      and CNS had 12; kept the 10 that best cover each subject. Earlier partial
+      `sem6/{ML,PE2}.json` files were overwritten with the standard shape.
+- [x] Imported (`npm run import:quizzes -- sem6`); re-run = 0 inserted, 70
+      skipped -> idempotent.
+- [x] Verified (same checks as above). DB state after sem6: 270 quizzes, 1350
+      questions.
+
+### Semester 7 (BDA, DS, DL, PE3, OE) - DONE
+- [x] `quiz-data/sem7/{BDA,DS,DL,PE3,OE}.json` - 10 quizzes x 5 questions each
+      (50 new). Each subject had 11 planned topics; kept topics 1-10.
+- [x] Imported (`npm run import:quizzes -- sem7`); re-run = 0 inserted, 50
+      skipped -> idempotent.
+- [x] Verified (same checks as above). DB state after sem7: 320 quizzes, 1600
+      questions.
+
+### Semester 8 (PROJ, INTSEM, PE4, ETHICS) - DONE
+- [x] `quiz-data/sem8/{PROJ,INTSEM,PE4,ETHICS}.json` - 10 quizzes x 5 questions
+      each (40 new). Each subject had 11 planned topics; kept topics 1-10.
+- [x] Imported (`npm run import:quizzes -- sem8`); re-run = 0 inserted, 40
+      skipped -> idempotent.
+- [x] Verified (same checks as above). DB state after sem8: 360 quizzes, 1800
+      questions.
+
+### Semesters 5-8 done in one continuous run
+- [x] Semesters 1-4 left untouched and re-confirmed at 10 quizzes / 50 questions
+      each (150 quizzes / 750 questions).
+- [x] `npm test` -> 87 passed, 0 failed.
+- [x] `npm run build` -> production build OK.
+- [x] Final DB state: 36 subjects, 360 quizzes, 1800 questions. Every quiz has
+      exactly 5 questions, every question exactly 4 options with exactly 1 valid
+      correct option; no duplicate quiz titles and no duplicate question text
+      within any subject; correct answers spread across A/B/C/D. No `*.sqlite*`
+      files present.
+- Ran the whole of Semesters 5-8 in a single pass (no stop-for-review between
+  semesters), per instruction.
+
+Note: `DSA`, `DDCO`, `OOP` appear under two semesters in `notes/`; per instruction
+they follow the semester where existing materials sit (DDCO/OOP -> sem1, DSA -> sem2
+and sem3; each still gets 10 quizzes for its subject).

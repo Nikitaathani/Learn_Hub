@@ -1,0 +1,316 @@
+{
+  "subject": "DM",
+  "semester": 3,
+  "quizzes": [
+    {
+      "title": "Propositional Logic and Proof Methods",
+      "topic": "Logic",
+      "questions": [
+        {
+          "question": "The statement \"p implies q\" is false only when:",
+          "options": ["p is true and q is false", "p is false and q is true", "both p and q are true", "both p and q are false"],
+          "correct": "A"
+        },
+        {
+          "question": "By De Morgan's law, the negation of \"p AND q\" is:",
+          "options": ["NOT p AND NOT q", "NOT p OR NOT q", "p OR q", "p AND q"],
+          "correct": "B"
+        },
+        {
+          "question": "A tautology is a statement that is:",
+          "options": ["always false", "neither true nor false", "always true", "true only for some inputs"],
+          "correct": "C"
+        },
+        {
+          "question": "A direct proof of \"if p then q\" typically assumes:",
+          "options": ["q and proves p", "neither p nor q", "that p is false", "p and derives q"],
+          "correct": "D"
+        },
+        {
+          "question": "\"p if and only if q\" is true exactly when:",
+          "options": ["p and q have the same truth value", "p is true and q is false", "p is false and q is true", "always, regardless of p and q"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Sets, Relations and Functions",
+      "topic": "Sets and Relations",
+      "questions": [
+        {
+          "question": "The power set of a set with n elements contains how many elements?",
+          "options": ["2n", "2^n", "n^2", "n"],
+          "correct": "B"
+        },
+        {
+          "question": "A relation that is reflexive, symmetric and transitive is called:",
+          "options": ["a function", "a partial order", "an equivalence relation", "a bijection"],
+          "correct": "C"
+        },
+        {
+          "question": "A function that is both one-to-one and onto is called:",
+          "options": ["an identity function", "a constant function", "a partial function", "a bijection"],
+          "correct": "D"
+        },
+        {
+          "question": "The Cartesian product A x B has how many elements (in terms of |A| and |B|)?",
+          "options": ["|A| x |B|", "|A| + |B|", "|A| - |B|", "|A| / |B|"],
+          "correct": "A"
+        },
+        {
+          "question": "The union of the sets {1, 2, 3} and {3, 4} is:",
+          "options": ["{3}", "{1, 2, 3, 4}", "{}", "{1, 4}"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Counting, Permutations and Combinations",
+      "topic": "Counting",
+      "questions": [
+        {
+          "question": "The number of ways to arrange n distinct objects in a row is:",
+          "options": ["n", "n^2", "n!", "2n"],
+          "correct": "C"
+        },
+        {
+          "question": "The number of ways to choose r objects from n when order does not matter is:",
+          "options": ["P(n, r)", "n!", "n^r", "C(n, r)"],
+          "correct": "D"
+        },
+        {
+          "question": "The value of 5! (five factorial) is:",
+          "options": ["120", "25", "20", "5"],
+          "correct": "A"
+        },
+        {
+          "question": "The number of permutations of n objects taken r at a time is:",
+          "options": ["C(n, r)", "n! / (n - r)!", "n^r", "n / r"],
+          "correct": "B"
+        },
+        {
+          "question": "The binomial coefficient C(n, 0) equals:",
+          "options": ["n", "undefined", "1", "0"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Pigeonhole Principle and Inclusion-Exclusion",
+      "topic": "Combinatorial Principles",
+      "questions": [
+        {
+          "question": "If n items are placed into m containers with n greater than m, the pigeonhole principle says:",
+          "options": ["at least one container holds more than one item", "every container holds exactly one item", "all containers are empty", "n must equal m"],
+          "correct": "A"
+        },
+        {
+          "question": "For two sets A and B, the number of elements in A union B is:",
+          "options": ["|A| + |B|", "|A| + |B| - |A intersect B|", "|A| - |B|", "|A intersect B|"],
+          "correct": "B"
+        },
+        {
+          "question": "With 13 people in a room, at least two share a birth month because:",
+          "options": ["there are 13 months in a year", "everyone is born in the same month", "there are 12 months and 13 people", "people always answer truthfully"],
+          "correct": "C"
+        },
+        {
+          "question": "In the inclusion-exclusion formula for three sets, the triple intersection is:",
+          "options": ["never used", "subtracted twice and left out", "the same as a pairwise intersection", "added back after the pairwise intersections are subtracted"],
+          "correct": "D"
+        },
+        {
+          "question": "The minimum number of people needed to guarantee that at least two share a birth month is:",
+          "options": ["12", "13", "24", "2"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Recurrence Relations and Their Solution",
+      "topic": "Recurrences",
+      "questions": [
+        {
+          "question": "A recurrence relation expresses each term of a sequence in terms of:",
+          "options": ["its own value only", "random values", "one or more previous terms", "a single constant"],
+          "correct": "C"
+        },
+        {
+          "question": "The solution of T(n) = T(n - 1) + 1 with T(1) = 0 is:",
+          "options": ["n^2", "log n", "n - 1", "2^n"],
+          "correct": "C"
+        },
+        {
+          "question": "The characteristic equation method is used to solve:",
+          "options": ["linear homogeneous recurrences with constant coefficients", "any inequality", "Boolean expressions", "set expressions"],
+          "correct": "A"
+        },
+        {
+          "question": "The Fibonacci sequence satisfies the recurrence:",
+          "options": ["F(n) = n", "F(n) = 2 F(n - 1)", "F(n) = F(n - 1) * F(n - 2)", "F(n) = F(n - 1) + F(n - 2)"],
+          "correct": "D"
+        },
+        {
+          "question": "A recurrence of the form T(n) = 2 T(n / 2) + n arises in:",
+          "options": ["merge sort", "bubble sort", "linear search", "insertion sort"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Graph Theory Fundamentals",
+      "topic": "Graph Theory",
+      "questions": [
+        {
+          "question": "The number of edges in a complete graph K_n is:",
+          "options": ["n", "n(n - 1) / 2", "n^2", "2n"],
+          "correct": "B"
+        },
+        {
+          "question": "A graph is bipartite if its vertices can be split into two sets such that:",
+          "options": ["no edges exist", "all edges join vertices within the same set", "every edge joins a vertex of one set to the other", "it contains a triangle"],
+          "correct": "C"
+        },
+        {
+          "question": "The degree of a vertex is:",
+          "options": ["the number of vertices in the graph", "the number of colours used", "the size of the graph", "the number of edges incident to it"],
+          "correct": "D"
+        },
+        {
+          "question": "In any graph, the sum of all vertex degrees equals:",
+          "options": ["twice the number of edges", "the number of edges", "the number of vertices", "zero"],
+          "correct": "A"
+        },
+        {
+          "question": "A walk that does not repeat any edge is called:",
+          "options": ["a path", "a trail", "a cycle", "a clique"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Trees and Spanning Trees",
+      "topic": "Trees",
+      "questions": [
+        {
+          "question": "A tree with n vertices has how many edges?",
+          "options": ["n", "n - 1", "n + 1", "2n"],
+          "correct": "B"
+        },
+        {
+          "question": "A spanning tree of a connected graph G:",
+          "options": ["contains all vertices and enough edges to form a tree", "contains all edges of G", "contains no vertices", "contains only cycles"],
+          "correct": "A"
+        },
+        {
+          "question": "Kruskal's and Prim's algorithms both find:",
+          "options": ["the shortest path between two nodes", "an Euler circuit", "a minimum spanning tree", "a maximum clique"],
+          "correct": "C"
+        },
+        {
+          "question": "A graph is a tree if and only if it is:",
+          "options": ["disconnected", "having at least one cycle", "complete", "connected and acyclic"],
+          "correct": "D"
+        },
+        {
+          "question": "Adding one edge between two non-adjacent vertices of a tree creates:",
+          "options": ["exactly one cycle", "two separate trees", "a complete graph", "a bipartite graph only"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Boolean Algebra and Lattices",
+      "topic": "Boolean Algebra",
+      "questions": [
+        {
+          "question": "In Boolean algebra, the expression x + x simplifies to:",
+          "options": ["x^2", "1", "0", "x"],
+          "correct": "D"
+        },
+        {
+          "question": "By De Morgan's law in Boolean algebra, (x . y)' is equal to:",
+          "options": ["x' + y'", "x' . y'", "x + y", "x . y"],
+          "correct": "A"
+        },
+        {
+          "question": "A lattice is a partially ordered set in which:",
+          "options": ["no two elements are comparable", "every pair of elements has a least upper bound and a greatest lower bound", "only a maximum element exists", "there is exactly one element"],
+          "correct": "B"
+        },
+        {
+          "question": "In Boolean algebra, the product x . x' equals:",
+          "options": ["1", "undefined", "0", "x"],
+          "correct": "C"
+        },
+        {
+          "question": "The dual of the identity x + 0 = x is:",
+          "options": ["x . 1 = x", "x + 1 = 1", "x . 0 = 0", "x' = 1"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Mathematical Induction",
+      "topic": "Proof Techniques",
+      "questions": [
+        {
+          "question": "The principle of mathematical induction requires a base case and:",
+          "options": ["a random example", "an inductive step", "a conclusion only", "a counterexample"],
+          "correct": "B"
+        },
+        {
+          "question": "To prove a statement for all natural numbers by induction, we first prove it for:",
+          "options": ["a large number", "all numbers at once", "n = 1 (the base case)", "n = -1"],
+          "correct": "C"
+        },
+        {
+          "question": "In the inductive step we assume the statement holds for n = k and then:",
+          "options": ["prove it for n = 1", "disprove it for n = k", "assume it for all n", "prove it for n = k + 1"],
+          "correct": "D"
+        },
+        {
+          "question": "The sum 1 + 2 + ... + n equals:",
+          "options": ["n(n + 1) / 2", "n^2", "n(n - 1) / 2", "2n"],
+          "correct": "A"
+        },
+        {
+          "question": "Mathematical induction over the natural numbers is justified by the:",
+          "options": ["Bayes theorem", "well-ordering property of the natural numbers", "central limit theorem", "pigeonhole principle"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Algebraic Structures: Groups and Rings",
+      "topic": "Abstract Algebra",
+      "questions": [
+        {
+          "question": "A group is a set with one binary operation that is:",
+          "options": ["commutative only", "closed, associative, with an identity and inverses", "having no defined structure", "necessarily finite"],
+          "correct": "B"
+        },
+        {
+          "question": "A group in which the operation is commutative is called:",
+          "options": ["a ring", "a field", "an abelian group", "a monoid"],
+          "correct": "C"
+        },
+        {
+          "question": "If e is the identity element of a group, then a * e equals:",
+          "options": ["e", "0", "a^2", "a"],
+          "correct": "D"
+        },
+        {
+          "question": "A ring is an algebraic structure with how many binary operations?",
+          "options": ["two", "one", "three", "zero"],
+          "correct": "A"
+        },
+        {
+          "question": "The set of integers under addition forms:",
+          "options": ["a field", "a group", "a structure that is not closed", "a lattice"],
+          "correct": "B"
+        }
+      ]
+    }
+  ]
+}

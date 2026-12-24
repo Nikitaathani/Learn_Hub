@@ -1,0 +1,316 @@
+{
+  "subject": "MATH",
+  "semester": 1,
+  "quizzes": [
+    {
+      "title": "Limits, Continuity and Differentiability",
+      "topic": "Limits and Continuity",
+      "questions": [
+        {
+          "question": "What is the value of the limit of (3x + 1) as x tends to 2?",
+          "options": ["6", "7", "8", "5"],
+          "correct": "B"
+        },
+        {
+          "question": "A function f(x) is said to be continuous at x = a when:",
+          "options": ["f(a) is undefined", "f is strictly increasing at a", "the limit of f(x) as x tends to a exists and equals f(a)", "f'(a) = 0"],
+          "correct": "C"
+        },
+        {
+          "question": "What is the value of the limit of (sin x)/x as x tends to 0?",
+          "options": ["0", "infinity", "does not exist", "1"],
+          "correct": "D"
+        },
+        {
+          "question": "The derivative of x^3 with respect to x is:",
+          "options": ["3x^2", "x^2", "3x", "x^4/4"],
+          "correct": "A"
+        },
+        {
+          "question": "What is the value of the limit of (2x^2 + 3x)/(x^2 - 5) as x tends to infinity?",
+          "options": ["0", "1", "2", "infinity"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Differential Calculus and Its Applications",
+      "topic": "Differentiation",
+      "questions": [
+        {
+          "question": "The derivative of a constant function is:",
+          "options": ["the constant itself", "1", "0", "undefined"],
+          "correct": "C"
+        },
+        {
+          "question": "The derivative of sin x with respect to x is:",
+          "options": ["cos x", "-cos x", "sin x", "-sin x"],
+          "correct": "A"
+        },
+        {
+          "question": "If f(x) = x^2 * e^x, then f'(x) equals:",
+          "options": ["2x * e^x", "x^2 * e^x", "e^x (x^2 + 2x)", "2x * e^x + x^2"],
+          "correct": "C"
+        },
+        {
+          "question": "The slope of the tangent to the curve y = x^2 at x = 3 is:",
+          "options": ["3", "6", "9", "2"],
+          "correct": "B"
+        },
+        {
+          "question": "A function f has a local maximum at x = c. Assuming the second derivative exists, which statement is true at that point?",
+          "options": ["f'(c) = 0 and f''(c) < 0", "f'(c) > 0 and f''(c) > 0", "f'(c) is not equal to 0", "f'(c) = 0 and f''(c) > 0"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Partial Differentiation and Applications",
+      "topic": "Partial Derivatives",
+      "questions": [
+        {
+          "question": "For f(x, y) = x^2 * y, the partial derivative of f with respect to x is:",
+          "options": ["2xy", "2x", "x^2", "2y"],
+          "correct": "A"
+        },
+        {
+          "question": "When finding the partial derivative with respect to x, the other variables are treated as:",
+          "options": ["zero", "constants", "functions of x", "variables that also change"],
+          "correct": "B"
+        },
+        {
+          "question": "For f(x, y) = x^2 + y^2, the partial derivative of f with respect to y is:",
+          "options": ["2x", "x^2 + y^2", "2y", "2"],
+          "correct": "C"
+        },
+        {
+          "question": "The total differential dz of a function z = f(x, y) is given by:",
+          "options": ["dz = f dx dy", "dz = (partial f / partial x) - (partial f / partial y)", "dz = (partial f / partial x) dy + (partial f / partial y) dx", "dz = (partial f / partial x) dx + (partial f / partial y) dy"],
+          "correct": "D"
+        },
+        {
+          "question": "For f(x, y) = x^3 * y^2, the value of the mixed partial derivative (partial^2 f / partial x partial y) at the point (1, 1) is:",
+          "options": ["3", "6", "12", "2"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Integral Calculus and Definite Integrals",
+      "topic": "Integration",
+      "questions": [
+        {
+          "question": "The indefinite integral of x^2 with respect to x is:",
+          "options": ["x^3 + C", "x^3/3 + C", "2x + C", "3x^2 + C"],
+          "correct": "B"
+        },
+        {
+          "question": "The indefinite integral of 1/x with respect to x (for x > 0) is:",
+          "options": ["-1/x^2 + C", "x + C", "ln(x) + C", "1/x^2 + C"],
+          "correct": "C"
+        },
+        {
+          "question": "The value of the definite integral of 2x with respect to x from 0 to 1 is:",
+          "options": ["1", "2", "1/2", "0"],
+          "correct": "A"
+        },
+        {
+          "question": "The indefinite integral of cos x with respect to x is:",
+          "options": ["-sin x + C", "cos x + C", "-cos x + C", "sin x + C"],
+          "correct": "D"
+        },
+        {
+          "question": "The value of the definite integral of cos x with respect to x from 0 to pi/2 is:",
+          "options": ["0", "1", "pi/2", "-1"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Applications of Definite Integrals",
+      "topic": "Area and Volume",
+      "questions": [
+        {
+          "question": "The area under the curve y = f(x) from x = a to x = b (where f(x) is non-negative) is given by:",
+          "options": ["f(b) - f(a)", "the integral of f'(x) from a to b", "the integral of f(x) from a to b", "f'(b) - f'(a)"],
+          "correct": "C"
+        },
+        {
+          "question": "The area under the line y = x and above the x-axis from x = 0 to x = 2 is:",
+          "options": ["4", "2", "1", "8"],
+          "correct": "B"
+        },
+        {
+          "question": "The area bounded by the curve y = x^2, the x-axis and the lines x = 1 and x = 3 is:",
+          "options": ["9", "8/3", "26/3", "6"],
+          "correct": "C"
+        },
+        {
+          "question": "When a curve y = f(x) is rotated about the x-axis from x = a to x = b, the volume of the solid of revolution is given by:",
+          "options": ["the integral of 2*pi*f(x) from a to b", "the integral of pi*f(x) from a to b", "the integral of [f(x)]^2 from a to b", "the integral of pi*[f(x)]^2 from a to b"],
+          "correct": "D"
+        },
+        {
+          "question": "The area enclosed between the line y = x and the curve y = x^2 from x = 0 to x = 1 is:",
+          "options": ["1/2", "1/6", "1/3", "2/3"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Matrices and Determinants",
+      "topic": "Matrices",
+      "questions": [
+        {
+          "question": "The determinant of the 2x2 matrix with first row [a, b] and second row [c, d] is:",
+          "options": ["ad - bc", "ad + bc", "ab - cd", "ac - bd"],
+          "correct": "A"
+        },
+        {
+          "question": "A square matrix A is called symmetric if:",
+          "options": ["A = -A^T", "A = A^T", "A = A^(-1)", "A = I"],
+          "correct": "B"
+        },
+        {
+          "question": "The determinant of the matrix with first row [2, 3] and second row [1, 4] is:",
+          "options": ["8", "11", "5", "2"],
+          "correct": "C"
+        },
+        {
+          "question": "For any conformable square matrix A, the identity matrix I satisfies:",
+          "options": ["AI = 0", "AI = I", "AI = A^T", "AI = A"],
+          "correct": "D"
+        },
+        {
+          "question": "If A is a 3x3 matrix with determinant 2, then the determinant of 2A is:",
+          "options": ["4", "8", "16", "2"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Systems of Linear Equations and Rank",
+      "topic": "Linear Systems",
+      "questions": [
+        {
+          "question": "A system of linear equations is said to be consistent if it has:",
+          "options": ["no solution", "exactly two solutions", "at least one solution", "infinitely many solutions only"],
+          "correct": "C"
+        },
+        {
+          "question": "The number of pivot columns in the row-echelon form of a matrix equals its:",
+          "options": ["determinant", "rank", "trace", "nullity"],
+          "correct": "B"
+        },
+        {
+          "question": "A homogeneous system Ax = 0 always has:",
+          "options": ["the trivial solution x = 0", "no solution", "exactly two solutions", "a unique non-zero solution"],
+          "correct": "A"
+        },
+        {
+          "question": "If a system of 3 equations in 3 unknowns has the rank of the coefficient matrix equal to the rank of the augmented matrix and both equal to 2, then the system has:",
+          "options": ["a unique solution", "no solution", "infinitely many solutions", "exactly two solutions"],
+          "correct": "C"
+        },
+        {
+          "question": "The system x + y = 3 and 2x + 2y = 6 has:",
+          "options": ["no solution", "exactly one solution", "exactly two solutions", "infinitely many solutions"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Eigenvalues and Eigenvectors",
+      "topic": "Eigenvalues",
+      "questions": [
+        {
+          "question": "For a square matrix A, a non-zero vector v is an eigenvector if Av equals:",
+          "options": ["0", "lambda * v for some scalar lambda", "v^T", "A^T v"],
+          "correct": "B"
+        },
+        {
+          "question": "The eigenvalues of a matrix are found by solving:",
+          "options": ["det(A - lambda*I) = 0", "det(A) = lambda", "A - lambda*I = I", "det(A + lambda*I) = 1"],
+          "correct": "A"
+        },
+        {
+          "question": "The eigenvalues of the diagonal matrix with diagonal entries 2 and 3 are:",
+          "options": ["5 and 1", "0 and 6", "2 and 3", "2 and 2"],
+          "correct": "C"
+        },
+        {
+          "question": "The sum of the eigenvalues of a matrix (counting multiplicity) equals its:",
+          "options": ["determinant", "trace", "rank", "order"],
+          "correct": "B"
+        },
+        {
+          "question": "The eigenvalues of the matrix with first row [4, 1] and second row [2, 3] are:",
+          "options": ["5 and 2", "4 and 3", "1 and 10", "7 and 10"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "First-Order Differential Equations",
+      "topic": "First-Order ODEs",
+      "questions": [
+        {
+          "question": "The order of a differential equation is the order of the:",
+          "options": ["highest derivative present", "lowest derivative present", "dependent variable", "independent variable"],
+          "correct": "A"
+        },
+        {
+          "question": "The general solution of the differential equation dy/dx = y is:",
+          "options": ["y = x + C", "y = C * e^x", "y = C * x", "y = e^C"],
+          "correct": "B"
+        },
+        {
+          "question": "A first-order differential equation of the form dy/dx + P(x)*y = Q(x) is called:",
+          "options": ["homogeneous only", "exact", "separable only", "linear"],
+          "correct": "D"
+        },
+        {
+          "question": "The differential equation dy/dx = x/y is:",
+          "options": ["separable", "linear with constant coefficients", "not solvable", "of second order"],
+          "correct": "A"
+        },
+        {
+          "question": "The solution of dy/dx = 2x with the initial condition y(0) = 1 is:",
+          "options": ["y = x^2", "y = x^2 + 1", "y = 2x", "y = x^2 - 1"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Sequences and Series Convergence",
+      "topic": "Series",
+      "questions": [
+        {
+          "question": "An infinite geometric series with common ratio r converges when:",
+          "options": ["|r| > 1", "|r| < 1", "r = 1", "r > 1"],
+          "correct": "B"
+        },
+        {
+          "question": "The sum of the infinite geometric series 1 + 1/2 + 1/4 + 1/8 + ... is:",
+          "options": ["1", "3/2", "2", "4"],
+          "correct": "C"
+        },
+        {
+          "question": "The series formed by summing 1/n^2 for n = 1 to infinity:",
+          "options": ["diverges", "converges", "equals 1", "oscillates"],
+          "correct": "B"
+        },
+        {
+          "question": "In the ratio test, if the limit of |a(n+1)/a(n)| is less than 1, the series:",
+          "options": ["diverges", "is inconclusive", "equals 0", "converges"],
+          "correct": "D"
+        },
+        {
+          "question": "The sum of the infinite geometric series 8 + 4 + 2 + 1 + ... is:",
+          "options": ["15", "16", "14", "8"],
+          "correct": "B"
+        }
+      ]
+    }
+  ]
+}

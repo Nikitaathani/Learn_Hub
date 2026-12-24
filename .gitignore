@@ -11,4 +11,7 @@ server/uploads/*
 # Full MySQL dump (contains user data and password hashes) - never commit
 database/learnhub_full_backup.sql
 
+# Quiz-table backups taken before cleanup (contain user/question data) - never commit
+docs/backup-quizzes-*.sql
+
 *.log

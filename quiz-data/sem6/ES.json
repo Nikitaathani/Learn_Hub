@@ -1,0 +1,316 @@
+{
+  "subject": "ES",
+  "semester": 6,
+  "quizzes": [
+    {
+      "title": "Introduction to Embedded Systems",
+      "topic": "Introduction to Embedded Systems",
+      "questions": [
+        {
+          "question": "An embedded system is best described as:",
+          "options": ["a general-purpose desktop PC", "a spreadsheet program", "a web browser", "a dedicated computer built to perform a specific function within a larger system"],
+          "correct": "D"
+        },
+        {
+          "question": "Which is a typical characteristic of an embedded system?",
+          "options": ["unlimited memory", "resource constraints and real-time operation", "purely software with no hardware", "used only for gaming"],
+          "correct": "B"
+        },
+        {
+          "question": "Embedded systems are usually classified based on their:",
+          "options": ["screen size", "brand name", "processing power and functional requirements", "color"],
+          "correct": "C"
+        },
+        {
+          "question": "The 'firmware' in an embedded system refers to:",
+          "options": ["software stored in non-volatile memory that controls the hardware", "a physical cooling fan", "the power supply", "a type of connector"],
+          "correct": "A"
+        },
+        {
+          "question": "Compared with general-purpose computers, embedded systems are more likely to:",
+          "options": ["run many unrelated applications", "be upgraded frequently", "be optimized for cost, size and power", "require a large display"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Microcontrollers and Their Architecture",
+      "topic": "Microcontrollers and Their Architecture",
+      "questions": [
+        {
+          "question": "A microcontroller typically integrates a CPU, memory and:",
+          "options": ["peripherals on a single chip", "a full operating system on a disk", "a graphical desktop", "a network router"],
+          "correct": "A"
+        },
+        {
+          "question": "The Harvard architecture is characterized by:",
+          "options": ["no memory at all", "only internal caches", "a single shared memory for instructions and data", "separate memories for instructions and data"],
+          "correct": "D"
+        },
+        {
+          "question": "In a microcontroller, the program is usually stored in:",
+          "options": ["a floppy disk", "flash or ROM memory", "the RAM only", "an external GPU"],
+          "correct": "B"
+        },
+        {
+          "question": "A von Neumann architecture uses:",
+          "options": ["a single memory shared by instructions and data", "two completely separate memories", "no registers", "only an analog path"],
+          "correct": "A"
+        },
+        {
+          "question": "Registers inside a microcontroller's CPU are used to:",
+          "options": ["cool the chip", "store firmware permanently", "provide power", "hold data and addresses being actively processed"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Embedded C Programming",
+      "topic": "Embedded C Programming",
+      "questions": [
+        {
+          "question": "In embedded C, the keyword 'volatile' tells the compiler that a variable:",
+          "options": ["never changes", "is stored on disk", "may change unexpectedly and must not be optimized away", "must be constant"],
+          "correct": "C"
+        },
+        {
+          "question": "Bitwise operations such as AND, OR and XOR are commonly used to:",
+          "options": ["compress files", "set, clear or test individual bits in a register", "encrypt data", "print strings"],
+          "correct": "B"
+        },
+        {
+          "question": "A common reason to avoid dynamic memory allocation (malloc) in embedded C is:",
+          "options": ["it is too fast", "it is not allowed in any language", "it increases readability", "limited memory and unpredictable allocation time"],
+          "correct": "D"
+        },
+        {
+          "question": "Interrupt handlers in embedded C are marked so that the compiler:",
+          "options": ["deletes them", "saves and restores the right registers and returns correctly", "turns them into loops", "runs them only at boot"],
+          "correct": "B"
+        },
+        {
+          "question": "Fixed-width integer types like uint8_t are used in embedded C to:",
+          "options": ["make code slower", "avoid using numbers", "ensure a known size across platforms", "encrypt variables"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "GPIO and Interfacing Basics",
+      "topic": "GPIO and Interfacing Basics",
+      "questions": [
+        {
+          "question": "A GPIO pin is used to:",
+          "options": ["read or drive a digital signal under software control", "store large files", "connect to the internet only", "display text"],
+          "correct": "A"
+        },
+        {
+          "question": "Configuring a GPIO pin as an input with a pull-up resistor helps to:",
+          "options": ["increase clock speed", "keep the pin at a defined logic level when nothing drives it", "boost the CPU", "reduce memory usage"],
+          "correct": "B"
+        },
+        {
+          "question": "To drive an LED from a microcontroller pin without overloading it, one should:",
+          "options": ["connect the LED directly with no resistor", "short the pin to ground", "apply a higher voltage than the pin allows", "use a current-limiting resistor or a driver transistor"],
+          "correct": "D"
+        },
+        {
+          "question": "A common reason to use a transistor or driver circuit with a GPIO pin is:",
+          "options": ["to slow the CPU", "to reduce code size", "to switch a load that needs more current than the pin can supply", "to add more RAM"],
+          "correct": "C"
+        },
+        {
+          "question": "Debouncing a mechanical switch connected to a GPIO input is done to:",
+          "options": ["remove spurious transitions caused by contact bounce", "increase the supply voltage", "change the pin to output", "reset the whole system"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Timers and Counters",
+      "topic": "Timers and Counters",
+      "questions": [
+        {
+          "question": "A hardware timer in a microcontroller is commonly used to:",
+          "options": ["store data permanently", "connect to Wi-Fi", "generate precise delays and periodic events", "render graphics"],
+          "correct": "C"
+        },
+        {
+          "question": "A timer that counts external pulses is often called a:",
+          "options": ["counter", "multiplexer", "decoder", "register file"],
+          "correct": "A"
+        },
+        {
+          "question": "A prescaler in a timer is used to:",
+          "options": ["increase the clock frequency", "divide the input clock to slow the count rate", "reset the memory", "convert analog signals"],
+          "correct": "B"
+        },
+        {
+          "question": "Pulse Width Modulation (PWM) is widely used to:",
+          "options": ["encrypt data", "compress files", "read temperature", "control the average power delivered to a load, such as a motor or LED"],
+          "correct": "D"
+        },
+        {
+          "question": "When a timer overflows, it typically:",
+          "options": ["sets a flag or triggers an interrupt", "erases the program", "turns off the power", "changes the clock source"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Interrupts and Exception Handling",
+      "topic": "Interrupts and Exception Handling",
+      "questions": [
+        {
+          "question": "An interrupt allows a microcontroller to:",
+          "options": ["ignore all external events", "shut down permanently", "respond promptly to an event without continuously polling", "increase its clock speed"],
+          "correct": "C"
+        },
+        {
+          "question": "The Interrupt Service Routine (ISR) is:",
+          "options": ["the main program loop", "a hardware pin", "a power supply unit", "the piece of code that runs in response to an interrupt"],
+          "correct": "D"
+        },
+        {
+          "question": "A best practice inside an ISR is to:",
+          "options": ["perform heavy computations", "keep it short and fast", "call blocking delays", "use printf heavily"],
+          "correct": "B"
+        },
+        {
+          "question": "An interrupt priority system is used to:",
+          "options": ["slow down the CPU", "encrypt interrupts", "decide which interrupt is serviced first when several occur", "reset all peripherals"],
+          "correct": "C"
+        },
+        {
+          "question": "A non-maskable interrupt is one that:",
+          "options": ["can be ignored easily", "only works in sleep mode", "is used for graphics", "cannot be disabled by the normal interrupt mask"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Serial Communication (UART, SPI, I2C)",
+      "topic": "Serial Communication (UART, SPI, I2C)",
+      "questions": [
+        {
+          "question": "UART communication is:",
+          "options": ["asynchronous and uses start and stop bits", "synchronous and requires a shared clock", "only for wireless links", "a type of analog modulation"],
+          "correct": "A"
+        },
+        {
+          "question": "SPI is typically used for:",
+          "options": ["long-distance internet routing", "high-speed communication with sensors and memory using a clock line", "encrypting files", "power distribution"],
+          "correct": "B"
+        },
+        {
+          "question": "I2C is popular for connecting multiple devices because it:",
+          "options": ["needs no addresses", "requires a separate wire per device", "uses only two wires (clock and data) with addressing", "runs only at very high voltage"],
+          "correct": "C"
+        },
+        {
+          "question": "In SPI, the device selected to communicate is chosen using:",
+          "options": ["a chip-select line", "the UART baud rate", "the I2C address", "a PWM channel"],
+          "correct": "A"
+        },
+        {
+          "question": "The baud rate of a serial link defines the:",
+          "options": ["supply voltage", "memory size", "clock frequency of the CPU", "rate of symbol or bit transmission"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Analog-to-Digital and Digital-to-Analog Conversion",
+      "topic": "Analog-to-Digital and Digital-to-Analog Conversion",
+      "questions": [
+        {
+          "question": "An Analog-to-Digital Converter (ADC) converts:",
+          "options": ["digital values to voltage", "power to data", "a continuous analog signal into a digital number", "text to speech"],
+          "correct": "C"
+        },
+        {
+          "question": "The resolution of an ADC is usually expressed in:",
+          "options": ["volts", "bits", "hertz", "ohms"],
+          "correct": "B"
+        },
+        {
+          "question": "A 12-bit ADC has how many discrete output levels?",
+          "options": ["12", "24", "120", "4096"],
+          "correct": "D"
+        },
+        {
+          "question": "A Digital-to-Analog Converter (DAC) is used to:",
+          "options": ["produce an analog voltage from a digital value", "count external pulses", "store programs", "measure current"],
+          "correct": "A"
+        },
+        {
+          "question": "Sampling an analog signal below the Nyquist rate can cause:",
+          "options": ["higher accuracy", "aliasing, where high frequencies appear as lower ones", "improved resolution", "infinite bandwidth"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Real-Time Operating Systems",
+      "topic": "Real-Time Operating Systems",
+      "questions": [
+        {
+          "question": "A Real-Time Operating System (RTOS) is designed to:",
+          "options": ["maximize graphics quality", "run office applications", "meet timing deadlines predictably", "compress files"],
+          "correct": "C"
+        },
+        {
+          "question": "A task in an RTOS is:",
+          "options": ["a hardware chip", "an independent thread of execution scheduled by the kernel", "a type of memory", "a communication protocol"],
+          "correct": "B"
+        },
+        {
+          "question": "A hard real-time system is one where:",
+          "options": ["deadlines are optional", "results are only approximate", "speed does not matter", "missing a deadline can cause a serious failure"],
+          "correct": "D"
+        },
+        {
+          "question": "A semaphore in an RTOS is commonly used to:",
+          "options": ["synchronize tasks and protect shared resources", "encrypt data", "increase clock speed", "store firmware"],
+          "correct": "A"
+        },
+        {
+          "question": "Preemptive scheduling in an RTOS means that:",
+          "options": ["tasks run to completion always", "the CPU is never shared", "a higher-priority task can interrupt a running lower-priority task", "all tasks have equal priority"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Embedded System Design and Debugging",
+      "topic": "Embedded System Design and Debugging",
+      "questions": [
+        {
+          "question": "In-circuit debugging with a JTAG or SWD probe allows a developer to:",
+          "options": ["charge the battery", "change the color of an LED", "compress the firmware", "halt execution, set breakpoints and inspect memory"],
+          "correct": "D"
+        },
+        {
+          "question": "A common debugging technique for timing issues is to:",
+          "options": ["delete the interrupt handlers", "use an oscilloscope or logic analyzer to observe signals", "increase the supply current randomly", "remove all delays"],
+          "correct": "B"
+        },
+        {
+          "question": "Watchdog timers are used in embedded design to:",
+          "options": ["reset the system if the software hangs", "increase memory", "generate random numbers", "encrypt firmware"],
+          "correct": "A"
+        },
+        {
+          "question": "Designing for low power in embedded systems often involves:",
+          "options": ["maximizing always-on peripherals", "running the CPU at full speed continuously", "adding more LEDs", "using sleep modes and disabling unused peripherals"],
+          "correct": "D"
+        },
+        {
+          "question": "The main advantage of hardware abstraction layers (HAL) in embedded design is:",
+          "options": ["they increase code size unnecessarily", "they remove all portability", "they let code target multiple microcontrollers with fewer changes", "they replace hardware entirely"],
+          "correct": "C"
+        }
+      ]
+    }
+  ]
+}

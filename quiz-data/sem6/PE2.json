@@ -1,0 +1,316 @@
+{
+  "subject": "PE2",
+  "semester": 6,
+  "quizzes": [
+    {
+      "title": "Introduction to Natural Language Processing",
+      "topic": "Introduction to Natural Language Processing",
+      "questions": [
+        {
+          "question": "Natural Language Processing is mainly concerned with:",
+          "options": ["rendering 3D graphics", "enabling computers to process and understand human language", "compressing video files", "designing databases"],
+          "correct": "B"
+        },
+        {
+          "question": "Which of these is a core NLP task?",
+          "options": ["edge detection", "image segmentation", "sorting numbers", "part-of-speech tagging"],
+          "correct": "D"
+        },
+        {
+          "question": "Sentiment analysis is used to determine:",
+          "options": ["the opinion or emotion expressed in text", "the file size of a document", "the network latency", "the image resolution"],
+          "correct": "A"
+        },
+        {
+          "question": "Machine translation is an NLP application that:",
+          "options": ["detects faces in photos", "compresses audio", "converts text from one language to another", "sorts spreadsheets"],
+          "correct": "C"
+        },
+        {
+          "question": "A common challenge in NLP is that natural language is:",
+          "options": ["ambiguous and context dependent", "always perfectly structured", "free of synonyms", "purely numeric"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Text Preprocessing and Tokenization",
+      "topic": "Text Preprocessing and Tokenization",
+      "questions": [
+        {
+          "question": "Tokenization in NLP refers to:",
+          "options": ["encrypting text", "compressing text", "splitting text into smaller units such as words", "translating text"],
+          "correct": "C"
+        },
+        {
+          "question": "Stop-word removal is the process of:",
+          "options": ["adding punctuation", "removing very common words with little meaning", "converting numbers to text", "duplicating sentences"],
+          "correct": "B"
+        },
+        {
+          "question": "Stemming reduces a word to its:",
+          "options": ["full dictionary definition", "translation", "original sentence", "root or base form by trimming endings"],
+          "correct": "D"
+        },
+        {
+          "question": "Lemmatization differs from stemming because it:",
+          "options": ["always deletes the first letter", "ignores word meaning", "uses vocabulary and morphology to return a valid base word", "works only on numbers"],
+          "correct": "C"
+        },
+        {
+          "question": "Lowercasing text during preprocessing helps mainly by:",
+          "options": ["increasing file size", "treating the same word with different case as one token", "encrypting the text", "removing all meaning"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Computer Vision: Filtering and Edge Detection",
+      "topic": "Computer Vision: Filtering and Edge Detection",
+      "questions": [
+        {
+          "question": "A smoothing (blur) filter in image processing is used to:",
+          "options": ["reduce noise in an image", "increase the resolution", "detect colors", "compress the file"],
+          "correct": "A"
+        },
+        {
+          "question": "Edge detection aims to identify:",
+          "options": ["the file format", "the average pixel value", "the image's metadata", "boundaries where intensity changes sharply"],
+          "correct": "D"
+        },
+        {
+          "question": "The Sobel operator is commonly used for:",
+          "options": ["text translation", "estimating image gradients for edge detection", "audio compression", "password hashing"],
+          "correct": "B"
+        },
+        {
+          "question": "A convolution kernel is applied to an image by:",
+          "options": ["sliding a small matrix over the pixels and combining values", "storing the image as text", "removing the color channels", "encrypting pixels"],
+          "correct": "A"
+        },
+        {
+          "question": "A high-pass filter in images tends to:",
+          "options": ["blur the image heavily", "remove all colors", "emphasize edges and fine detail", "reduce the image to one pixel"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Feature Extraction in Images",
+      "topic": "Feature Extraction in Images",
+      "questions": [
+        {
+          "question": "Feature extraction in images aims to:",
+          "options": ["delete the image", "increase pixel count", "encrypt the image", "derive compact descriptors such as edges, corners and textures"],
+          "correct": "D"
+        },
+        {
+          "question": "A corner in an image is a point where:",
+          "options": ["intensity changes strongly in multiple directions", "the color is pure white", "no gradient exists", "the image border ends"],
+          "correct": "A"
+        },
+        {
+          "question": "SIFT and SURF are algorithms used for:",
+          "options": ["image compression", "color conversion", "detecting and describing local image features", "audio filtering"],
+          "correct": "C"
+        },
+        {
+          "question": "Histogram of Oriented Gradients (HOG) captures:",
+          "options": ["audio frequencies", "text tokens", "network packets", "the distribution of gradient orientations in local regions"],
+          "correct": "D"
+        },
+        {
+          "question": "Extracted features are useful mainly because they:",
+          "options": ["make images larger", "provide a compact representation for tasks like classification", "remove all information", "always equal the raw pixels"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Internet of Things Fundamentals",
+      "topic": "Internet of Things Fundamentals",
+      "questions": [
+        {
+          "question": "The Internet of Things refers to:",
+          "options": ["networks of physical devices embedded with sensors and connectivity", "a single supercomputer", "a programming language", "a type of database index"],
+          "correct": "A"
+        },
+        {
+          "question": "A typical IoT architecture includes devices, a network and:",
+          "options": ["only a printer", "a keyboard", "a spreadsheet", "a cloud or processing platform"],
+          "correct": "D"
+        },
+        {
+          "question": "A key concern when deploying large numbers of IoT devices is:",
+          "options": ["font selection", "image resolution", "security and privacy of collected data", "paper size"],
+          "correct": "C"
+        },
+        {
+          "question": "IoT devices often use low-power communication because they:",
+          "options": ["have unlimited power", "are battery powered and resource constrained", "run only on mainframes", "do not need to transmit data"],
+          "correct": "B"
+        },
+        {
+          "question": "Edge computing in IoT means processing data:",
+          "options": ["only in a distant data center", "on paper", "in the database server", "close to where it is generated, near the devices"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Sensors, Actuators and Communication",
+      "topic": "Sensors, Actuators and Communication",
+      "questions": [
+        {
+          "question": "A sensor is a device that:",
+          "options": ["outputs mechanical force", "detects a physical quantity and converts it to a signal", "stores data permanently", "displays text"],
+          "correct": "B"
+        },
+        {
+          "question": "An actuator is used to:",
+          "options": ["convert a control signal into physical action", "measure temperature only", "encrypt signals", "store firmware"],
+          "correct": "A"
+        },
+        {
+          "question": "Which is a common low-power communication standard for IoT sensors?",
+          "options": ["PCIe", "HDMI", "Bluetooth Low Energy", "SATA"],
+          "correct": "C"
+        },
+        {
+          "question": "Analog sensor output usually needs to be:",
+          "options": ["converted to digital form before a microcontroller can process it", "printed on paper", "encrypted first", "stored on a hard disk"],
+          "correct": "A"
+        },
+        {
+          "question": "In many sensor networks, data is sent to a gateway which:",
+          "options": ["replaces all sensors", "generates power", "prints reports", "aggregates and forwards data to the cloud"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Software Metrics",
+      "topic": "Software Metrics",
+      "questions": [
+        {
+          "question": "Software metrics are used to:",
+          "options": ["design logos", "compress source code", "measure properties such as complexity, size and quality", "generate random tests"],
+          "correct": "C"
+        },
+        {
+          "question": "Lines of Code (LOC) is an example of a:",
+          "options": ["design pattern", "size metric", "programming language", "communication protocol"],
+          "correct": "B"
+        },
+        {
+          "question": "Cyclomatic complexity measures the:",
+          "options": ["number of files", "memory usage", "page count", "number of independent paths through a program"],
+          "correct": "D"
+        },
+        {
+          "question": "A high coupling between modules generally indicates:",
+          "options": ["modules depend heavily on each other, which is undesirable", "modules are completely independent", "the code is undocumented", "the program is bug-free"],
+          "correct": "A"
+        },
+        {
+          "question": "Cohesion in software design refers to:",
+          "options": ["dependencies between modules", "how closely related the responsibilities within a module are", "the number of bugs", "the program's runtime speed"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "UI/UX Design Principles",
+      "topic": "UI/UX Design Principles",
+      "questions": [
+        {
+          "question": "In UI/UX design, usability primarily refers to:",
+          "options": ["color choices only", "the file size", "how easily users can accomplish their goals", "the number of screens"],
+          "correct": "C"
+        },
+        {
+          "question": "Consistency in a user interface helps by:",
+          "options": ["increasing load time", "removing all label text", "changing the layout on every page", "letting users apply learned patterns across screens"],
+          "correct": "D"
+        },
+        {
+          "question": "A wireframe is used in design to:",
+          "options": ["sketch the layout and structure before visual styling", "compile the code", "test the database", "encrypt user data"],
+          "correct": "A"
+        },
+        {
+          "question": "Feedback in interaction design means the system:",
+          "options": ["stays completely silent", "ignores user input", "tells users the result of their actions", "hides all buttons"],
+          "correct": "C"
+        },
+        {
+          "question": "Accessibility in UI/UX aims to:",
+          "options": ["reduce features", "ensure the interface is usable by people with diverse abilities", "make the app slower", "remove all text"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Data Visualization Basics",
+      "topic": "Data Visualization Basics",
+      "questions": [
+        {
+          "question": "A bar chart is most suitable for:",
+          "options": ["showing parts of a whole only", "continuous time series only", "network topology", "comparing quantities across categories"],
+          "correct": "D"
+        },
+        {
+          "question": "A pie chart is best used to:",
+          "options": ["show trends over decades", "plot geographic maps", "show proportions of a whole", "display a regression line"],
+          "correct": "C"
+        },
+        {
+          "question": "Which chart is typically used to show a trend over time?",
+          "options": ["line chart", "pie chart", "scatter with no axis", "Venn diagram"],
+          "correct": "A"
+        },
+        {
+          "question": "A scatter plot is most useful to:",
+          "options": ["show proportions", "reveal relationships between two numeric variables", "count categories", "display hierarchy"],
+          "correct": "B"
+        },
+        {
+          "question": "A key principle of good data visualization is to:",
+          "options": ["use as many colors as possible", "remove all axis labels", "keep the design clear and avoid misleading scales", "always use 3D effects"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Recommender Systems Overview",
+      "topic": "Recommender Systems Overview",
+      "questions": [
+        {
+          "question": "A recommender system is designed to:",
+          "options": ["suggest items that a user is likely to be interested in", "encrypt user messages", "compress images", "route network packets"],
+          "correct": "A"
+        },
+        {
+          "question": "Collaborative filtering recommends items based on:",
+          "options": ["item color", "file metadata", "the item's price", "similarities among users or items rather than item content"],
+          "correct": "D"
+        },
+        {
+          "question": "Content-based recommendation relies on:",
+          "options": ["random selection", "matching item features to a user's past preferences", "network bandwidth", "alphabetical order"],
+          "correct": "B"
+        },
+        {
+          "question": "A common problem in recommender systems is the 'cold start', which happens when:",
+          "options": ["the database is too large", "the network is offline", "the item list is empty", "there is little or no data about a new user or item"],
+          "correct": "D"
+        },
+        {
+          "question": "Asking a new user to rate a few items at sign-up helps to:",
+          "options": ["reduce the cold-start problem", "encrypt the user's data", "speed up the server", "delete old records"],
+          "correct": "A"
+        }
+      ]
+    }
+  ]
+}

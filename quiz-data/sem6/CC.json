@@ -1,0 +1,316 @@
+{
+  "subject": "CC",
+  "semester": 6,
+  "quizzes": [
+    {
+      "title": "Cloud Service Models (IaaS, PaaS, SaaS)",
+      "topic": "Cloud Service Models",
+      "questions": [
+        {
+          "question": "Infrastructure as a Service (IaaS) provides:",
+          "options": ["only finished applications", "a programming runtime only", "a database schema only", "virtualized compute, storage and networking resources"],
+          "correct": "D"
+        },
+        {
+          "question": "Platform as a Service (PaaS) provides:",
+          "options": ["raw hardware only", "network cables", "a managed environment for deploying applications", "physical user devices"],
+          "correct": "C"
+        },
+        {
+          "question": "Software as a Service (SaaS) delivers:",
+          "options": ["complete applications over the internet", "bare virtual machines", "compilers only", "physical servers"],
+          "correct": "A"
+        },
+        {
+          "question": "Which service model gives the provider the most responsibility and the customer the least?",
+          "options": ["IaaS", "SaaS", "on-premises", "colocation"],
+          "correct": "B"
+        },
+        {
+          "question": "The shared responsibility model means that:",
+          "options": ["the provider handles everything", "the customer handles everything", "security duties are divided between provider and customer", "no one is responsible"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Virtualization",
+      "topic": "Virtualization",
+      "questions": [
+        {
+          "question": "Virtualization allows a single physical machine to:",
+          "options": ["run only one operating system", "host multiple isolated virtual machines", "avoid all software", "remove the hypervisor"],
+          "correct": "B"
+        },
+        {
+          "question": "The software layer that creates and manages virtual machines is the:",
+          "options": ["hypervisor", "compiler", "kernel module", "load balancer"],
+          "correct": "A"
+        },
+        {
+          "question": "A Type 1 hypervisor runs:",
+          "options": ["inside a guest OS as an application", "only on phones", "on a remote network", "directly on the physical hardware"],
+          "correct": "D"
+        },
+        {
+          "question": "A Type 2 hypervisor runs:",
+          "options": ["on bare metal only", "on GPUs only", "on top of a host operating system", "without any operating system"],
+          "correct": "C"
+        },
+        {
+          "question": "Virtual machines provide strong isolation because each one has its own:",
+          "options": ["guest operating system", "network cable", "keyboard", "power supply"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Cloud Storage",
+      "topic": "Cloud Storage",
+      "questions": [
+        {
+          "question": "Object storage is well suited for:",
+          "options": ["low-latency block access to a disk", "running an operating system directly", "storing large amounts of unstructured data accessed by a key", "CPU caching"],
+          "correct": "C"
+        },
+        {
+          "question": "Block storage in the cloud typically presents:",
+          "options": ["a web page", "a raw volume that can be attached to a machine", "a relational table", "a message queue"],
+          "correct": "B"
+        },
+        {
+          "question": "File storage in the cloud provides:",
+          "options": ["a hierarchical directory structure accessible over a network", "only key-value pairs", "direct disk registers", "a GPU"],
+          "correct": "A"
+        },
+        {
+          "question": "Durability in cloud storage refers to:",
+          "options": ["how fast data is read", "how many users can connect", "the size of the disk", "the likelihood that stored data is not lost"],
+          "correct": "D"
+        },
+        {
+          "question": "Replicating data across multiple locations is used mainly to:",
+          "options": ["reduce CPU usage", "improve durability and availability", "increase cost", "remove encryption"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Cloud Networking",
+      "topic": "Cloud Networking",
+      "questions": [
+        {
+          "question": "A virtual private cloud (VPC) provides:",
+          "options": ["an isolated virtual network within the cloud", "a physical cable", "a public website", "a single IP address only"],
+          "correct": "A"
+        },
+        {
+          "question": "A subnet is used to:",
+          "options": ["encrypt data", "store files", "bill customers", "divide a network into smaller segments"],
+          "correct": "D"
+        },
+        {
+          "question": "A load balancer distributes incoming traffic to:",
+          "options": ["a single fixed server", "the DNS server", "multiple backend instances", "the storage layer only"],
+          "correct": "C"
+        },
+        {
+          "question": "A content delivery network (CDN) improves performance by:",
+          "options": ["compiling code", "caching content at edge locations closer to users", "deleting files", "increasing latency"],
+          "correct": "B"
+        },
+        {
+          "question": "A security group in cloud networking acts as:",
+          "options": ["a file system", "a compiler", "a data store", "a virtual firewall controlling allowed traffic"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Serverless Computing",
+      "topic": "Serverless Computing",
+      "questions": [
+        {
+          "question": "In serverless computing, the provider is responsible for:",
+          "options": ["writing the user's code", "designing the application", "managing and scaling the underlying servers", "choosing the business logic"],
+          "correct": "C"
+        },
+        {
+          "question": "Serverless functions are typically:",
+          "options": ["event-triggered and short-running", "always running continuously", "long-running batch jobs", "permanently resident processes"],
+          "correct": "A"
+        },
+        {
+          "question": "A common characteristic of serverless billing is payment based on:",
+          "options": ["reserved hardware", "actual usage such as requests and compute time", "the number of employees", "the number of disks"],
+          "correct": "B"
+        },
+        {
+          "question": "A limitation of serverless functions is:",
+          "options": ["they cannot respond to events", "they always run on one server", "they require managing operating system patches", "limited execution time and possible cold-start latency"],
+          "correct": "D"
+        },
+        {
+          "question": "A cold start in serverless computing refers to:",
+          "options": ["the delay when a function instance is created on demand", "a hardware failure", "an infinite loop", "a dropped request"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Containers and Orchestration",
+      "topic": "Containers and Orchestration",
+      "questions": [
+        {
+          "question": "A container packages an application together with:",
+          "options": ["a full guest operating system", "its dependencies and libraries", "a physical disk", "only its source code"],
+          "correct": "B"
+        },
+        {
+          "question": "Compared with virtual machines, containers are typically:",
+          "options": ["much heavier and slower", "unable to run applications", "lighter and faster to start", "tied to specific hardware"],
+          "correct": "C"
+        },
+        {
+          "question": "Containers on the same host share the:",
+          "options": ["guest OS of each application", "network cable", "CPU cache only", "host operating system kernel"],
+          "correct": "D"
+        },
+        {
+          "question": "Container orchestration is responsible for:",
+          "options": ["scheduling, scaling and managing container lifecycles", "compiling source code", "designing user interfaces", "writing documentation"],
+          "correct": "A"
+        },
+        {
+          "question": "A container image is:",
+          "options": ["a running process", "a network route", "a read-only template used to create containers", "a database row"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Cloud Security and IAM",
+      "topic": "Cloud Security and IAM",
+      "questions": [
+        {
+          "question": "Identity and Access Management (IAM) controls:",
+          "options": ["disk speed", "network bandwidth", "data compression", "who can access which resources and what they can do"],
+          "correct": "D"
+        },
+        {
+          "question": "The principle of least privilege recommends granting:",
+          "options": ["only the permissions needed to perform a task", "all permissions to everyone", "no permissions at all", "administrator rights by default"],
+          "correct": "A"
+        },
+        {
+          "question": "Multi-factor authentication improves security by:",
+          "options": ["slowing the network", "removing passwords", "requiring more than one form of evidence to log in", "sharing credentials"],
+          "correct": "C"
+        },
+        {
+          "question": "Encryption of data at rest protects data:",
+          "options": ["only while in transit", "when it is stored on disk", "only in memory", "only inside the CPU"],
+          "correct": "B"
+        },
+        {
+          "question": "An audit log in the cloud is useful to:",
+          "options": ["increase storage cost", "hide activity", "encrypt passwords", "record and review access and actions for accountability"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Reliability and Availability",
+      "topic": "Reliability and Availability",
+      "questions": [
+        {
+          "question": "Availability is usually expressed as:",
+          "options": ["a percentage of uptime over a period", "a count of servers", "a file size", "a network speed"],
+          "correct": "A"
+        },
+        {
+          "question": "High availability aims to:",
+          "options": ["reduce storage", "minimize downtime through redundancy and failover", "increase latency", "remove backups"],
+          "correct": "B"
+        },
+        {
+          "question": "A single point of failure is:",
+          "options": ["a backup site", "a load balancer", "a monitoring tool", "a component whose failure takes down the whole system"],
+          "correct": "D"
+        },
+        {
+          "question": "Replicating data across regions primarily improves:",
+          "options": ["CPU speed", "the user interface", "disaster recovery and availability", "code readability"],
+          "correct": "C"
+        },
+        {
+          "question": "A service-level agreement (SLA) typically defines:",
+          "options": ["the expected level of service such as uptime guarantees", "the source code license", "the disk model", "the programming language"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Scaling, Load Balancing and Auto-Scaling",
+      "topic": "Scaling and Load Balancing",
+      "questions": [
+        {
+          "question": "Vertical scaling (scaling up) means:",
+          "options": ["adding more machines", "reducing the number of users", "increasing the resources of a single machine", "removing storage"],
+          "correct": "C"
+        },
+        {
+          "question": "Horizontal scaling (scaling out) means:",
+          "options": ["replacing a CPU", "deleting instances", "compressing data", "adding more machines to share the load"],
+          "correct": "D"
+        },
+        {
+          "question": "A load balancer helps by:",
+          "options": ["encrypting disks", "spreading requests across multiple servers", "compiling code", "storing backups"],
+          "correct": "B"
+        },
+        {
+          "question": "Auto-scaling automatically:",
+          "options": ["adjusts the number of instances based on demand", "changes the source code", "renames servers", "writes documentation"],
+          "correct": "A"
+        },
+        {
+          "question": "Which statement is generally true about horizontally scalable systems?",
+          "options": ["They cannot use load balancers", "They require one large server", "They are usually more resilient to single-node failure", "They never need monitoring"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Cloud Cost Management and Economics",
+      "topic": "Cloud Cost Management",
+      "questions": [
+        {
+          "question": "The cloud pay-as-you-go model means customers pay:",
+          "options": ["a fixed price forever", "for the resources they actually consume", "nothing at all", "a penalty for using storage"],
+          "correct": "B"
+        },
+        {
+          "question": "Underutilized reserved capacity that a provider sells cheaply is often called:",
+          "options": ["retail instances", "prime instances", "spot or preemptible instances", "fixed instances"],
+          "correct": "C"
+        },
+        {
+          "question": "A common way to control cloud costs is to:",
+          "options": ["monitor usage and right-size resources", "always use the largest instances", "ignore billing reports", "disable monitoring"],
+          "correct": "A"
+        },
+        {
+          "question": "Egress charges in the cloud typically apply to:",
+          "options": ["reading files locally", "running backups", "CPU usage only", "data transferred out of the provider's network"],
+          "correct": "D"
+        },
+        {
+          "question": "Auto-scaling can reduce cost because it:",
+          "options": ["removes the need for servers", "shrinks capacity when demand is low", "increases idle resources", "prevents all traffic"],
+          "correct": "B"
+        }
+      ]
+    }
+  ]
+}

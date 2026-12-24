@@ -1,0 +1,316 @@
+{
+  "subject": "DAA",
+  "semester": 4,
+  "quizzes": [
+    {
+      "title": "Asymptotic Notation and Recurrences",
+      "topic": "Complexity Analysis",
+      "questions": [
+        {
+          "question": "Which asymptotic notation represents an upper bound on the growth of a function?",
+          "options": ["Omega", "Theta", "Big-O", "little-omega"],
+          "correct": "C"
+        },
+        {
+          "question": "The recurrence T(n) = 2T(n/2) + n has the solution:",
+          "options": ["O(n)", "O(n log n)", "O(n^2)", "O(log n)"],
+          "correct": "B"
+        },
+        {
+          "question": "Which of these lists functions from smallest to largest growth?",
+          "options": ["O(1) < O(log n) < O(n) < O(n^2)", "O(n) < O(1) < O(log n) < O(n^2)", "O(n^2) < O(n) < O(log n) < O(1)", "O(log n) < O(1) < O(n) < O(n^2)"],
+          "correct": "A"
+        },
+        {
+          "question": "The recurrence T(n) = T(n - 1) + n solves to:",
+          "options": ["O(log n)", "O(n)", "O(n log n)", "O(n^2)"],
+          "correct": "D"
+        },
+        {
+          "question": "The recurrence T(n) = 2T(n - 1) + 1 with T(1) = 1 grows as:",
+          "options": ["O(n)", "O(n^2)", "O(2^n)", "O(log n)"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Master Theorem and Divide-and-Conquer Analysis",
+      "topic": "Recurrence Solving",
+      "questions": [
+        {
+          "question": "The Master theorem applies to recurrences of the form:",
+          "options": ["T(n) = T(n - 1) + 1", "T(n) = a T(n/b) + f(n)", "T(n) = n T(n/2)", "T(n) = T(n/2) + T(n/3)"],
+          "correct": "B"
+        },
+        {
+          "question": "For T(n) = 2T(n/2) + n, which Master theorem case applies?",
+          "options": ["Case 2 (f(n) = Theta(n^(log_b a)))", "Case 1", "Case 3", "It does not apply"],
+          "correct": "A"
+        },
+        {
+          "question": "For T(n) = 8T(n/2) + n^2, the solution is:",
+          "options": ["Theta(n^2)", "Theta(n^2 log n)", "Theta(n^3)", "Theta(n log n)"],
+          "correct": "C"
+        },
+        {
+          "question": "A divide-and-conquer algorithm typically consists of divide, conquer and:",
+          "options": ["sort", "combine", "hash", "recurse only"],
+          "correct": "B"
+        },
+        {
+          "question": "Binary search has the recurrence:",
+          "options": ["T(n) = T(n/2) + O(1)", "T(n) = 2T(n/2) + O(n)", "T(n) = T(n - 1) + O(1)", "T(n) = T(n/2) + O(n)"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Divide and Conquer Algorithms",
+      "topic": "Divide and Conquer",
+      "questions": [
+        {
+          "question": "Merge sort divides the array, sorts each half and then:",
+          "options": ["deletes one half", "swaps the halves", "merges the two sorted halves", "returns the array unchanged"],
+          "correct": "C"
+        },
+        {
+          "question": "The recurrence for merge sort is:",
+          "options": ["T(n) = T(n - 1) + n", "T(n) = 2T(n/2) + n", "T(n) = T(n/2) + 1", "T(n) = n T(n - 1)"],
+          "correct": "B"
+        },
+        {
+          "question": "The divide-and-conquer solution to the maximum-subarray problem runs in:",
+          "options": ["O(n)", "O(n^2)", "O(n log n)", "O(log n)"],
+          "correct": "C"
+        },
+        {
+          "question": "Strassen's algorithm improves matrix multiplication from:",
+          "options": ["O(n^2) to O(n log n)", "O(n^3) to about O(n^2.81)", "O(n^3) to O(n^2)", "O(n^2) to O(n)"],
+          "correct": "B"
+        },
+        {
+          "question": "Standard (non-Strassen) recursive matrix multiplication has cost:",
+          "options": ["O(n^3)", "O(n^2)", "O(n log n)", "O(n^2 log n)"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Greedy Algorithms",
+      "topic": "Greedy Algorithms",
+      "questions": [
+        {
+          "question": "A greedy algorithm makes the choice that looks best:",
+          "options": ["at each step (locally optimal)", "only at the very end", "only after a full search", "randomly"],
+          "correct": "A"
+        },
+        {
+          "question": "The activity selection problem is solved optimally by:",
+          "options": ["dynamic programming only", "the greedy earliest-finish-time strategy", "brute force", "backtracking"],
+          "correct": "B"
+        },
+        {
+          "question": "Huffman coding builds an optimal prefix code by:",
+          "options": ["sorting letters alphabetically", "using a stack of random codes", "greedily merging the two least-frequent nodes", "matrix multiplication"],
+          "correct": "C"
+        },
+        {
+          "question": "The greedy approach works for the fractional knapsack but fails for:",
+          "options": ["the 0/1 knapsack problem", "interval scheduling", "Huffman coding", "the coin change problem with canonical coins"],
+          "correct": "A"
+        },
+        {
+          "question": "Which property (with optimal substructure) is needed for a greedy algorithm to be optimal?",
+          "options": ["Overlapping subproblems", "The greedy-choice property", "Exponential recursion", "Matrix chain ordering"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Dynamic Programming",
+      "topic": "Dynamic Programming",
+      "questions": [
+        {
+          "question": "Dynamic programming is most useful when a problem has:",
+          "options": ["no subproblems", "overlapping subproblems and optimal substructure", "only one solution path", "no recursion"],
+          "correct": "B"
+        },
+        {
+          "question": "The two main dynamic programming techniques are memoization and:",
+          "options": ["randomisation", "hashing", "tabulation", "greedy choice"],
+          "correct": "C"
+        },
+        {
+          "question": "The 0/1 knapsack problem is typically solved by:",
+          "options": ["greedy by value", "Dijkstra's algorithm", "an Euler tour", "dynamic programming"],
+          "correct": "D"
+        },
+        {
+          "question": "The Floyd-Warshall algorithm computes:",
+          "options": ["all-pairs shortest paths", "single-source shortest paths", "a minimum spanning tree", "a maximum flow"],
+          "correct": "A"
+        },
+        {
+          "question": "The longest common subsequence of two strings is found using:",
+          "options": ["matrix chain multiplication", "a dynamic programming table over prefixes", "sorting the strings", "hashing"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Graph Algorithms: Shortest Paths",
+      "topic": "Shortest Paths",
+      "questions": [
+        {
+          "question": "Dijkstra's algorithm fails to work correctly with:",
+          "options": ["positive edge weights", "unweighted graphs", "negative edge weights", "undirected graphs only"],
+          "correct": "C"
+        },
+        {
+          "question": "The Bellman-Ford algorithm handles negative edge weights and runs in:",
+          "options": ["O(V^2)", "O(E log V)", "O(V log V)", "O(V E)"],
+          "correct": "D"
+        },
+        {
+          "question": "On an unweighted graph, the shortest path is found by:",
+          "options": ["depth-first search", "breadth-first search", "Dijkstra only", "topological sort only"],
+          "correct": "B"
+        },
+        {
+          "question": "Dijkstra's algorithm with a binary min-heap runs in:",
+          "options": ["O((V + E) log V)", "O(V^2)", "O(V E)", "O(E^2)"],
+          "correct": "A"
+        },
+        {
+          "question": "A single-source shortest-path algorithm outputs:",
+          "options": ["a spanning tree", "a distance table D[v] and a predecessor array", "a hash table", "a topological order"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Minimum Spanning Trees",
+      "topic": "Minimum Spanning Trees",
+      "questions": [
+        {
+          "question": "A minimum spanning tree of a connected weighted graph with V vertices has:",
+          "options": ["all edges of the graph", "V - 1 edges and connects all vertices", "V edges", "exactly one edge"],
+          "correct": "B"
+        },
+        {
+          "question": "Kruskal's algorithm builds the MST by:",
+          "options": ["repeatedly adding the smallest edge that does not form a cycle", "adding edges in DFS order", "using a stack", "sorting the vertices"],
+          "correct": "A"
+        },
+        {
+          "question": "Prim's algorithm grows the MST starting from:",
+          "options": ["a sorted list of edges", "a hash table", "a starting vertex using a priority queue", "the leaves"],
+          "correct": "C"
+        },
+        {
+          "question": "Kruskal's algorithm uses which structure to detect cycles?",
+          "options": ["heap", "disjoint-set (union-find)", "stack", "trie"],
+          "correct": "B"
+        },
+        {
+          "question": "The cut property is used to prove the correctness of:",
+          "options": ["greedy MST algorithms", "Dijkstra's algorithm only", "breadth-first search", "topological sorting"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Backtracking",
+      "topic": "Backtracking",
+      "questions": [
+        {
+          "question": "Backtracking searches the solution space by:",
+          "options": ["eliminating all solutions at once", "building candidates and abandoning one when it cannot lead to a valid solution", "hashing states", "sorting inputs"],
+          "correct": "B"
+        },
+        {
+          "question": "The classic n-queens problem is typically solved using:",
+          "options": ["greedy algorithms", "Dijkstra's algorithm", "backtracking", "bubble sort"],
+          "correct": "C"
+        },
+        {
+          "question": "In the backtracking subset-sum solution, a branch is pruned when:",
+          "options": ["the partial sum already exceeds the target", "the array is sorted", "the tree is complete", "no branch is ever pruned"],
+          "correct": "A"
+        },
+        {
+          "question": "The state-space tree of a backtracking algorithm represents:",
+          "options": ["only the final answer", "the raw input data", "the machine code", "partial solutions and the choices made"],
+          "correct": "D"
+        },
+        {
+          "question": "Backtracking is essentially:",
+          "options": ["breadth-first search", "brute-force search with pruning", "dynamic programming", "hashing"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Branch and Bound",
+      "topic": "Branch and Bound",
+      "questions": [
+        {
+          "question": "Branch and bound is used mainly for:",
+          "options": ["sorting arrays", "solving combinatorial optimisation problems", "hashing", "string matching"],
+          "correct": "B"
+        },
+        {
+          "question": "A bounding function in branch and bound is used to:",
+          "options": ["discard subtrees that cannot contain a better solution", "increase the search space", "sort the input", "compute hash values"],
+          "correct": "A"
+        },
+        {
+          "question": "The assignment problem can be solved by branch and bound using a cost matrix and:",
+          "options": ["a hash table", "random sampling", "a lower-bound (reduced cost) estimate", "a stack of strings"],
+          "correct": "C"
+        },
+        {
+          "question": "Compared with plain backtracking, branch and bound typically prunes using:",
+          "options": ["no pruning", "only constraint checks", "a bound based on the best solution so far", "nothing at all"],
+          "correct": "C"
+        },
+        {
+          "question": "Branch and bound solves the 0/1 knapsack using an upper bound from:",
+          "options": ["the fractional knapsack relaxation", "the number of items", "alphabetical order", "the median item"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "NP-Completeness and Reductions",
+      "topic": "Complexity Classes",
+      "questions": [
+        {
+          "question": "The class P contains decision problems solvable in:",
+          "options": ["exponential time", "polynomial time", "factorial time", "constant time only"],
+          "correct": "B"
+        },
+        {
+          "question": "The class NP contains decision problems whose solutions can be:",
+          "options": ["verified in polynomial time", "solved in constant time", "only randomised", "never verified"],
+          "correct": "A"
+        },
+        {
+          "question": "A problem is NP-complete if it is in NP and:",
+          "options": ["easy to solve", "undecidable like the halting problem", "NP-hard, with every NP problem reducing to it", "in P"],
+          "correct": "C"
+        },
+        {
+          "question": "A polynomial-time reduction from A to B shows that:",
+          "options": ["A is at least as hard as B", "B is at least as hard as A", "A and B are equally hard", "the reduction proves nothing"],
+          "correct": "B"
+        },
+        {
+          "question": "Which problem was the first proven NP-complete?",
+          "options": ["Boolean satisfiability (SAT)", "sorting", "Dijkstra's shortest path", "matrix multiplication"],
+          "correct": "A"
+        }
+      ]
+    }
+  ]
+}

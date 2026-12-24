@@ -1,0 +1,316 @@
+{
+  "subject": "ML",
+  "semester": 6,
+  "quizzes": [
+    {
+      "title": "Linear and Logistic Regression",
+      "topic": "Linear and Logistic Regression",
+      "questions": [
+        {
+          "question": "In linear regression, the model predicts a target as a:",
+          "options": ["probability between 0 and 1", "weighted sum of the input features plus a bias", "decision tree", "distance to the nearest neighbors"],
+          "correct": "B"
+        },
+        {
+          "question": "The coefficients of a linear regression model are commonly estimated by:",
+          "options": ["minimizing the sum of squared errors", "maximizing the error", "counting the classes", "random sampling"],
+          "correct": "A"
+        },
+        {
+          "question": "Logistic regression is used when the target is:",
+          "options": ["always continuous", "a count of features", "a distance", "categorical, such as a class label"],
+          "correct": "D"
+        },
+        {
+          "question": "The logistic (sigmoid) function outputs values:",
+          "options": ["between -1 and 1", "that are always negative", "that are unbounded", "between 0 and 1"],
+          "correct": "C"
+        },
+        {
+          "question": "In logistic regression, the decision boundary is determined by:",
+          "options": ["where the predicted probability crosses a threshold", "the number of features", "the training set size", "the learning rate alone"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Regularization (Ridge and Lasso)",
+      "topic": "Regularization (Ridge and Lasso)",
+      "questions": [
+        {
+          "question": "Regularization is used in regression to:",
+          "options": ["increase model complexity", "remove all features", "reduce overfitting by penalizing large weights", "speed up data loading"],
+          "correct": "C"
+        },
+        {
+          "question": "Ridge regression adds a penalty proportional to:",
+          "options": ["the number of samples", "the sum of absolute weights", "the number of features", "the sum of squared weights"],
+          "correct": "D"
+        },
+        {
+          "question": "Lasso regression can drive some coefficients:",
+          "options": ["to infinity", "exactly to zero", "to negative one", "to random values"],
+          "correct": "B"
+        },
+        {
+          "question": "A benefit of the L1 (lasso) penalty is that it can perform:",
+          "options": ["feature selection", "data augmentation", "gradient boosting", "clustering"],
+          "correct": "A"
+        },
+        {
+          "question": "As the regularization strength increases, the model's flexibility generally:",
+          "options": ["increases", "becomes infinite", "decreases", "stays exactly the same"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Decision Trees",
+      "topic": "Decision Trees",
+      "questions": [
+        {
+          "question": "A decision tree splits the data based on:",
+          "options": ["tests on feature values", "random numbers only", "the target mean", "the sample count"],
+          "correct": "A"
+        },
+        {
+          "question": "A split in a classification tree often aims to maximize:",
+          "options": ["the mean squared error", "the reduction in impurity", "the number of leaves", "the tree depth"],
+          "correct": "B"
+        },
+        {
+          "question": "Entropy in a decision tree measures:",
+          "options": ["the number of features", "the tree height", "the impurity or disorder of a node", "the sample size"],
+          "correct": "C"
+        },
+        {
+          "question": "Gini impurity is another measure of:",
+          "options": ["model accuracy", "feature scaling", "learning rate", "node impurity"],
+          "correct": "D"
+        },
+        {
+          "question": "A fully grown decision tree without pruning tends to:",
+          "options": ["underfit strongly", "overfit the training data", "have no splits", "ignore the data"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Support Vector Machines",
+      "topic": "Support Vector Machines",
+      "questions": [
+        {
+          "question": "A support vector machine finds the hyperplane that:",
+          "options": ["passes through all the points", "has the smallest margin", "ignores the margin", "maximizes the margin between the classes"],
+          "correct": "D"
+        },
+        {
+          "question": "The training points closest to the decision boundary in an SVM are called:",
+          "options": ["outliers only", "centroids", "support vectors", "clusters"],
+          "correct": "C"
+        },
+        {
+          "question": "The kernel trick in an SVM allows:",
+          "options": ["learning nonlinear boundaries without explicitly mapping to higher dimensions", "removing all features", "clustering the data", "computing gradients"],
+          "correct": "A"
+        },
+        {
+          "question": "The soft-margin SVM introduces a parameter C that controls:",
+          "options": ["the number of classes", "the tradeoff between margin size and classification errors", "the learning rate", "the batch size"],
+          "correct": "B"
+        },
+        {
+          "question": "A small value of C in a soft-margin SVM tends to produce:",
+          "options": ["a wider margin with more tolerance for misclassification", "a narrower margin", "no margin at all", "a hard-margin solution"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "K-Nearest Neighbors",
+      "topic": "K-Nearest Neighbors",
+      "questions": [
+        {
+          "question": "K-nearest neighbors classifies a new point based on:",
+          "options": ["a global equation", "the labels of its nearest training points", "the training mean only", "a decision tree"],
+          "correct": "B"
+        },
+        {
+          "question": "The KNN algorithm is considered to be a:",
+          "options": ["parametric model", "generative model", "linear model", "non-parametric, instance-based method"],
+          "correct": "D"
+        },
+        {
+          "question": "A small value of k in KNN tends to make the model:",
+          "options": ["too simple", "ignore the data", "sensitive to noise and prone to overfitting", "always linear"],
+          "correct": "C"
+        },
+        {
+          "question": "A common distance metric used in KNN is:",
+          "options": ["Euclidean distance", "entropy", "the Gini index", "the learning rate"],
+          "correct": "A"
+        },
+        {
+          "question": "As k increases toward the number of training points, KNN predictions tend to:",
+          "options": ["become random", "always be correct", "become purely local", "become biased toward the majority class"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Model Evaluation Metrics",
+      "topic": "Model Evaluation Metrics",
+      "questions": [
+        {
+          "question": "Accuracy is defined as the fraction of:",
+          "options": ["correct predictions among all predictions", "correct negatives only", "features selected", "training points used"],
+          "correct": "A"
+        },
+        {
+          "question": "Precision is the ratio of true positives to:",
+          "options": ["all negatives", "the total number of samples", "the sum of true positives and false positives", "the true negatives"],
+          "correct": "C"
+        },
+        {
+          "question": "Recall (sensitivity) is the ratio of true positives to:",
+          "options": ["all predictions", "the false positives", "the true negatives", "the sum of true positives and false negatives"],
+          "correct": "D"
+        },
+        {
+          "question": "The F1 score is the:",
+          "options": ["sum of precision and recall", "harmonic mean of precision and recall", "difference of precision and recall", "product of accuracy and recall"],
+          "correct": "B"
+        },
+        {
+          "question": "On a highly imbalanced dataset, a misleadingly high value is often produced by:",
+          "options": ["the F1 score", "precision", "accuracy", "recall"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Bias-Variance Tradeoff",
+      "topic": "Bias-Variance Tradeoff",
+      "questions": [
+        {
+          "question": "High bias in a model typically leads to:",
+          "options": ["overfitting", "perfect generalization", "underfitting", "no error at all"],
+          "correct": "C"
+        },
+        {
+          "question": "High variance in a model typically leads to:",
+          "options": ["overfitting the training data", "underfitting", "zero training and test error", "no learning"],
+          "correct": "A"
+        },
+        {
+          "question": "The expected test error of a model can be decomposed into bias, variance and:",
+          "options": ["the learning rate", "irreducible error", "the batch size", "accuracy"],
+          "correct": "B"
+        },
+        {
+          "question": "Increasing model complexity usually:",
+          "options": ["decreases variance", "increases bias", "removes noise", "decreases bias and increases variance"],
+          "correct": "D"
+        },
+        {
+          "question": "The bias-variance tradeoff describes the balance between:",
+          "options": ["training and test size", "underfitting and overfitting", "precision and recall", "features and samples"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Ensemble Methods (Bagging and Boosting)",
+      "topic": "Ensemble Methods (Bagging and Boosting)",
+      "questions": [
+        {
+          "question": "Bagging (bootstrap aggregating) works by training multiple models on:",
+          "options": ["the same full dataset", "no data", "a single feature", "different bootstrap samples and averaging their outputs"],
+          "correct": "D"
+        },
+        {
+          "question": "Random forests improve on bagged trees by also:",
+          "options": ["removing all the trees", "considering a random subset of features at each split", "using one deep tree only", "ignoring the data"],
+          "correct": "B"
+        },
+        {
+          "question": "Boosting methods build their models:",
+          "options": ["sequentially, each focusing on previous errors", "all at once independently", "in random order without feedback", "using only one feature"],
+          "correct": "A"
+        },
+        {
+          "question": "A key advantage of ensemble methods is that they often:",
+          "options": ["increase bias", "reduce all computation", "reduce variance and improve accuracy", "guarantee zero error"],
+          "correct": "C"
+        },
+        {
+          "question": "AdaBoost is an example of:",
+          "options": ["a boosting algorithm", "a clustering method", "a dimensionality reduction method", "a bagging algorithm only"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Unsupervised Learning and Clustering",
+      "topic": "Unsupervised Learning and Clustering",
+      "questions": [
+        {
+          "question": "Unsupervised learning works with data that has:",
+          "options": ["labels for every point", "no labeled target values", "only one feature", "no features"],
+          "correct": "B"
+        },
+        {
+          "question": "The k-means algorithm partitions data into k clusters by:",
+          "options": ["maximizing the labels", "sorting the values", "minimizing the within-cluster distance to the centroids", "removing outliers randomly"],
+          "correct": "C"
+        },
+        {
+          "question": "Hierarchical clustering builds:",
+          "options": ["a regression line", "a decision boundary", "a probability table", "a nested tree of clusters"],
+          "correct": "D"
+        },
+        {
+          "question": "The choice of k in k-means can be guided by:",
+          "options": ["the elbow method", "the learning rate", "the number of features", "the test set size"],
+          "correct": "A"
+        },
+        {
+          "question": "DBSCAN is a clustering method based on:",
+          "options": ["the number of labels", "grid lines", "the density of points", "linear regression"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Dimensionality Reduction and PCA",
+      "topic": "Dimensionality Reduction and PCA",
+      "questions": [
+        {
+          "question": "Dimensionality reduction aims to:",
+          "options": ["represent data with fewer features while preserving structure", "increase the number of features", "add random noise", "label the data"],
+          "correct": "A"
+        },
+        {
+          "question": "Principal component analysis finds:",
+          "options": ["the class labels", "random features", "the k nearest neighbors", "directions of maximum variance in the data"],
+          "correct": "D"
+        },
+        {
+          "question": "The principal components produced by PCA are:",
+          "options": ["always dependent", "the raw features", "uncorrelated orthogonal directions", "random vectors"],
+          "correct": "C"
+        },
+        {
+          "question": "A common use of PCA before training a model is to:",
+          "options": ["add labels", "reduce noise and computational cost", "increase overfitting", "remove all samples"],
+          "correct": "B"
+        },
+        {
+          "question": "Standardizing features before PCA is often important because PCA:",
+          "options": ["ignores variance", "uses labels", "binarizes the data", "is sensitive to the scale of features"],
+          "correct": "D"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "subject": "PE1",
+  "semester": 5,
+  "quizzes": [
+    {
+      "title": "System Software Overview",
+      "topic": "System Software Overview",
+      "questions": [
+        {
+          "question": "System software is best described as software that:",
+          "options": ["Is written only for end users' tasks", "Replaces all application software", "Is always a single program", "Manages and controls hardware and provides a platform for application software"],
+          "correct": "D"
+        },
+        {
+          "question": "Which of the following is an example of system software?",
+          "options": ["A web browser", "An operating system", "A spreadsheet application", "A photo editor"],
+          "correct": "B"
+        },
+        {
+          "question": "A compiler is classified as:",
+          "options": ["System software that translates source code into machine code", "An application program", "A device driver", "A database management tool"],
+          "correct": "A"
+        },
+        {
+          "question": "An assembler converts:",
+          "options": ["High-level code to machine code", "Machine code to high-level code", "Assembly language to machine code", "HTML to CSS"],
+          "correct": "C"
+        },
+        {
+          "question": "A linker is responsible for:",
+          "options": ["Editing source files", "Combining object files and libraries into an executable", "Compiling the program line by line", "Debugging runtime errors only"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "API Design and Microservice Basics",
+      "topic": "API Design and Microservice Basics",
+      "questions": [
+        {
+          "question": "An API defines:",
+          "options": ["A contract describing how software components interact", "The hardware specification", "The user interface colors", "The database storage format"],
+          "correct": "A"
+        },
+        {
+          "question": "A microservice architecture structures an application as:",
+          "options": ["A single large monolith", "A single shared database only", "A set of small, independently deployable services", "One file per feature"],
+          "correct": "C"
+        },
+        {
+          "question": "One advantage of microservices over a monolith is:",
+          "options": ["They eliminate all complexity", "They require no communication", "They cannot be scaled", "Independent deployment and scaling of individual services"],
+          "correct": "D"
+        },
+        {
+          "question": "A common challenge of microservices is:",
+          "options": ["They cannot be written in different languages", "Increased operational complexity and inter-service communication", "They cannot be tested", "They forbid the use of APIs"],
+          "correct": "B"
+        },
+        {
+          "question": "Versioning an API is important because it:",
+          "options": ["Reduces server cost", "Increases response size", "Lets clients depend on a stable interface while the API evolves", "Removes the need for documentation"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Mobile and Responsive App Architecture",
+      "topic": "Mobile and Responsive App Architecture",
+      "questions": [
+        {
+          "question": "A responsive web application adapts its layout to:",
+          "options": ["The programmer's editor only", "Different screen sizes and devices", "The server's file system", "The database engine"],
+          "correct": "B"
+        },
+        {
+          "question": "A native mobile app is typically:",
+          "options": ["Built for a specific platform using its native SDK", "A website only", "Always written in HTML", "Unable to access device features"],
+          "correct": "A"
+        },
+        {
+          "question": "A cross-platform mobile framework allows developers to:",
+          "options": ["Run native iOS apps on Android only", "Avoid writing any code", "Build one codebase that targets multiple platforms", "Ignore the user interface"],
+          "correct": "C"
+        },
+        {
+          "question": "A hybrid mobile app generally:",
+          "options": ["Is pure native code", "Uses only compiled C", "Cannot use the network", "Wraps web technologies inside a native container"],
+          "correct": "D"
+        },
+        {
+          "question": "Storing app state on the client is useful mainly because it:",
+          "options": ["Improves responsiveness and reduces repeated server calls", "Encrypts the database", "Eliminates the server", "Deliberately slows the app down"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Version Control with Git",
+      "topic": "Version Control with Git",
+      "questions": [
+        {
+          "question": "Git is classified as a:",
+          "options": ["Relational database", "Web server", "Distributed version control system", "Programming language"],
+          "correct": "C"
+        },
+        {
+          "question": "The command to record staged changes into the repository history is:",
+          "options": ["git push", "git clone", "git checkout", "git commit"],
+          "correct": "D"
+        },
+        {
+          "question": "A Git branch is:",
+          "options": ["A copy of the entire repository on disk", "A movable pointer to a commit", "A database table", "A remote server"],
+          "correct": "B"
+        },
+        {
+          "question": "The purpose of a merge in Git is to:",
+          "options": ["Combine changes from different branches into one", "Delete the repository", "Rename all files", "Upload to a remote"],
+          "correct": "A"
+        },
+        {
+          "question": "A merge conflict occurs when:",
+          "options": ["The network is slow", "Two files have the same name", "The same part of a file was changed differently in two branches", "A commit message is empty"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "DevOps Fundamentals",
+      "topic": "DevOps Fundamentals",
+      "questions": [
+        {
+          "question": "DevOps is best described as:",
+          "options": ["A set of practices that integrates development and operations to shorten delivery cycles", "A programming language", "A database system", "A kind of hardware"],
+          "correct": "A"
+        },
+        {
+          "question": "One core goal of DevOps is to:",
+          "options": ["Increase manual handoffs", "Enable faster, more reliable software delivery through automation", "Remove all testing", "Eliminate monitoring"],
+          "correct": "B"
+        },
+        {
+          "question": "Infrastructure as Code (IaC) means:",
+          "options": ["Writing application logic in YAML", "Buying servers manually", "Documenting hardware in a spreadsheet", "Managing and provisioning infrastructure through machine-readable definition files"],
+          "correct": "D"
+        },
+        {
+          "question": "Continuous monitoring in DevOps helps teams to:",
+          "options": ["Skip testing", "Avoid version control", "Detect issues in production quickly and respond to them", "Write documentation automatically"],
+          "correct": "C"
+        },
+        {
+          "question": "A common cultural aspect of DevOps is:",
+          "options": ["Isolating developers from operators", "Collaboration and shared responsibility between development and operations", "Avoiding feedback from production", "Working in strict silos"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Containers and Docker",
+      "topic": "Containers and Docker",
+      "questions": [
+        {
+          "question": "A container packages:",
+          "options": ["Only the application's source code", "Only the operating system kernel", "Only the database", "An application with its dependencies into an isolated runtime environment"],
+          "correct": "D"
+        },
+        {
+          "question": "A key difference between containers and virtual machines is that containers:",
+          "options": ["Share the host operating system kernel", "Emulate full hardware", "Cannot be isolated", "Do not package dependencies"],
+          "correct": "A"
+        },
+        {
+          "question": "A Docker image is:",
+          "options": ["A running process", "A physical server", "A read-only template used to create containers", "A network protocol"],
+          "correct": "C"
+        },
+        {
+          "question": "A Dockerfile is used to:",
+          "options": ["Run the application directly", "Describe how to build a Docker image", "Store runtime logs", "Configure the database only"],
+          "correct": "B"
+        },
+        {
+          "question": "Docker volumes are used mainly to:",
+          "options": ["Compile source code", "Assign IP addresses", "Encrypt the kernel", "Persist data outside the container's lifecycle"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Software Design Patterns",
+      "topic": "Software Design Patterns",
+      "questions": [
+        {
+          "question": "A design pattern provides:",
+          "options": ["A finished application", "A reusable solution template for a recurring design problem", "A compiler", "A database schema"],
+          "correct": "B"
+        },
+        {
+          "question": "The Factory pattern is used to:",
+          "options": ["Delete objects", "Sort collections", "Create objects without specifying the exact class in the client code", "Serialize data to JSON"],
+          "correct": "C"
+        },
+        {
+          "question": "The Adapter pattern is used to:",
+          "options": ["Allow incompatible interfaces to work together", "Increase code size", "Remove interfaces", "Make compilation faster"],
+          "correct": "A"
+        },
+        {
+          "question": "The Strategy pattern allows:",
+          "options": ["A single fixed algorithm", "Hiding all code", "Removing polymorphism", "Selecting an algorithm at run time from a family of interchangeable algorithms"],
+          "correct": "D"
+        },
+        {
+          "question": "The purpose of documenting design patterns is to:",
+          "options": ["Provide a shared vocabulary for communicating designs", "Hide the design from the team", "Increase compilation time", "Eliminate testing"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Requirement Analysis for Software Products",
+      "topic": "Requirement Analysis for Software Products",
+      "questions": [
+        {
+          "question": "Requirement analysis aims to:",
+          "options": ["Write final code", "Deploy the application", "Understand and specify what the software must do to satisfy stakeholders", "Measure CPU usage"],
+          "correct": "C"
+        },
+        {
+          "question": "A use case describes:",
+          "options": ["A sequence of interactions between a user and the system to achieve a goal", "The database schema", "The server hardware", "The compilation steps"],
+          "correct": "A"
+        },
+        {
+          "question": "A requirement must be verifiable so that:",
+          "options": ["It can be ignored later", "It is hard to understand", "It can be written in any language", "It can be tested to confirm the software meets it"],
+          "correct": "D"
+        },
+        {
+          "question": "Distinguishing must-have from nice-to-have requirements helps primarily to:",
+          "options": ["Increase the budget", "Prioritize work and manage scope", "Remove all documentation", "Delay the project"],
+          "correct": "B"
+        },
+        {
+          "question": "A stakeholder is:",
+          "options": ["Only the lead developer", "Only the end user", "Anyone who has an interest in or is affected by the software", "Only the project manager"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Cloud-Native Application Concepts",
+      "topic": "Cloud-Native Application Concepts",
+      "questions": [
+        {
+          "question": "Cloud-native applications are typically designed to:",
+          "options": ["Exploit cloud elasticity, resilience, and managed services", "Run only on a single physical server", "Avoid automation", "Prevent horizontal scaling"],
+          "correct": "A"
+        },
+        {
+          "question": "Twelve-factor app principles emphasize:",
+          "options": ["Hardcoding configuration", "Storing all state on the local disk", "Manual deployment only", "Declarative configuration and separating configuration from code"],
+          "correct": "D"
+        },
+        {
+          "question": "Horizontal scaling means:",
+          "options": ["Adding more CPU to one machine", "Adding more instances of the application", "Increasing memory only", "Reducing the number of servers"],
+          "correct": "B"
+        },
+        {
+          "question": "A stateless service is easier to scale because:",
+          "options": ["It stores data on the local disk", "It cannot be replicated", "Any instance can handle any request without relying on stored session state", "It requires a single instance"],
+          "correct": "C"
+        },
+        {
+          "question": "A service mesh in a cloud-native environment is used to:",
+          "options": ["Draw UI diagrams", "Compile code", "Replace databases", "Manage service-to-service communication, traffic, and observability"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Continuous Integration and Delivery",
+      "topic": "Continuous Integration and Delivery",
+      "questions": [
+        {
+          "question": "Continuous integration (CI) means developers:",
+          "options": ["Deploy to production manually once a year", "Frequently merge their changes into a shared branch where builds and tests run automatically", "Never use version control", "Write code without tests"],
+          "correct": "B"
+        },
+        {
+          "question": "Continuous delivery (CD) extends CI by:",
+          "options": ["Removing automated tests", "Requiring manual merges only", "Keeping the software in a deployable state so it can be released on demand", "Disabling monitoring"],
+          "correct": "C"
+        },
+        {
+          "question": "A build pipeline typically runs steps such as:",
+          "options": ["Compiling, testing, and packaging the application", "Only writing documentation", "Only manual code review", "Only deleting branches"],
+          "correct": "A"
+        },
+        {
+          "question": "Automated testing in a CI pipeline is valuable because it:",
+          "options": ["Slows the release to a halt", "Replaces all developers", "Removes the need for version control", "Catches regressions early, before they reach production"],
+          "correct": "D"
+        },
+        {
+          "question": "A key benefit of continuous delivery is:",
+          "options": ["Longer feedback loops", "Faster, more reliable releases with lower risk", "More manual steps", "Reduced testing"],
+          "correct": "B"
+        }
+      ]
+    }
+  ]
+}

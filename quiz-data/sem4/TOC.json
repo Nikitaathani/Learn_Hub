@@ -1,0 +1,316 @@
+{
+  "subject": "TOC",
+  "semester": 4,
+  "quizzes": [
+    {
+      "title": "Finite Automata (DFA and NFA)",
+      "topic": "Automata",
+      "questions": [
+        {
+          "question": "A finite automaton consists of states, an input alphabet, transition rules, a start state and:",
+          "options": ["a set of accepting states", "a stack", "a tape", "an output file"],
+          "correct": "A"
+        },
+        {
+          "question": "A DFA differs from an NFA because a DFA:",
+          "options": ["may have multiple transitions per symbol", "has exactly one transition per state-symbol pair", "can read no input", "uses a stack"],
+          "correct": "B"
+        },
+        {
+          "question": "An ε-transition in an NFA allows the automaton to:",
+          "options": ["read a special symbol", "halt immediately", "change state without consuming input", "loop forever"],
+          "correct": "C"
+        },
+        {
+          "question": "Which class of languages is accepted by finite automata?",
+          "options": ["context-free languages", "recursively enumerable languages", "context-sensitive languages", "regular languages"],
+          "correct": "D"
+        },
+        {
+          "question": "Every NFA can be converted into an equivalent:",
+          "options": ["DFA", "pushdown automaton only", "Turing machine only", "context-sensitive grammar"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Regular Expressions and Regular Languages",
+      "topic": "Regular Languages",
+      "questions": [
+        {
+          "question": "The regular expression (a|b)* denotes:",
+          "options": ["any string over the alphabet {a, b}", "the strings a and b only", "the empty language", "a single infinite string"],
+          "correct": "A"
+        },
+        {
+          "question": "The concatenation of two regular languages L1 and L2 is:",
+          "options": ["their intersection", "the set of strings xy with x in L1 and y in L2", "their union", "their complement"],
+          "correct": "B"
+        },
+        {
+          "question": "The Kleene star of a language L denotes:",
+          "options": ["L repeated exactly once", "the empty set", "zero or more concatenations of strings from L", "strings of length one"],
+          "correct": "C"
+        },
+        {
+          "question": "Which statement about regular languages is true?",
+          "options": ["They require a stack", "They are undecidable", "They cannot be described by grammars", "They are closed under union, concatenation and star"],
+          "correct": "D"
+        },
+        {
+          "question": "The language of balanced parentheses {a^n b^n} is:",
+          "options": ["not regular", "regular", "finite", "empty"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Pumping Lemma for Regular Languages",
+      "topic": "Regular Languages",
+      "questions": [
+        {
+          "question": "The pumping lemma for regular languages is used to:",
+          "options": ["prove that a language is not regular", "construct a DFA", "prove that a language is regular", "minimize an automaton"],
+          "correct": "A"
+        },
+        {
+          "question": "The pumping lemma states that every sufficiently long string in a regular language can be:",
+          "options": ["rejected immediately", "divided into three parts where the middle can be repeated", "reversed", "ignored"],
+          "correct": "B"
+        },
+        {
+          "question": "The pumping length in the lemma depends on:",
+          "options": ["the input string length", "the alphabet size only", "the number of states in the accepting automaton", "the total number of languages"],
+          "correct": "C"
+        },
+        {
+          "question": "If a language fails the pumping lemma, it is:",
+          "options": ["regular", "context-free", "finite", "not regular"],
+          "correct": "D"
+        },
+        {
+          "question": "The pumping lemma is a:",
+          "options": ["necessary but not sufficient condition for regularity", "sufficient and necessary condition", "definition of regular languages", "test for context-free languages only"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Closure Properties of Regular Languages",
+      "topic": "Regular Languages",
+      "questions": [
+        {
+          "question": "Regular languages are closed under union, which means:",
+          "options": ["the union of two regular languages is regular", "the union is never regular", "the union requires a stack", "union is undecidable"],
+          "correct": "A"
+        },
+        {
+          "question": "The complement of a regular language is:",
+          "options": ["always context-free only", "also regular", "never regular", "undecidable"],
+          "correct": "B"
+        },
+        {
+          "question": "The intersection of two regular languages is:",
+          "options": ["regular only if finite", "always empty", "regular", "context-sensitive"],
+          "correct": "C"
+        },
+        {
+          "question": "The reversal (reverse of every string) of a regular language is:",
+          "options": ["never regular", "undecidable", "context-free only", "also regular"],
+          "correct": "D"
+        },
+        {
+          "question": "Applying a homomorphism to a regular language yields:",
+          "options": ["a regular language", "a non-regular language", "an undecidable language", "a finite language only"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Context-Free Grammars",
+      "topic": "Context-Free Languages",
+      "questions": [
+        {
+          "question": "A context-free grammar consists of variables, terminals, a start symbol and:",
+          "options": ["a set of production rules", "a stack", "a tape", "a finite automaton"],
+          "correct": "A"
+        },
+        {
+          "question": "In a context-free grammar, every production has the form:",
+          "options": ["αAβ → γ", "A → γ where A is a single variable", "a → A where a is a terminal", "AB → CD"],
+          "correct": "B"
+        },
+        {
+          "question": "A string belongs to the language of a grammar if it can be:",
+          "options": ["rejected by the automaton", "found on the tape", "derived from the start symbol", "printed to the output"],
+          "correct": "C"
+        },
+        {
+          "question": "A parse tree represents:",
+          "options": ["the state transitions", "the automaton states", "the input alphabet", "the derivation of a string from the grammar"],
+          "correct": "D"
+        },
+        {
+          "question": "Which language is context-free but not regular?",
+          "options": ["{a^n b^n | n ≥ 0}", "any finite language", "binary strings ending in 0", "the empty language"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Pushdown Automata",
+      "topic": "Pushdown Automata",
+      "questions": [
+        {
+          "question": "A pushdown automaton differs from a finite automaton by having:",
+          "options": ["an additional stack", "an additional tape", "no states", "no input"],
+          "correct": "A"
+        },
+        {
+          "question": "The stack in a pushdown automaton allows it to:",
+          "options": ["read input faster", "recognize non-regular languages that require counting", "avoid transitions", "store nothing"],
+          "correct": "B"
+        },
+        {
+          "question": "Pushdown automata accept exactly the class of:",
+          "options": ["regular languages", "recursively enumerable languages", "context-free languages", "context-sensitive languages"],
+          "correct": "C"
+        },
+        {
+          "question": "A pushdown automaton transition may depend on:",
+          "options": ["only the input symbol", "only the current state", "only the stack top", "the current state, input symbol and stack top"],
+          "correct": "D"
+        },
+        {
+          "question": "A deterministic pushdown automaton (DPDA) is less powerful than a nondeterministic PDA, which accepts:",
+          "options": ["all context-free languages", "no languages", "only regular languages", "only finite languages"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Parsing and Ambiguity",
+      "topic": "Context-Free Languages",
+      "questions": [
+        {
+          "question": "Parsing is the process of:",
+          "options": ["deriving a parse tree that matches an input string", "compiling a program to machine code", "running a machine", "writing a grammar"],
+          "correct": "A"
+        },
+        {
+          "question": "A grammar is ambiguous if:",
+          "options": ["it has no productions", "some string has more than one parse tree", "it is context-free", "it has terminals"],
+          "correct": "B"
+        },
+        {
+          "question": "Top-down parsing starts from:",
+          "options": ["the input string", "the leaves", "the start symbol and derives the input", "the stack bottom only"],
+          "correct": "C"
+        },
+        {
+          "question": "Bottom-up parsing builds the parse tree by:",
+          "options": ["starting from the start symbol", "using only terminals", "ignoring the input", "reducing the input to the start symbol"],
+          "correct": "D"
+        },
+        {
+          "question": "Ambiguity in a grammar can sometimes be removed by:",
+          "options": ["rewriting the grammar", "adding more terminals", "removing the start symbol", "using a larger alphabet"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Turing Machines",
+      "topic": "Turing Machines",
+      "questions": [
+        {
+          "question": "A Turing machine consists of a finite control, an infinite tape and:",
+          "options": ["a tape head that can read and write", "a stack only", "a queue only", "no memory"],
+          "correct": "A"
+        },
+        {
+          "question": "A Turing machine can:",
+          "options": ["only read symbols", "read, write and move its head in both directions", "only move left", "only halt"],
+          "correct": "B"
+        },
+        {
+          "question": "The Church-Turing thesis states that:",
+          "options": ["machines cannot compute anything", "only DFAs can compute", "any effectively computable function can be computed by a Turing machine", "all functions are computable"],
+          "correct": "C"
+        },
+        {
+          "question": "A language is recursively enumerable if it is:",
+          "options": ["finite only", "regular only", "context-free only", "accepted by some Turing machine"],
+          "correct": "D"
+        },
+        {
+          "question": "If a Turing machine enters a configuration from which it can never halt, we say the machine:",
+          "options": ["loops", "accepts", "rejects", "stops"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Decidability and Undecidability",
+      "topic": "Decidability",
+      "questions": [
+        {
+          "question": "A decision problem is decidable if:",
+          "options": ["there is an algorithm that always halts with a correct yes/no answer", "it never halts", "it is NP-hard", "it requires a stack"],
+          "correct": "A"
+        },
+        {
+          "question": "The halting problem is:",
+          "options": ["decidable", "undecidable", "regular", "trivial"],
+          "correct": "B"
+        },
+        {
+          "question": "Which of the following is a decidable problem?",
+          "options": ["the halting problem", "the equivalence of two Turing machines", "whether a DFA accepts a given string", "whether two CFGs are equivalent"],
+          "correct": "C"
+        },
+        {
+          "question": "Undecidability of a problem means:",
+          "options": ["it is easy to solve", "it is regular", "it can always be solved in linear time", "no algorithm can always solve it correctly"],
+          "correct": "D"
+        },
+        {
+          "question": "The complement of a recursively enumerable language may be:",
+          "options": ["not recursively enumerable", "always regular", "always finite", "always context-free"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Reductions and the Halting Problem",
+      "topic": "Decidability",
+      "questions": [
+        {
+          "question": "A reduction from problem A to problem B is used to:",
+          "options": ["show that if B is solvable then A is solvable", "increase the problem size", "make problems harder arbitrarily", "prove that B is regular"],
+          "correct": "A"
+        },
+        {
+          "question": "If A reduces to B and A is undecidable, then:",
+          "options": ["B is decidable", "B is undecidable", "B is regular", "B is finite"],
+          "correct": "B"
+        },
+        {
+          "question": "The halting problem asks whether:",
+          "options": ["a language is regular", "a grammar is ambiguous", "a given Turing machine halts on a given input", "a DFA contains a cycle"],
+          "correct": "C"
+        },
+        {
+          "question": "The halting problem was proven undecidable by:",
+          "options": ["Church", "Kleene", "Chomsky", "Turing"],
+          "correct": "D"
+        },
+        {
+          "question": "Many undecidability results are proven by reducing from:",
+          "options": ["the halting problem", "the DFA acceptance problem", "regular expression equivalence", "sorting"],
+          "correct": "A"
+        }
+      ]
+    }
+  ]
+}

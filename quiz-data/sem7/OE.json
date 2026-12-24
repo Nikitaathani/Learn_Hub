@@ -1,0 +1,316 @@
+{
+  "subject": "OE",
+  "semester": 7,
+  "quizzes": [
+    {
+      "title": "Operations Research and Linear Programming",
+      "topic": "Operations Research",
+      "questions": [
+        {
+          "question": "Operations research primarily aims to:",
+          "options": ["replace management entirely", "design computer hardware", "use mathematical models to support better decisions", "write novels"],
+          "correct": "C"
+        },
+        {
+          "question": "A linear programming problem seeks to:",
+          "options": ["maximize a nonlinear function", "optimize a linear objective subject to linear constraints", "minimize a random value", "ignore constraints"],
+          "correct": "B"
+        },
+        {
+          "question": "In linear programming, the feasible region is:",
+          "options": ["the objective function", "a single point always", "the cost", "the set of points satisfying all constraints"],
+          "correct": "D"
+        },
+        {
+          "question": "A decision variable in a linear programming model represents:",
+          "options": ["a quantity the model chooses", "a fixed cost", "the objective value", "a constraint limit"],
+          "correct": "A"
+        },
+        {
+          "question": "The optimal solution of a bounded linear program occurs:",
+          "options": ["at the center", "at a vertex of the feasible region", "outside the region", "at a random point"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "The Simplex Method and Duality",
+      "topic": "Simplex Method",
+      "questions": [
+        {
+          "question": "The simplex method solves linear programs by:",
+          "options": ["random sampling", "sorting constraints", "guessing", "moving between vertices of the feasible region"],
+          "correct": "D"
+        },
+        {
+          "question": "An optimal solution found by the simplex method is usually at:",
+          "options": ["a basic feasible solution (vertex)", "the interior", "a random point", "the origin always"],
+          "correct": "A"
+        },
+        {
+          "question": "The dual of a linear program:",
+          "options": ["has no relation to the primal", "is always infeasible", "has the same optimal objective value as the primal (under duality)", "is a random problem"],
+          "correct": "C"
+        },
+        {
+          "question": "Shadow prices in linear programming duality indicate:",
+          "options": ["the objective value", "the change in the objective per unit change in a constraint", "the number of variables", "the total cost"],
+          "correct": "B"
+        },
+        {
+          "question": "A slack variable in the simplex method converts:",
+          "options": ["a variable into a constant", "the objective into a constraint", "a cost into a profit", "an inequality into an equality"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Transportation and Assignment Problems",
+      "topic": "Transportation Problems",
+      "questions": [
+        {
+          "question": "The transportation problem deals with:",
+          "options": ["scheduling CPUs", "moving goods from sources to destinations at minimum cost", "encrypting data", "sorting numbers"],
+          "correct": "B"
+        },
+        {
+          "question": "The assignment problem is a special case of the transportation problem where:",
+          "options": ["there are no costs", "all costs are zero", "sources are unlimited", "each source supplies exactly one unit to one destination"],
+          "correct": "D"
+        },
+        {
+          "question": "The North-West Corner method is used to find:",
+          "options": ["an initial basic feasible solution", "an optimal solution directly", "a dual value", "the shortest path"],
+          "correct": "A"
+        },
+        {
+          "question": "The Hungarian method is used to solve:",
+          "options": ["transportation problems only", "network routing", "assignment problems", "linear systems"],
+          "correct": "C"
+        },
+        {
+          "question": "A balanced transportation problem requires that:",
+          "options": ["supply exceeds demand", "total supply equals total demand", "demand is zero", "costs are negative"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Engineering Economics",
+      "topic": "Engineering Economics",
+      "questions": [
+        {
+          "question": "Engineering economics helps engineers to:",
+          "options": ["design circuits only", "write code", "evaluate the economic worth of projects", "measure temperature"],
+          "correct": "C"
+        },
+        {
+          "question": "The present worth of a future amount:",
+          "options": ["is the value today of money to be received later", "is always larger than the future amount", "is unrelated to interest", "equals the future amount"],
+          "correct": "A"
+        },
+        {
+          "question": "A cost that does not vary with the level of output is called a:",
+          "options": ["variable cost", "total cost", "marginal cost", "fixed cost"],
+          "correct": "D"
+        },
+        {
+          "question": "Depreciation refers to:",
+          "options": ["increase in asset value", "the decline in value of an asset over time", "the interest rate", "tax payment"],
+          "correct": "B"
+        },
+        {
+          "question": "In comparing alternatives, the annual worth method converts all cash flows to:",
+          "options": ["an equivalent uniform annual amount", "a single future value only", "the initial cost only", "a random value"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Break-Even Analysis",
+      "topic": "Break-Even Analysis",
+      "questions": [
+        {
+          "question": "The break-even point is where:",
+          "options": ["profit is maximized", "cost is zero", "output is zero", "total revenue equals total cost"],
+          "correct": "D"
+        },
+        {
+          "question": "Above the break-even quantity, a firm:",
+          "options": ["incurs losses", "makes a profit", "shuts down", "has zero revenue"],
+          "correct": "B"
+        },
+        {
+          "question": "Contribution margin per unit is:",
+          "options": ["total fixed cost", "total revenue", "selling price per unit minus variable cost per unit", "the profit after tax"],
+          "correct": "C"
+        },
+        {
+          "question": "A higher fixed cost, with other things equal, will:",
+          "options": ["raise the break-even quantity", "lower the break-even point", "not affect break-even", "reduce variable cost"],
+          "correct": "A"
+        },
+        {
+          "question": "Break-even analysis assumes, among other things, that:",
+          "options": ["demand is infinite", "prices are zero", "costs and revenues behave linearly over the relevant range", "there are no costs"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Time Value of Money",
+      "topic": "Time Value of Money",
+      "questions": [
+        {
+          "question": "The time value of money concept states that:",
+          "options": ["money has the same value at all times", "future money is worth more", "a sum of money today is worth more than the same sum in the future", "interest does not matter"],
+          "correct": "C"
+        },
+        {
+          "question": "Compound interest differs from simple interest because compound interest:",
+          "options": ["earns interest on previously earned interest", "never grows", "is charged once", "equals simple interest always"],
+          "correct": "A"
+        },
+        {
+          "question": "The formula for the future value of a single sum uses the factor:",
+          "options": ["n/i", "i + n", "i - n", "(1 + i)^n"],
+          "correct": "D"
+        },
+        {
+          "question": "An annuity is a series of:",
+          "options": ["single payments", "equal payments made at regular intervals", "decreasing values", "random amounts"],
+          "correct": "B"
+        },
+        {
+          "question": "The number of compounding periods per year affects:",
+          "options": ["the currency", "the principal only", "the effective annual rate", "nothing"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Intellectual Property Rights",
+      "topic": "Intellectual Property",
+      "questions": [
+        {
+          "question": "Intellectual property rights are intended to:",
+          "options": ["ban all inventions", "protect creations of the mind", "remove ownership", "limit education"],
+          "correct": "B"
+        },
+        {
+          "question": "Which form of intellectual property protects original literary and artistic works?",
+          "options": ["Patent", "Trademark", "Trade secret", "Copyright"],
+          "correct": "D"
+        },
+        {
+          "question": "A trademark primarily protects:",
+          "options": ["a brand name or logo", "an invention", "a formula", "a novel"],
+          "correct": "A"
+        },
+        {
+          "question": "A trade secret is protected by:",
+          "options": ["public registration", "government grant", "keeping the information confidential", "patent law"],
+          "correct": "C"
+        },
+        {
+          "question": "The main purpose of granting patents is to:",
+          "options": ["hide all knowledge", "encourage innovation by giving temporary exclusive rights", "prevent research", "raise taxes"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Patents and Copyrights",
+      "topic": "Patents and Copyrights",
+      "questions": [
+        {
+          "question": "A patent typically grants its owner:",
+          "options": ["permanent ownership of an idea", "copyright on a song", "a brand name", "the right to exclude others from using the invention for a limited time"],
+          "correct": "D"
+        },
+        {
+          "question": "In most legal systems, copyright protection begins:",
+          "options": ["automatically when the work is created", "only after registration", "after a court order", "only after publication in a journal"],
+          "correct": "A"
+        },
+        {
+          "question": "The term of a patent is generally:",
+          "options": ["infinite", "one year", "limited (commonly around 20 years)", "50 years"],
+          "correct": "C"
+        },
+        {
+          "question": "Which of the following generally cannot be patented?",
+          "options": ["a machine", "a purely abstract mathematical idea", "a chemical process", "a manufactured article"],
+          "correct": "B"
+        },
+        {
+          "question": "The 'fair use' doctrine is associated with:",
+          "options": ["copyright", "patents only", "trademarks only", "trade secrets"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Open Source Licensing",
+      "topic": "Open Source Licensing",
+      "questions": [
+        {
+          "question": "Open source software is software whose:",
+          "options": ["code is hidden", "use is banned", "source code is available for use, study and modification", "license forbids sharing"],
+          "correct": "C"
+        },
+        {
+          "question": "The MIT and BSD licenses are examples of:",
+          "options": ["proprietary licenses", "patents", "trademarks", "permissive open source licenses"],
+          "correct": "D"
+        },
+        {
+          "question": "A copyleft license such as the GPL requires that:",
+          "options": ["derived works be kept closed", "derived works must also be released under the same license", "the code be deleted", "no modification is allowed"],
+          "correct": "B"
+        },
+        {
+          "question": "A permissive license generally allows:",
+          "options": ["relicensing of derived works under other terms", "no commercial use", "no modification", "no distribution"],
+          "correct": "A"
+        },
+        {
+          "question": "The Open Source Initiative (OSI) does which of the following?",
+          "options": ["sells software", "approves licenses that meet the open source definition", "owns all code", "bans free software"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Green Computing and Sustainability",
+      "topic": "Green Computing",
+      "questions": [
+        {
+          "question": "Green computing refers to:",
+          "options": ["making computers green in color", "designing and using computers in an environmentally responsible way", "disabling all software", "increasing energy use"],
+          "correct": "B"
+        },
+        {
+          "question": "Virtualization can support green computing by:",
+          "options": ["consolidating workloads and reducing energy use", "increasing the number of idle servers", "raising power consumption", "deleting data"],
+          "correct": "A"
+        },
+        {
+          "question": "E-waste refers to:",
+          "options": ["renewable energy", "software bugs", "discarded electronic equipment", "network cables in use"],
+          "correct": "C"
+        },
+        {
+          "question": "Energy-efficient data centers often use:",
+          "options": ["only coal power", "no cooling", "open windows", "advanced cooling and workload consolidation"],
+          "correct": "D"
+        },
+        {
+          "question": "The 'sleep' or low-power state of devices helps by:",
+          "options": ["increasing heat output", "reducing energy consumption when inactive", "storing more data", "speeding the network"],
+          "correct": "B"
+        }
+      ]
+    }
+  ]
+}

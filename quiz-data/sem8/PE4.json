@@ -1,0 +1,316 @@
+{
+  "subject": "PE4",
+  "semester": 8,
+  "quizzes": [
+    {
+      "title": "MLOps Fundamentals",
+      "topic": "MLOps",
+      "questions": [
+        {
+          "question": "MLOps primarily extends DevOps to:",
+          "options": ["hardware manufacturing", "graphic design", "database administration only", "the machine learning lifecycle, including model training and deployment"],
+          "correct": "D"
+        },
+        {
+          "question": "A key goal of MLOps is to:",
+          "options": ["eliminate all automation", "make ML systems reproducible, testable and maintainable", "avoid monitoring", "prevent collaboration"],
+          "correct": "B"
+        },
+        {
+          "question": "Versioning in MLOps is important because it:",
+          "options": ["slows down releases", "removes data", "tracks changes to data, code and models for reproducibility", "hides experiments"],
+          "correct": "C"
+        },
+        {
+          "question": "Continuous training in MLOps refers to:",
+          "options": ["automatically retraining models as new data becomes available", "training once and never again", "training only by hand", "training without data"],
+          "correct": "A"
+        },
+        {
+          "question": "An experiment tracking tool in MLOps is used to:",
+          "options": ["deploy hardware", "write stylesheets", "manage invoices", "record parameters, metrics and artifacts of model runs"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Model Deployment and Serving",
+      "topic": "MLOps",
+      "questions": [
+        {
+          "question": "Model serving refers to:",
+          "options": ["training the model", "cleaning the data", "making a trained model available to handle prediction requests", "designing the dataset"],
+          "correct": "C"
+        },
+        {
+          "question": "A deployment pattern that routes a small fraction of traffic to a new model is called:",
+          "options": ["canary deployment", "batch backup", "static hosting", "cold start"],
+          "correct": "A"
+        },
+        {
+          "question": "Batch inference differs from online inference because batch inference:",
+          "options": ["answers one request at a time instantly", "processes many inputs together at scheduled times", "requires no model", "cannot use a model"],
+          "correct": "B"
+        },
+        {
+          "question": "A container is often used in model deployment because it:",
+          "options": ["slows deployment", "removes dependencies", "requires no configuration", "packages the model and its dependencies consistently across environments"],
+          "correct": "D"
+        },
+        {
+          "question": "An API endpoint for a model typically accepts:",
+          "options": ["only images", "the training data", "input features and returns a prediction", "the model weights"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Model Monitoring and Retraining",
+      "topic": "MLOps",
+      "questions": [
+        {
+          "question": "Model monitoring after deployment is important because it:",
+          "options": ["detects performance degradation and data drift over time", "replaces training", "is optional and useless", "speeds up inference only"],
+          "correct": "A"
+        },
+        {
+          "question": "Data drift refers to:",
+          "options": ["the model's source code changing", "a change in the statistical distribution of input data over time", "a hardware failure", "a change in the report format"],
+          "correct": "B"
+        },
+        {
+          "question": "Concept drift occurs when:",
+          "options": ["the model code is reformatted", "the user interface changes", "the database is renamed", "the relationship between inputs and the target changes over time"],
+          "correct": "D"
+        },
+        {
+          "question": "A trigger for retraining a model could be:",
+          "options": ["a change in font", "a new employee joining", "a drop in monitored accuracy below a threshold", "an increase in storage"],
+          "correct": "C"
+        },
+        {
+          "question": "Alerts in a monitoring system are used to:",
+          "options": ["notify the team when metrics breach defined thresholds", "delete the model", "stop all traffic", "retrain on new data automatically"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Quantum Computing Basics",
+      "topic": "Quantum Computing",
+      "questions": [
+        {
+          "question": "A classical bit can be in:",
+          "options": ["any real value", "superposition at all times", "both 0 and 1 at once", "exactly one of two states, 0 or 1"],
+          "correct": "D"
+        },
+        {
+          "question": "A qubit differs from a classical bit because it can:",
+          "options": ["store two bits", "never change state", "exist in a superposition of 0 and 1", "only be read once"],
+          "correct": "C"
+        },
+        {
+          "question": "Superposition means a quantum state can be:",
+          "options": ["a combination of basis states with associated amplitudes", "always exactly 0", "always exactly 1", "a classical random bit"],
+          "correct": "A"
+        },
+        {
+          "question": "Quantum entanglement refers to:",
+          "options": ["two qubits being fully independent", "a correlation between qubits that cannot be described by them independently", "a classical circuit", "a memory leak"],
+          "correct": "B"
+        },
+        {
+          "question": "Measurement of a qubit typically:",
+          "options": ["collapses it to a definite classical outcome", "leaves it unchanged forever", "creates new qubits", "has no effect"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Qubits and Quantum Gates",
+      "topic": "Quantum Computing",
+      "questions": [
+        {
+          "question": "A quantum gate is best described as:",
+          "options": ["a physical lock in the computer room", "a classical transistor", "an operation that transforms qubit states", "a storage device"],
+          "correct": "C"
+        },
+        {
+          "question": "The Hadamard gate is used to:",
+          "options": ["delete a qubit", "measure energy", "copy a qubit exactly", "create an equal superposition of the basis states"],
+          "correct": "D"
+        },
+        {
+          "question": "An important property of quantum gates, unlike classical ones, is that they must be:",
+          "options": ["reversible (unitary)", "writable to disk", "hot swappable", "capable of cloning qubits"],
+          "correct": "A"
+        },
+        {
+          "question": "The Pauli-X gate is often described as:",
+          "options": ["a phase gate", "a measurement", "the quantum analogue of a NOT operation", "an entangling gate"],
+          "correct": "C"
+        },
+        {
+          "question": "The no-cloning theorem states that:",
+          "options": ["qubits can be copied freely", "an unknown quantum state cannot be perfectly copied", "gates are classical", "entanglement is impossible"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Quantum Algorithms Overview",
+      "topic": "Quantum Computing",
+      "questions": [
+        {
+          "question": "Shor's algorithm provides an efficient method for:",
+          "options": ["sorting a list", "multiplying matrices", "searching a database", "integer factorisation, relevant to breaking RSA"],
+          "correct": "D"
+        },
+        {
+          "question": "Grover's algorithm provides a quadratic speedup for:",
+          "options": ["integer factorisation", "matrix inversion", "searching an unstructured space", "graphics rendering"],
+          "correct": "C"
+        },
+        {
+          "question": "The speedup commonly associated with quantum search compared with classical search is:",
+          "options": ["quadratic", "none", "exponential for all problems", "logarithmic only"],
+          "correct": "A"
+        },
+        {
+          "question": "Quantum algorithms are typically expressed as:",
+          "options": ["sorted lists", "quantum circuits of gates", "databases", "flowcharts of nested loops"],
+          "correct": "B"
+        },
+        {
+          "question": "A key challenge limiting practical quantum computing today is:",
+          "options": ["too much data", "no programming languages exist", "decoherence and error rates in physical qubits", "lack of keyboards"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Robotics: Kinematics",
+      "topic": "Robotics",
+      "questions": [
+        {
+          "question": "Forward kinematics computes:",
+          "options": ["the joint torques required", "the end-effector position and orientation from joint values", "the sensor noise", "the battery level"],
+          "correct": "B"
+        },
+        {
+          "question": "Inverse kinematics solves for:",
+          "options": ["the sensor readings", "the battery usage", "the controller gains", "the joint values needed to reach a desired end-effector pose"],
+          "correct": "D"
+        },
+        {
+          "question": "A robot's degrees of freedom generally refer to:",
+          "options": ["its power rating", "the number of sensors it has", "the number of independent ways its configuration can move", "its overall weight"],
+          "correct": "C"
+        },
+        {
+          "question": "A rigid body's pose is described by:",
+          "options": ["position and orientation", "colour and size", "power and torque", "temperature and humidity"],
+          "correct": "A"
+        },
+        {
+          "question": "A homogeneous transformation matrix in robotics is used to:",
+          "options": ["measure temperature", "combine rotation and translation between coordinate frames", "store the battery charge", "encrypt sensor data"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "SLAM and Robot Navigation",
+      "topic": "Robotics",
+      "questions": [
+        {
+          "question": "SLAM stands for:",
+          "options": ["Secure Local Area Mapping", "Structured Language for Autonomous Machines", "Simultaneous Localisation and Mapping", "Standard Logging and Monitoring"],
+          "correct": "C"
+        },
+        {
+          "question": "The goal of SLAM is to:",
+          "options": ["build a map of an unknown environment while tracking the robot's position in it", "encrypt sensor data", "reduce battery use only", "replace the robot's motors"],
+          "correct": "A"
+        },
+        {
+          "question": "Path planning in robotics is concerned with:",
+          "options": ["reading sensor values", "charging the battery", "cleaning the robot", "finding a route from a start to a goal while avoiding obstacles"],
+          "correct": "D"
+        },
+        {
+          "question": "A loop closure in SLAM occurs when:",
+          "options": ["the battery dies", "the robot re-observes a previously mapped place, reducing drift", "a motor fails", "the map is deleted"],
+          "correct": "B"
+        },
+        {
+          "question": "Sensor fusion in navigation combines data from multiple sensors to:",
+          "options": ["produce a more reliable estimate of the robot's state", "increase the number of sensors", "slow the robot down", "reduce accuracy"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Edge AI and Model Quantization",
+      "topic": "Edge AI",
+      "questions": [
+        {
+          "question": "Edge AI refers to running machine learning models:",
+          "options": ["only in the cloud", "on paper", "in a spreadsheet", "on local devices close to where data is generated"],
+          "correct": "D"
+        },
+        {
+          "question": "A main benefit of edge inference is:",
+          "options": ["unlimited compute", "low latency and reduced need to send data to the cloud", "higher electricity cost always", "that no model is needed"],
+          "correct": "B"
+        },
+        {
+          "question": "Model quantization reduces model size by:",
+          "options": ["using lower-precision numbers such as 8-bit integers instead of 32-bit floats", "deleting layers randomly", "adding more parameters", "renaming the model"],
+          "correct": "A"
+        },
+        {
+          "question": "The main trade-off of aggressive quantization is:",
+          "options": ["increased model size", "higher cloud bills", "fewer devices supported", "possible loss of accuracy"],
+          "correct": "D"
+        },
+        {
+          "question": "A practical constraint of running models on edge devices is:",
+          "options": ["unlimited memory", "infinite battery", "limited compute, memory and power", "no need for optimization"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "TinyML and Embedded Inference",
+      "topic": "Edge AI",
+      "questions": [
+        {
+          "question": "TinyML refers to:",
+          "options": ["deploying machine learning on very small, low-power devices", "very large data centres", "training huge models only", "a printing technique"],
+          "correct": "A"
+        },
+        {
+          "question": "A typical TinyML device is:",
+          "options": ["a supercomputer", "a microcontroller with limited memory and power", "a cloud server", "a desktop workstation"],
+          "correct": "B"
+        },
+        {
+          "question": "Why is model size critical in TinyML?",
+          "options": ["It is irrelevant", "Smaller models are always less accurate", "Devices have very limited memory and storage", "Large models run faster there"],
+          "correct": "C"
+        },
+        {
+          "question": "Embedded inference means:",
+          "options": ["running a trained model's predictions directly on the embedded device", "sending all data to the cloud", "training on a data centre", "printing the output"],
+          "correct": "A"
+        },
+        {
+          "question": "A common technique to fit models on tiny devices is to:",
+          "options": ["increase power consumption", "add more sensors", "prune and quantize the model to shrink it", "use a larger battery"],
+          "correct": "C"
+        }
+      ]
+    }
+  ]
+}

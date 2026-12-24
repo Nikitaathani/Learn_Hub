@@ -1,0 +1,316 @@
+{
+  "subject": "DBMS",
+  "semester": 4,
+  "quizzes": [
+    {
+      "title": "Database Concepts and Architecture",
+      "topic": "DBMS Fundamentals",
+      "questions": [
+        {
+          "question": "A database management system (DBMS) is best described as:",
+          "options": ["application software for editing images", "software that stores and manages data with controlled access", "a hardware storage device", "a network routing protocol"],
+          "correct": "B"
+        },
+        {
+          "question": "The three-level architecture of a DBMS consists of:",
+          "options": ["external, conceptual and internal levels", "client, server and router levels", "physical, logical and virtual levels", "front, middle and back levels"],
+          "correct": "A"
+        },
+        {
+          "question": "Logical data independence allows changes to the:",
+          "options": ["internal storage without altering the conceptual schema", "conceptual schema without altering external views", "physical disks only", "user passwords only"],
+          "correct": "B"
+        },
+        {
+          "question": "In DBMS terminology, the schema refers to:",
+          "options": ["the current stored data values", "only the indexes", "only the users", "the structure or design of the database"],
+          "correct": "D"
+        },
+        {
+          "question": "Which component of a DBMS translates a high-level query into low-level operations?",
+          "options": ["the query processor", "the disk controller", "the network card", "the web browser"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "ER Modeling",
+      "topic": "Database Design",
+      "questions": [
+        {
+          "question": "In an entity-relationship diagram, a rectangle represents:",
+          "options": ["a relationship", "an attribute", "an entity set", "a weak key"],
+          "correct": "C"
+        },
+        {
+          "question": "A diamond shape in an ER diagram represents:",
+          "options": ["an entity", "a relationship", "an attribute", "a primary key"],
+          "correct": "B"
+        },
+        {
+          "question": "An attribute that can uniquely identify each entity in an entity set is called:",
+          "options": ["a foreign key", "a composite attribute", "a candidate key", "a multivalued attribute"],
+          "correct": "C"
+        },
+        {
+          "question": "A weak entity set is one that:",
+          "options": ["has no attributes at all", "cannot exist without its identifying owner entity", "participates in no relationship", "is always optional"],
+          "correct": "B"
+        },
+        {
+          "question": "A many-to-many relationship between two entities is typically represented by:",
+          "options": ["a separate table in the relational model", "a single column", "a primary key only", "a view"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Relational Model and Relational Algebra",
+      "topic": "Relational Model",
+      "questions": [
+        {
+          "question": "In the relational model, a single row of a table is called a:",
+          "options": ["tuple", "domain", "schema", "index"],
+          "correct": "A"
+        },
+        {
+          "question": "The number of attributes in a relation is called its:",
+          "options": ["cardinality", "degree", "domain", "range"],
+          "correct": "B"
+        },
+        {
+          "question": "The relational algebra operation that returns rows satisfying a condition is:",
+          "options": ["projection", "join", "selection", "union"],
+          "correct": "C"
+        },
+        {
+          "question": "The projection operation in relational algebra:",
+          "options": ["combines two relations", "chooses a subset of columns", "deletes rows", "sorts the relation"],
+          "correct": "B"
+        },
+        {
+          "question": "The Cartesian product of a relation with m tuples and a relation with n tuples yields:",
+          "options": ["m rows", "n rows", "m + n rows", "m × n rows"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "SQL Basics: DDL and DML",
+      "topic": "SQL",
+      "questions": [
+        {
+          "question": "Which SQL command belongs to the data definition language (DDL)?",
+          "options": ["SELECT", "INSERT", "CREATE", "UPDATE"],
+          "correct": "C"
+        },
+        {
+          "question": "Which SQL command permanently removes a table along with its structure?",
+          "options": ["DELETE", "TRUNCATE", "DROP", "ALTER"],
+          "correct": "C"
+        },
+        {
+          "question": "Which clause filters rows before grouping in a SELECT statement?",
+          "options": ["WHERE", "ORDER BY", "GROUP BY", "LIMIT"],
+          "correct": "A"
+        },
+        {
+          "question": "The INSERT statement is used to:",
+          "options": ["remove rows from a table", "add new rows to a table", "modify column definitions", "create indexes"],
+          "correct": "B"
+        },
+        {
+          "question": "A primary key constraint ensures that the key is:",
+          "options": ["always stored as text", "allowed to be NULL", "not enforced by the DBMS", "unique and not NULL for every row"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "SQL Joins and Subqueries",
+      "topic": "SQL",
+      "questions": [
+        {
+          "question": "An INNER JOIN returns:",
+          "options": ["all rows from both tables", "only rows with matching values in both tables", "only unmatched rows", "the Cartesian product only"],
+          "correct": "B"
+        },
+        {
+          "question": "A LEFT OUTER JOIN returns:",
+          "options": ["all rows from the left table with matching right rows or NULLs", "only matching rows", "only rows from the right table", "the full Cartesian product"],
+          "correct": "A"
+        },
+        {
+          "question": "A subquery used in a WHERE clause is a query that:",
+          "options": ["runs before the DBMS is installed", "produces values used by the outer query", "always returns many tables", "cannot use SELECT"],
+          "correct": "B"
+        },
+        {
+          "question": "A correlated subquery:",
+          "options": ["is evaluated once for the whole query", "cannot reference outer columns", "references columns from the outer query", "always returns NULL"],
+          "correct": "C"
+        },
+        {
+          "question": "A self join is used to:",
+          "options": ["join a table to itself", "join two views", "delete rows", "create an index"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Functional Dependencies",
+      "topic": "Normalization Theory",
+      "questions": [
+        {
+          "question": "The notation X → Y means that:",
+          "options": ["Y determines X", "X functionally determines Y", "X and Y are unrelated", "X is a foreign key"],
+          "correct": "B"
+        },
+        {
+          "question": "A functional dependency X → Y is trivial if:",
+          "options": ["Y is a subset of X", "X and Y are disjoint", "it holds only sometimes", "it is never used"],
+          "correct": "A"
+        },
+        {
+          "question": "Armstrong's axioms include reflexivity, augmentation and:",
+          "options": ["decomposition", "transitivity", "union", "commutativity"],
+          "correct": "B"
+        },
+        {
+          "question": "A minimal set of functional dependencies is called:",
+          "options": ["a candidate key", "a domain", "a canonical (minimal) cover", "a superkey"],
+          "correct": "C"
+        },
+        {
+          "question": "The closure of an attribute set is used to compute:",
+          "options": ["the candidate keys of a relation", "the disk usage", "the number of rows", "the indexes"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Normalization (1NF to BCNF)",
+      "topic": "Normalization",
+      "questions": [
+        {
+          "question": "A relation is in first normal form (1NF) when:",
+          "options": ["all attributes contain atomic values", "all tables are joined", "it has no keys", "it has exactly one row"],
+          "correct": "A"
+        },
+        {
+          "question": "Second normal form (2NF) removes:",
+          "options": ["transitive dependencies", "partial dependencies on a candidate key", "multivalued attributes", "all keys"],
+          "correct": "B"
+        },
+        {
+          "question": "Third normal form (3NF) removes:",
+          "options": ["partial dependencies", "atomic value requirements", "transitive dependencies on non-key attributes", "candidate keys"],
+          "correct": "C"
+        },
+        {
+          "question": "A relation is in BCNF when, for every non-trivial dependency X → Y:",
+          "options": ["X is a superkey", "it is in 1NF only", "it has no attributes", "it contains no data"],
+          "correct": "A"
+        },
+        {
+          "question": "Denormalization is sometimes used to:",
+          "options": ["guarantee BCNF", "remove all indexes", "eliminate all keys", "improve read performance at the cost of some redundancy"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Transactions and ACID Properties",
+      "topic": "Transactions",
+      "questions": [
+        {
+          "question": "ACID stands for atomicity, consistency, isolation and:",
+          "options": ["durability", "dependency", "distribution", "decidability"],
+          "correct": "A"
+        },
+        {
+          "question": "The atomicity property ensures that:",
+          "options": ["a transaction is always split into parts", "a transaction executes fully or not at all", "data is always compressed", "locks are never used"],
+          "correct": "B"
+        },
+        {
+          "question": "The durability property guarantees that:",
+          "options": ["transactions run fast", "rows are unique", "committed changes survive system failures", "queries return sorted data"],
+          "correct": "C"
+        },
+        {
+          "question": "Which transaction state comes immediately after a transaction finishes all its operations successfully?",
+          "options": ["failed", "partially committed", "aborted", "rolled back"],
+          "correct": "B"
+        },
+        {
+          "question": "Isolation ensures that:",
+          "options": ["concurrent transactions do not interfere with each other's intermediate states", "transactions never commit", "the database is read-only", "all users share one connection"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Concurrency Control and Locking",
+      "topic": "Concurrency Control",
+      "questions": [
+        {
+          "question": "A shared lock allows a transaction to:",
+          "options": ["modify data", "read but not modify data", "drop tables", "create indexes"],
+          "correct": "B"
+        },
+        {
+          "question": "An exclusive lock allows a transaction to:",
+          "options": ["read only", "neither read nor write", "both read and write data", "only create tables"],
+          "correct": "C"
+        },
+        {
+          "question": "Two-phase locking (2PL) requires a transaction to have a:",
+          "options": ["growing phase followed by a shrinking phase for locks", "single lock only", "no locks at all", "random lock order"],
+          "correct": "A"
+        },
+        {
+          "question": "A deadlock occurs when:",
+          "options": ["a query is slow", "an index is missing", "a table is empty", "transactions wait indefinitely for locks held by each other"],
+          "correct": "D"
+        },
+        {
+          "question": "A timestamp-ordering protocol orders transactions by:",
+          "options": ["their arrival time only", "their timestamps to ensure serializability", "table size", "user name"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Indexing and Query Optimization",
+      "topic": "Indexing and Optimization",
+      "questions": [
+        {
+          "question": "A database index is primarily used to:",
+          "options": ["speed up data retrieval", "store backups", "encrypt data", "format output"],
+          "correct": "A"
+        },
+        {
+          "question": "A clustered index determines:",
+          "options": ["only the column names", "the physical storage order of the rows", "the number of users", "the backup schedule"],
+          "correct": "B"
+        },
+        {
+          "question": "A B+ tree index is preferred over a hash index when:",
+          "options": ["range queries are needed", "only equality checks are used", "the table is empty", "no queries are run"],
+          "correct": "A"
+        },
+        {
+          "question": "Query optimization aims to:",
+          "options": ["increase table size", "remove all indexes", "choose an efficient execution plan", "disable transactions"],
+          "correct": "C"
+        },
+        {
+          "question": "A bitmap index is most suitable for columns with:",
+          "options": ["many distinct values", "few distinct values (low cardinality)", "only text data", "no repeated values"],
+          "correct": "B"
+        }
+      ]
+    }
+  ]
+}

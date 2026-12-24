@@ -1,0 +1,316 @@
+{
+  "subject": "CD",
+  "semester": 5,
+  "quizzes": [
+    {
+      "title": "Compiler Phases and Structure",
+      "topic": "Compiler Phases and Structure",
+      "questions": [
+        {
+          "question": "The front end of a compiler typically performs:",
+          "options": ["Analysis of the source program, including lexing, parsing, and semantic checks", "Target-specific optimization only", "Physical register allocation", "Machine code emission"],
+          "correct": "A"
+        },
+        {
+          "question": "The back end of a compiler is primarily concerned with:",
+          "options": ["Reading characters from the source file", "Building the parse tree", "Generating and optimizing target code", "Managing header files"],
+          "correct": "C"
+        },
+        {
+          "question": "Which of the following is an intermediate representation produced during compilation?",
+          "options": ["The final executable only", "The original source file", "The assembly listing of a library", "Three-address code"],
+          "correct": "D"
+        },
+        {
+          "question": "A compiler differs from an interpreter in that a compiler:",
+          "options": ["Executes the source directly without producing output code", "Translates a program into another form before it is executed", "Cannot detect syntax errors", "Never uses a symbol table"],
+          "correct": "B"
+        },
+        {
+          "question": "The pass structure of a compiler refers to:",
+          "options": ["The number of source files", "The optimization level", "The number of functions", "The number of times the program representation is traversed end to end"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Lexical Analysis and Scanners",
+      "topic": "Lexical Analysis and Scanners",
+      "questions": [
+        {
+          "question": "The scanner (lexical analyzer) reads the source program and produces:",
+          "options": ["A syntax tree", "Machine code", "A stream of tokens", "An optimization report"],
+          "correct": "C"
+        },
+        {
+          "question": "A token is best described as:",
+          "options": ["A single character", "A pair consisting of a token name and an optional attribute value", "A grammar rule", "An assembly instruction"],
+          "correct": "B"
+        },
+        {
+          "question": "In the token pair name-value, the value is usually:",
+          "options": ["A pointer to the symbol table entry for the lexeme", "The line number", "The file name", "The ASCII code of every character"],
+          "correct": "A"
+        },
+        {
+          "question": "A scanner is commonly implemented using which technique?",
+          "options": ["A Turing machine simulation", "A stack-based parser", "A B-tree", "A finite automaton driven by a transition table"],
+          "correct": "D"
+        },
+        {
+          "question": "The lexeme for a token such as a numeric literal is:",
+          "options": ["The token name itself", "The grammar nonterminal", "The actual sequence of characters matched in the source", "The operator precedence"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Regular Expressions and Finite Automata in Lexing",
+      "topic": "Regular Expressions and Finite Automata in Lexing",
+      "questions": [
+        {
+          "question": "Regular expressions are well suited to lexical analysis because tokens are:",
+          "options": ["Context-sensitive", "Describable by regular languages", "Undecidable", "Parsed with a stack"],
+          "correct": "B"
+        },
+        {
+          "question": "Thompson's construction is used to:",
+          "options": ["Minimize a DFA", "Convert a DFA into a regular expression", "Parse context-free grammars", "Build an NFA from a regular expression"],
+          "correct": "D"
+        },
+        {
+          "question": "A finite automaton used in a scanner cannot recognize:",
+          "options": ["Identifiers", "Integer literals", "Balanced nested parentheses with matching counts", "Keywords"],
+          "correct": "C"
+        },
+        {
+          "question": "When several token patterns match, the scanner in most languages chooses:",
+          "options": ["The longest match, and among equal lengths the one listed first", "The shortest match", "The last pattern defined", "A random match"],
+          "correct": "A"
+        },
+        {
+          "question": "The role of an epsilon-transition in the NFA for a regular expression is to:",
+          "options": ["Consume an input character", "Allow a state change without consuming input", "Discard the input", "Match the end of file"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Top-Down Parsing",
+      "topic": "Top-Down Parsing",
+      "questions": [
+        {
+          "question": "A recursive-descent parser is built from:",
+          "options": ["The LR parsing table", "The symbol table", "The runtime stack layout", "A set of mutually recursive procedures, one per nonterminal"],
+          "correct": "D"
+        },
+        {
+          "question": "The FIRST set of a nonterminal is used to:",
+          "options": ["Decide which production to apply based on the next input token", "Compute the machine code", "Allocate registers", "Build the symbol table"],
+          "correct": "A"
+        },
+        {
+          "question": "Left-recursive productions are removed in top-down parsing because they:",
+          "options": ["Increase the token count", "Cause the parser to recurse infinitely on the same input", "Change the language to a non-regular one", "Break the symbol table"],
+          "correct": "B"
+        },
+        {
+          "question": "A grammar is LL(1) if:",
+          "options": ["It is left-recursive", "It is ambiguous", "A predictive parser can choose the production using one lookahead token without conflict", "It uses no nonterminals"],
+          "correct": "C"
+        },
+        {
+          "question": "The FOLLOW set of a nonterminal is used when:",
+          "options": ["The nonterminal can derive the empty string and the parser must decide based on the token that can follow it", "The parser reads only the first token", "The scanner produces tokens", "The grammar is right-linear"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Bottom-Up Parsing and LR Parsers",
+      "topic": "Bottom-Up Parsing and LR Parsers",
+      "questions": [
+        {
+          "question": "A bottom-up parser works by:",
+          "options": ["Expanding the start symbol top down", "Jumping directly to the accepting state", "Reducing substrings of the input to nonterminals until the start symbol is reached", "Reading the input backward"],
+          "correct": "C"
+        },
+        {
+          "question": "In an LR parser, the stack holds:",
+          "options": ["Only input tokens", "A sequence of grammar symbols and states", "Only states, with no symbols", "Only attribute values"],
+          "correct": "B"
+        },
+        {
+          "question": "A shift-reduce conflict occurs when the parser:",
+          "options": ["Cannot read input", "Finds a syntax error", "Reaches the end of the input", "Cannot decide whether to shift the next token or reduce by a production"],
+          "correct": "D"
+        },
+        {
+          "question": "SLR(1), LALR(1), and canonical LR(1) differ mainly in:",
+          "options": ["The amount of lookahead information used to build states and resolve conflicts", "The kind of machine code produced", "The alphabet of the language", "The number of terminals"],
+          "correct": "A"
+        },
+        {
+          "question": "The goto function in LR parsing is used to:",
+          "options": ["Generate tokens", "Compute FOLLOW sets", "Determine the next state after a reduction", "Assign registers"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Syntax-Directed Translation",
+      "topic": "Syntax-Directed Translation",
+      "questions": [
+        {
+          "question": "Attributes in a syntax-directed definition are values associated with:",
+          "options": ["Grammar symbols such as nonterminals and terminals", "Only the start symbol", "Only machine registers", "Only the symbol table"],
+          "correct": "A"
+        },
+        {
+          "question": "A synthesized attribute of a node is computed from:",
+          "options": ["The parent node only", "Right siblings only", "The root of the tree", "The attribute values of its children and the node itself"],
+          "correct": "D"
+        },
+        {
+          "question": "An inherited attribute of a node is computed from:",
+          "options": ["Its children only", "The attributes of its parent and left siblings", "The scanner output", "The linker"],
+          "correct": "B"
+        },
+        {
+          "question": "A syntax-directed translation scheme inserts semantic actions:",
+          "options": ["Only at the root", "Outside the grammar", "Within the right-hand side of productions", "In the symbol table"],
+          "correct": "C"
+        },
+        {
+          "question": "The purpose of an abstract syntax tree in translation is to:",
+          "options": ["Store all tokens", "List machine instructions", "Record the symbol table", "Represent the program structure compactly by omitting unnecessary grammar details"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Semantic Analysis and Type Checking",
+      "topic": "Semantic Analysis and Type Checking",
+      "questions": [
+        {
+          "question": "Semantic analysis is performed after parsing mainly to:",
+          "options": ["Tokenize the input", "Enforce context-sensitive rules such as type compatibility and declarations", "Generate machine code", "Build the lexer"],
+          "correct": "B"
+        },
+        {
+          "question": "A type system is used to:",
+          "options": ["Detect inconsistent uses of types and prevent invalid operations", "Speed up the scanner", "Reduce the number of tokens", "Compress the source file"],
+          "correct": "A"
+        },
+        {
+          "question": "Overloading resolution in semantic analysis determines:",
+          "options": ["The file to compile", "The optimization level", "Which operation or function is meant when several share a name", "The register assignment"],
+          "correct": "C"
+        },
+        {
+          "question": "A symbol table during semantic analysis is used to:",
+          "options": ["Store machine instructions", "Hold temporary variables of expressions", "Compute FIRST sets", "Record identifiers and their types, scopes, and other attributes"],
+          "correct": "D"
+        },
+        {
+          "question": "Static type checking is performed:",
+          "options": ["At compile time before the program runs", "Only at run time", "By the operating system", "Never in compiled languages"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Runtime Environments and Activation Records",
+      "topic": "Runtime Environments and Activation Records",
+      "questions": [
+        {
+          "question": "An activation record is created:",
+          "options": ["Once for the whole program", "Only for the main function", "At compile time", "Each time a procedure is called"],
+          "correct": "D"
+        },
+        {
+          "question": "The return address stored in an activation record tells the machine:",
+          "options": ["Where the global variables are", "The name of the caller", "Where to resume execution after the procedure returns", "The size of the heap"],
+          "correct": "C"
+        },
+        {
+          "question": "A stack-based runtime environment is well suited to languages that:",
+          "options": ["Allow recursion and nested procedure calls", "Have no procedures", "Use only global variables", "Never call functions"],
+          "correct": "A"
+        },
+        {
+          "question": "A heap is typically used for data that:",
+          "options": ["Is fixed at compile time", "May outlive the procedure that created it", "Is read-only", "Belongs in registers"],
+          "correct": "B"
+        },
+        {
+          "question": "The static (access) link in an activation record is used to:",
+          "options": ["Point to the caller", "Hold temporary results", "Access nonlocal variables of the lexically enclosing procedure", "Store the program counter"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Intermediate Code Generation",
+      "topic": "Intermediate Code Generation",
+      "questions": [
+        {
+          "question": "A common intermediate representation used in compilers is:",
+          "options": ["Three-address code", "Raw machine code", "The symbol table", "The source text"],
+          "correct": "A"
+        },
+        {
+          "question": "In three-address code, an expression such as a = b + c is represented as:",
+          "options": ["A single opcode", "t1 = b + c followed by a = t1", "A recursive tree only", "A jump instruction"],
+          "correct": "B"
+        },
+        {
+          "question": "The main benefit of an intermediate representation is that it:",
+          "options": ["Removes the need for semantic analysis", "Is always faster than machine code", "Eliminates the symbol table", "Simplifies optimization and retargeting to new machines"],
+          "correct": "D"
+        },
+        {
+          "question": "Static single assignment (SSA) form requires that:",
+          "options": ["Every variable is global", "Loops are unrolled", "Each variable is assigned exactly once, with new names for new values", "All values are constants"],
+          "correct": "C"
+        },
+        {
+          "question": "Control-flow information in intermediate code is typically represented using:",
+          "options": ["Only arithmetic expressions", "Labels and conditional jumps", "The symbol table", "Type expressions"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Code Optimization",
+      "topic": "Code Optimization",
+      "questions": [
+        {
+          "question": "The goal of code optimization is to:",
+          "options": ["Make the source code shorter in characters", "Change the program's behavior", "Improve the generated code's efficiency while preserving its meaning", "Remove the need for a parser"],
+          "correct": "C"
+        },
+        {
+          "question": "Constant folding is the optimization that:",
+          "options": ["Removes all constants from the program", "Converts variables to constants at run time", "Renames variables", "Evaluates constant expressions at compile time"],
+          "correct": "D"
+        },
+        {
+          "question": "Common subexpression elimination works by:",
+          "options": ["Reusing a previously computed value instead of recomputing the same expression", "Removing all expressions", "Splitting expressions", "Encrypting expressions"],
+          "correct": "A"
+        },
+        {
+          "question": "Dead-code elimination is a transformation that:",
+          "options": ["Adds unreachable code", "Removes code whose results are never used", "Duplicates loops", "Inlines all functions"],
+          "correct": "B"
+        },
+        {
+          "question": "Loop-invariant code motion:",
+          "options": ["Moves code into the loop", "Removes loops entirely", "Increases the iteration count", "Moves computations that do not change during a loop out of the loop"],
+          "correct": "D"
+        }
+      ]
+    }
+  ]
+}

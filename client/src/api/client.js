@@ -24,10 +24,19 @@ export async function refreshCsrfToken() {
   return csrfToken;
 }
 
+// Fallback messages used when the server response has no JSON error body
+// (for example a proxy or crash returning HTML). Prefer the server's own
+// message whenever it is available.
+const STATUS_FALLBACK_MESSAGES = {
+  500: 'The server ran into a problem while handling your request. Please try again.',
+  502: 'The server returned an invalid response. Please try again.',
+  503: 'The service is temporarily unavailable. Please try again in a moment.',
+  504: 'The server took too long to respond. Please try again.'
+};
+
 function buildError(res, payload) {
-  const err = new Error(
-    (payload && payload.error && payload.error.message) || `Request failed (${res.status})`
-  );
+  const serverMessage = payload && payload.error && payload.error.message;
+  const err = new Error(serverMessage || STATUS_FALLBACK_MESSAGES[res.status] || `Request failed (${res.status})`);
   err.status = res.status;
   err.code = payload && payload.error ? payload.error.code : undefined;
   err.fields = payload && payload.error ? payload.error.fields : undefined;
@@ -56,7 +65,11 @@ async function performRequest(path, { method, body, headers }) {
     opts.headers['X-CSRF-Token'] = csrfToken;
   }
 
-  const res = await fetch(path, opts);
+  const res = await fetch(path, opts).catch(() => {
+    const err = new Error('Unable to reach the server. Check your connection and try again.');
+    err.code = 'NETWORK_ERROR';
+    throw err;
+  });
   const contentType = res.headers.get('content-type') || '';
   let payload = null;
   if (contentType.includes('application/json')) {

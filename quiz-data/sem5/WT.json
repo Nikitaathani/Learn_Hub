@@ -1,0 +1,316 @@
+{
+  "subject": "WT",
+  "semester": 5,
+  "quizzes": [
+    {
+      "title": "HTML5 Structure and Semantics",
+      "topic": "HTML5 Structure and Semantics",
+      "questions": [
+        {
+          "question": "Which HTML5 element is intended to represent self-contained content that could stand alone, such as a blog post?",
+          "options": ["<div>", "<span>", "<article>", "<aside>"],
+          "correct": "C"
+        },
+        {
+          "question": "The <nav> element in HTML5 is used to:",
+          "options": ["Mark up a section of navigation links", "Display a table", "Embed an image", "Define a form"],
+          "correct": "A"
+        },
+        {
+          "question": "Which tag defines the main content of a document, unique and meant to be used once per page?",
+          "options": ["<section>", "<header>", "<footer>", "<main>"],
+          "correct": "D"
+        },
+        {
+          "question": "The <header> element typically contains:",
+          "options": ["Only footer links", "Introductory content or navigational aids for its section or page", "The database connection", "Only JavaScript code"],
+          "correct": "B"
+        },
+        {
+          "question": "Semantic HTML elements are preferred mainly because they:",
+          "options": ["Convey meaning about content structure, aiding accessibility and search engines", "Reduce the file size to zero", "Replace the need for CSS", "Prevent all scripting"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "CSS Layout and Responsive Design",
+      "topic": "CSS Layout and Responsive Design",
+      "questions": [
+        {
+          "question": "The CSS box model consists of content, padding, border, and:",
+          "options": ["Opacity", "Margin", "Z-index", "Font size"],
+          "correct": "B"
+        },
+        {
+          "question": "A media query in CSS is used to:",
+          "options": ["Load images faster", "Encrypt stylesheets", "Rename classes", "Apply styles conditionally based on device characteristics such as viewport width"],
+          "correct": "D"
+        },
+        {
+          "question": "In CSS Flexbox, the property that aligns items along the main axis is:",
+          "options": ["justify-content", "align-items", "flex-wrap", "order"],
+          "correct": "A"
+        },
+        {
+          "question": "The CSS value box-sizing: border-box makes an element's width include:",
+          "options": ["Only the content", "Only the margin", "The content, padding, and border", "Only the padding"],
+          "correct": "C"
+        },
+        {
+          "question": "Mobile-first responsive design means:",
+          "options": ["Designing only for phones permanently", "Disabling styles on desktop", "Using tables for layout", "Writing base styles for small screens first and enhancing for larger screens"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Web Accessibility",
+      "topic": "Web Accessibility",
+      "questions": [
+        {
+          "question": "The alt attribute on an <img> element is important because it:",
+          "options": ["Provides a text alternative that screen readers can announce", "Speeds up image loading", "Changes the image size", "Encrypts the image"],
+          "correct": "A"
+        },
+        {
+          "question": "Sufficient color contrast between text and background helps users who:",
+          "options": ["Use a mouse only", "Have low vision or color-vision deficiencies", "Prefer dark mode", "Use large monitors"],
+          "correct": "B"
+        },
+        {
+          "question": "ARIA roles are used to:",
+          "options": ["Style elements with CSS", "Send HTTP requests", "Describe the purpose of elements to assistive technologies", "Minimize JavaScript"],
+          "correct": "C"
+        },
+        {
+          "question": "Keyboard accessibility means that:",
+          "options": ["The site disables the mouse", "Only shortcuts are provided", "All content requires a pointer", "All interactive features can be operated using a keyboard alone"],
+          "correct": "D"
+        },
+        {
+          "question": "Text alternatives and labels for form controls primarily benefit:",
+          "options": ["Search engine rankings only", "Users of assistive technologies who need to know each control's purpose", "Network speed", "The database schema"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "JavaScript Fundamentals and the DOM",
+      "topic": "JavaScript Fundamentals and the DOM",
+      "questions": [
+        {
+          "question": "The DOM (Document Object Model) represents an HTML document as:",
+          "options": ["A flat string", "A database table", "A compiled binary", "A tree of nodes that scripts can manipulate"],
+          "correct": "D"
+        },
+        {
+          "question": "Which method selects the first element matching a CSS selector in the DOM?",
+          "options": ["getElementsByTagName", "createElement", "querySelector", "appendChild"],
+          "correct": "C"
+        },
+        {
+          "question": "In JavaScript, let and const differ from var mainly in that they:",
+          "options": ["Cannot hold objects", "Are block-scoped", "Are globally scoped only", "Cannot be reassigned at all"],
+          "correct": "B"
+        },
+        {
+          "question": "An event listener is used to:",
+          "options": ["Run a function in response to a specified event such as a click", "Block all user input", "Compile the script", "Style the page"],
+          "correct": "A"
+        },
+        {
+          "question": "The === operator in JavaScript compares:",
+          "options": ["Only values after type conversion", "Only references", "Both value and type without coercion", "Only strings"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Asynchronous JavaScript and the Fetch API",
+      "topic": "Asynchronous JavaScript and the Fetch API",
+      "questions": [
+        {
+          "question": "The Fetch API is primarily used to:",
+          "options": ["Make asynchronous HTTP requests from the browser", "Style web pages", "Store data in cookies", "Parse HTML"],
+          "correct": "A"
+        },
+        {
+          "question": "A Promise in JavaScript represents:",
+          "options": ["A completed calculation only", "A CSS rule", "A synchronous loop", "A value that may be available now, later, or never"],
+          "correct": "D"
+        },
+        {
+          "question": "The async/await syntax is used to:",
+          "options": ["Replace all functions", "Write asynchronous code that reads much like synchronous code", "Encrypt requests", "Remove callbacks from the language"],
+          "correct": "B"
+        },
+        {
+          "question": "Fetch returns a Promise that resolves to a:",
+          "options": ["String of HTML", "Cookie object", "Response object representing the HTTP response", "Database row"],
+          "correct": "C"
+        },
+        {
+          "question": "The JavaScript event loop allows:",
+          "options": ["Non-blocking handling of asynchronous callbacks while the main thread keeps running", "Multiple threads to share variables freely", "Synchronous blocking of all code", "The DOM to run without a browser"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "HTTP, Cookies and Sessions",
+      "topic": "HTTP, Cookies and Sessions",
+      "questions": [
+        {
+          "question": "An HTTP cookie is used to:",
+          "options": ["Run code on the server", "Compress responses", "Store small pieces of data on the client that are sent with requests", "Encrypt the whole connection"],
+          "correct": "C"
+        },
+        {
+          "question": "A session is commonly used because HTTP is:",
+          "options": ["Stateless, so the server needs a way to remember a user across requests", "Encrypted", "Connectionless at the transport layer", "Always synchronous"],
+          "correct": "A"
+        },
+        {
+          "question": "The HTTP method GET is intended to:",
+          "options": ["Delete a resource", "Modify a resource", "Create a new resource", "Retrieve a representation of a resource without side effects"],
+          "correct": "D"
+        },
+        {
+          "question": "A cookie marked HttpOnly cannot be:",
+          "options": ["Sent over HTTPS", "Accessed by client-side JavaScript", "Stored by the browser", "Given an expiry time"],
+          "correct": "B"
+        },
+        {
+          "question": "The HTTP status code range 500-599 indicates:",
+          "options": ["Successful responses", "Redirections", "Client errors", "Server errors"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Node.js and Express Basics",
+      "topic": "Node.js and Express Basics",
+      "questions": [
+        {
+          "question": "Node.js allows JavaScript to run:",
+          "options": ["Only in the browser", "On the server, outside the browser", "Only for CSS", "Only inside databases"],
+          "correct": "B"
+        },
+        {
+          "question": "Express is best described as:",
+          "options": ["A database engine", "A CSS framework", "A minimal web framework for Node.js that simplifies routing and handling requests", "A build tool for images"],
+          "correct": "C"
+        },
+        {
+          "question": "In Express, a route handler typically receives request and response objects and:",
+          "options": ["Sends a response using the response object", "Compiles the code", "Draws to the screen directly", "Starts the operating system"],
+          "correct": "A"
+        },
+        {
+          "question": "Middleware in Express is:",
+          "options": ["A CSS preprocessor", "A database index", "A type of HTTP header", "A function that can process a request before it reaches the route handler"],
+          "correct": "D"
+        },
+        {
+          "question": "Node.js is well known for being:",
+          "options": ["Purely multi-threaded for all operations", "Event-driven and non-blocking for I/O operations", "Unable to handle I/O", "Compiled to native binaries at build time"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "REST API Design",
+      "topic": "REST API Design",
+      "questions": [
+        {
+          "question": "In REST, resources are typically identified by:",
+          "options": ["Function names", "Database primary keys only", "Random tokens", "URLs representing the resource"],
+          "correct": "D"
+        },
+        {
+          "question": "The REST architectural style emphasizes:",
+          "options": ["Maintaining server-side session state for every client", "Stateless interactions where each request contains the information needed", "Sharing mutable global state", "Ignoring HTTP methods"],
+          "correct": "B"
+        },
+        {
+          "question": "In a REST API, the POST method is commonly used to:",
+          "options": ["Retrieve data", "Delete a resource", "Create a new resource", "Update a resource partially"],
+          "correct": "C"
+        },
+        {
+          "question": "Which HTTP status code indicates a resource was created successfully?",
+          "options": ["201", "404", "500", "400"],
+          "correct": "A"
+        },
+        {
+          "question": "REST APIs commonly exchange data using:",
+          "options": ["Only binary blobs", "Only HTML pages", "JSON or XML representations", "Only unstructured plain text"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Databases in Web Applications",
+      "topic": "Databases in Web Applications",
+      "questions": [
+        {
+          "question": "A relational database organizes data into:",
+          "options": ["Tables with rows and columns linked by keys", "Unstructured files only", "A single text document", "Images"],
+          "correct": "A"
+        },
+        {
+          "question": "A primary key in a database table is used to:",
+          "options": ["Format the output", "Encrypt the data", "Uniquely identify each row", "Sort the columns alphabetically"],
+          "correct": "C"
+        },
+        {
+          "question": "A SQL injection attack can be prevented primarily by:",
+          "options": ["Using more tables", "Using parameterized queries or prepared statements", "Disabling the database", "Storing passwords in plain text"],
+          "correct": "B"
+        },
+        {
+          "question": "An ORM (Object-Relational Mapper) allows developers to:",
+          "options": ["Draw user interfaces", "Compile SQL to machine code", "Replace the operating system", "Interact with the database using objects in the application language"],
+          "correct": "D"
+        },
+        {
+          "question": "Indexes in a database are used mainly to:",
+          "options": ["Speed up lookups at the cost of extra storage and slower writes", "Encrypt rows", "Reduce table size", "Store images"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Web Security: XSS, CSRF and CSP",
+      "topic": "Web Security: XSS, CSRF and CSP",
+      "questions": [
+        {
+          "question": "Cross-site scripting (XSS) occurs when:",
+          "options": ["A server is overloaded", "An attacker injects malicious scripts that run in a victim's browser", "A database is deleted", "A password is hashed"],
+          "correct": "B"
+        },
+        {
+          "question": "A primary defense against XSS is to:",
+          "options": ["Use larger images", "Disable cookies", "Increase bandwidth", "Properly escape or encode user-supplied output"],
+          "correct": "D"
+        },
+        {
+          "question": "Cross-site request forgery (CSRF) tricks a victim into:",
+          "options": ["Making an unwanted authenticated request to a site where they are logged in", "Downloading a virus", "Typing their password into a fake page", "Overloading the network"],
+          "correct": "A"
+        },
+        {
+          "question": "A common mitigation for CSRF is to:",
+          "options": ["Store passwords in cookies", "Disable HTTPS", "Use anti-CSRF tokens validated by the server", "Remove all forms"],
+          "correct": "C"
+        },
+        {
+          "question": "Content Security Policy (CSP) helps by:",
+          "options": ["Compressing images", "Restricting which sources of scripts and other content the browser may load", "Encrypting the database", "Blocking all cookies"],
+          "correct": "B"
+        }
+      ]
+    }
+  ]
+}

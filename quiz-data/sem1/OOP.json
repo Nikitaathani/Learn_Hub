@@ -1,0 +1,316 @@
+{
+  "subject": "OOP",
+  "semester": 1,
+  "quizzes": [
+    {
+      "title": "Programming Basics and Control Flow",
+      "topic": "Control Flow",
+      "questions": [
+        {
+          "question": "Which of the following is a loop statement?",
+          "options": ["if", "switch", "for", "break"],
+          "correct": "C"
+        },
+        {
+          "question": "The 'else' part of an if-else statement executes when the condition is:",
+          "options": ["true", "null", "undefined", "false"],
+          "correct": "D"
+        },
+        {
+          "question": "How many times does the loop 'for (int i = 0; i < 5; i++)' execute its body?",
+          "options": ["4", "5", "6", "0"],
+          "correct": "B"
+        },
+        {
+          "question": "Which statement immediately exits the innermost loop?",
+          "options": ["continue", "return", "break", "exit"],
+          "correct": "C"
+        },
+        {
+          "question": "What is the final value of s in the code: int s = 0; for (int i = 1; i <= 4; i++) { s += i; }?",
+          "options": ["10", "4", "6", "8"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Classes, Objects and Encapsulation",
+      "topic": "Classes and Objects",
+      "questions": [
+        {
+          "question": "A class is best described as a:",
+          "options": ["variable", "loop", "library", "blueprint for objects"],
+          "correct": "D"
+        },
+        {
+          "question": "An object is a/an:",
+          "options": ["instance of a class", "type of loop", "keyword", "operator"],
+          "correct": "A"
+        },
+        {
+          "question": "Encapsulation is commonly achieved by:",
+          "options": ["making all fields public", "hiding data using private fields with public methods", "using only static methods", "avoiding classes"],
+          "correct": "B"
+        },
+        {
+          "question": "The process of hiding internal data and exposing only the necessary operations is called:",
+          "options": ["inheritance", "polymorphism", "encapsulation", "overloading"],
+          "correct": "C"
+        },
+        {
+          "question": "A class 'Student' has a private field 'marks'. From outside the class, marks can be modified:",
+          "options": ["directly, as student.marks = 90;", "only through a public method such as setMarks(90)", "it cannot be accessed at all", "by making it static"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Constructors, Methods and Overloading",
+      "topic": "Constructors and Overloading",
+      "questions": [
+        {
+          "question": "A constructor is invoked when:",
+          "options": ["a method is called", "an object is created", "the program exits", "a variable is declared"],
+          "correct": "B"
+        },
+        {
+          "question": "A constructor has:",
+          "options": ["the same name as the class and no return type", "a return type of int", "a different name from the class", "a return type of void"],
+          "correct": "A"
+        },
+        {
+          "question": "Method overloading means having:",
+          "options": ["two methods with different names", "a method overriding a parent method", "two methods with the same name but different parameter lists", "methods with no return values"],
+          "correct": "C"
+        },
+        {
+          "question": "A constructor that takes no arguments is called a:",
+          "options": ["parameterized constructor", "copy constructor", "static constructor", "default (no-argument) constructor"],
+          "correct": "D"
+        },
+        {
+          "question": "If a class defines only a parameterized constructor and no no-argument constructor, then:",
+          "options": ["the compiler always adds a no-argument constructor", "creating an object with no arguments is a compile-time error", "the class cannot have objects", "all constructors are ignored"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Inheritance and Polymorphism",
+      "topic": "Inheritance",
+      "questions": [
+        {
+          "question": "Inheritance allows a class to:",
+          "options": ["delete its parent class", "reuse and extend the features of another class", "avoid using objects", "run faster only"],
+          "correct": "B"
+        },
+        {
+          "question": "The class that is inherited from is called the:",
+          "options": ["subclass", "derived class", "base (super) class", "child class"],
+          "correct": "C"
+        },
+        {
+          "question": "The inheritance relationship between a derived class and its base class is best described as:",
+          "options": ["is-a", "has-a", "uses-a", "part-of"],
+          "correct": "A"
+        },
+        {
+          "question": "Runtime polymorphism is achieved through:",
+          "options": ["method overloading", "encapsulation", "static methods", "method overriding"],
+          "correct": "D"
+        },
+        {
+          "question": "Given a base class reference pointing to a derived-class object, calling an overridden method invokes:",
+          "options": ["the base-class version", "the derived-class version (at runtime)", "a compile error", "neither version"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Abstraction, Interfaces and Abstract Classes",
+      "topic": "Abstraction",
+      "questions": [
+        {
+          "question": "An abstract class:",
+          "options": ["cannot be instantiated directly", "must be final", "has no methods", "cannot have fields"],
+          "correct": "A"
+        },
+        {
+          "question": "An abstract method:",
+          "options": ["has a full body", "has no body and must be overridden", "is always static", "is a constructor"],
+          "correct": "B"
+        },
+        {
+          "question": "An interface typically declares:",
+          "options": ["only data fields", "constructors only", "a contract of methods to be implemented", "private variables for all classes"],
+          "correct": "C"
+        },
+        {
+          "question": "A concrete class that implements an interface must:",
+          "options": ["implement all its abstract methods", "ignore its methods", "rename the interface", "extend the interface"],
+          "correct": "A"
+        },
+        {
+          "question": "Which statement is true about abstraction?",
+          "options": ["It makes all data public", "It prevents inheritance", "It removes all methods", "It hides implementation details and shows only essential features"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Exception Handling",
+      "topic": "Exceptions",
+      "questions": [
+        {
+          "question": "An exception represents:",
+          "options": ["a normal program flow", "an abnormal condition that disrupts normal flow", "a data type", "a loop"],
+          "correct": "B"
+        },
+        {
+          "question": "Which block contains code that might throw an exception?",
+          "options": ["finally", "catch", "try", "throw"],
+          "correct": "C"
+        },
+        {
+          "question": "The block that handles an exception is the:",
+          "options": ["try block", "throws clause", "finally block", "catch block"],
+          "correct": "D"
+        },
+        {
+          "question": "The 'finally' block:",
+          "options": ["executes only if no exception occurs", "always executes whether or not an exception occurs", "never executes", "replaces the try block"],
+          "correct": "B"
+        },
+        {
+          "question": "If an exception is thrown but never caught, then:",
+          "options": ["the program continues normally", "the exception is ignored", "the program terminates abnormally unless handled by a default handler", "it becomes a warning"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Collections and Generics",
+      "topic": "Collections",
+      "questions": [
+        {
+          "question": "A collection is used to:",
+          "options": ["store a single value", "replace loops", "store and manage a group of objects", "define classes"],
+          "correct": "C"
+        },
+        {
+          "question": "Generics provide:",
+          "options": ["runtime errors", "compile-time type safety", "faster printing", "default constructors"],
+          "correct": "B"
+        },
+        {
+          "question": "Which collection type allows duplicate elements and preserves insertion order?",
+          "options": ["Set", "Map", "List", "none of these"],
+          "correct": "C"
+        },
+        {
+          "question": "A Map stores data as:",
+          "options": ["key-value pairs", "only keys", "only values", "sorted unique numbers"],
+          "correct": "A"
+        },
+        {
+          "question": "The declaration 'List<String> names = new ArrayList<>();' means that names:",
+          "options": ["can hold any type", "can hold only String references", "is immutable", "cannot be modified"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "File Input and Output",
+      "topic": "File I/O",
+      "questions": [
+        {
+          "question": "File input in a program refers to:",
+          "options": ["writing data to a file", "deleting a file", "renaming a file", "reading data from a file"],
+          "correct": "D"
+        },
+        {
+          "question": "Which is used to write data to a file?",
+          "options": ["input stream", "output stream", "compiler", "debugger"],
+          "correct": "B"
+        },
+        {
+          "question": "In file handling, a stream is best described as:",
+          "options": ["a sequence of data over time", "a file format", "a database", "a class name"],
+          "correct": "A"
+        },
+        {
+          "question": "It is good practice to close a file after use because:",
+          "options": ["it makes the program longer", "it changes the file name", "it releases system resources and flushes buffered data", "it deletes the file"],
+          "correct": "C"
+        },
+        {
+          "question": "If a program tries to open a file for reading but the file does not exist, a well-written program should:",
+          "options": ["crash immediately", "handle the error, for example by catching the exception and reporting it", "create a fake file", "ignore all errors"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Strings and String Manipulation",
+      "topic": "Strings",
+      "questions": [
+        {
+          "question": "A string is a sequence of:",
+          "options": ["numbers", "classes", "methods", "characters"],
+          "correct": "D"
+        },
+        {
+          "question": "The length of the string \"Object\" is:",
+          "options": ["5", "6", "7", "4"],
+          "correct": "B"
+        },
+        {
+          "question": "In many object-oriented languages such as Java, strings are:",
+          "options": ["mutable", "numeric", "immutable", "always empty"],
+          "correct": "C"
+        },
+        {
+          "question": "The concatenation of \"Hello\" and \"World\" (in that order) produces:",
+          "options": ["Hello World with a space", "Hello", "World", "HelloWorld"],
+          "correct": "D"
+        },
+        {
+          "question": "Given the string s = \"object\", what does the Java-style call s.substring(0, 2) return (end index exclusive)?",
+          "options": ["\"ob\"", "\"obj\"", "\"bject\"", "\"o\""],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Static Members and Object Relationships",
+      "topic": "Static Members",
+      "questions": [
+        {
+          "question": "A static method belongs to:",
+          "options": ["a specific object", "a variable", "the class itself", "a package"],
+          "correct": "C"
+        },
+        {
+          "question": "A static (class) variable is shared by:",
+          "options": ["only one object", "all objects of the class", "no object", "the compiler only"],
+          "correct": "B"
+        },
+        {
+          "question": "A class that contains a field of another class type (for example a Car having an Engine) represents which relationship?",
+          "options": ["has-a (composition)", "is-a (inheritance)", "uses-a only temporarily", "part-of a loop"],
+          "correct": "A"
+        },
+        {
+          "question": "To count how many objects of a class have been created, the counter should be:",
+          "options": ["a separate counter in each object", "a local variable", "a single static variable in the class", "a constant"],
+          "correct": "C"
+        },
+        {
+          "question": "A static method cannot directly access:",
+          "options": ["other static methods", "static variables", "the class name", "instance variables of the class"],
+          "correct": "D"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "subject": "BEE",
+  "semester": 2,
+  "quizzes": [
+    {
+      "title": "DC Circuits and Ohm's Law",
+      "topic": "DC Circuits",
+      "questions": [
+        {
+          "question": "Ohm's law states that the voltage V equals:",
+          "options": ["I / R", "I R", "R / I", "I + R"],
+          "correct": "B"
+        },
+        {
+          "question": "The unit of electrical resistance is the:",
+          "options": ["ampere", "volt", "ohm", "watt"],
+          "correct": "C"
+        },
+        {
+          "question": "The current through a 10 ohm resistor with 20 V across it is:",
+          "options": ["0.5 A", "200 A", "10 A", "2 A"],
+          "correct": "D"
+        },
+        {
+          "question": "The power dissipated in a resistor is given by:",
+          "options": ["P = I^2 R", "P = I / R", "P = V / I", "P = R / V"],
+          "correct": "A"
+        },
+        {
+          "question": "The equivalent resistance of two resistors R1 and R2 connected in series is:",
+          "options": ["R1 R2 / (R1 + R2)", "1 / (R1 + R2)", "R1 + R2", "R1 - R2"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Kirchhoff's Laws and Network Analysis",
+      "topic": "Network Analysis",
+      "questions": [
+        {
+          "question": "Kirchhoff's current law states that at a node the algebraic sum of the currents is:",
+          "options": ["zero", "maximum", "infinite", "always positive"],
+          "correct": "A"
+        },
+        {
+          "question": "Kirchhoff's voltage law states that around a closed loop the algebraic sum of the voltages is:",
+          "options": ["infinite", "zero", "maximum", "equal to the total resistance"],
+          "correct": "B"
+        },
+        {
+          "question": "Kirchhoff's current law is based on the conservation of:",
+          "options": ["energy", "momentum", "charge", "flux"],
+          "correct": "C"
+        },
+        {
+          "question": "Kirchhoff's voltage law is based on the conservation of:",
+          "options": ["charge", "momentum", "flux", "energy"],
+          "correct": "D"
+        },
+        {
+          "question": "The node-voltage method analyses a circuit by applying:",
+          "options": ["KCL at each node", "KVL to each mesh", "Ohm's law only", "superposition only"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Series and Parallel Circuits",
+      "topic": "Series and Parallel Circuits",
+      "questions": [
+        {
+          "question": "In a series circuit, the current through each component is:",
+          "options": ["different", "the same", "zero", "infinite"],
+          "correct": "B"
+        },
+        {
+          "question": "In a parallel circuit, the voltage across each branch is:",
+          "options": ["different", "zero", "infinite", "the same"],
+          "correct": "D"
+        },
+        {
+          "question": "The equivalent resistance of two equal resistors R connected in parallel is:",
+          "options": ["R / 2", "R", "2R", "R^2"],
+          "correct": "A"
+        },
+        {
+          "question": "In a series circuit, the total resistance is:",
+          "options": ["the reciprocal of the sum of the resistances", "less than the smallest resistance", "the sum of the individual resistances", "always zero"],
+          "correct": "C"
+        },
+        {
+          "question": "The voltage-division rule is used to find the voltage across:",
+          "options": ["a resistor in a parallel branch", "the source only", "the ground point", "a resistor in a series branch"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "AC Fundamentals and Phasors",
+      "topic": "AC Fundamentals",
+      "questions": [
+        {
+          "question": "The rms value of a sinusoidal voltage with peak value Vm is:",
+          "options": ["Vm", "Vm / sqrt(2)", "Vm sqrt(2)", "2 Vm"],
+          "correct": "B"
+        },
+        {
+          "question": "A phasor represents a sinusoidal quantity by its:",
+          "options": ["magnitude and phase angle", "frequency only", "wavelength", "resistance"],
+          "correct": "A"
+        },
+        {
+          "question": "In a purely resistive AC circuit, the current and voltage are:",
+          "options": ["90 degrees out of phase", "180 degrees out of phase", "in phase", "45 degrees out of phase"],
+          "correct": "C"
+        },
+        {
+          "question": "The angular frequency omega and the frequency f are related by:",
+          "options": ["omega = f / (2 pi)", "omega = pi f", "omega = f", "omega = 2 pi f"],
+          "correct": "D"
+        },
+        {
+          "question": "The period T of a sinusoid with frequency f is:",
+          "options": ["f", "1 / f", "2 pi f", "f^2"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Single-Phase AC Circuits and Impedance",
+      "topic": "Single-Phase AC",
+      "questions": [
+        {
+          "question": "In a purely inductive AC circuit, the current:",
+          "options": ["leads the voltage by 90 degrees", "lags the voltage by 90 degrees", "is in phase with the voltage", "is 180 degrees out of phase"],
+          "correct": "B"
+        },
+        {
+          "question": "In a purely capacitive AC circuit, the current:",
+          "options": ["lags the voltage by 90 degrees", "is in phase with the voltage", "leads the voltage by 90 degrees", "is 180 degrees out of phase"],
+          "correct": "C"
+        },
+        {
+          "question": "The impedance of a series RLC circuit is:",
+          "options": ["R + X_L + X_C", "R (X_L - X_C)", "1 / R", "sqrt(R^2 + (X_L - X_C)^2)"],
+          "correct": "D"
+        },
+        {
+          "question": "The inductive reactance X_L of an inductor L at frequency f is:",
+          "options": ["2 pi f L", "1 / (2 pi f L)", "f L", "L / f"],
+          "correct": "A"
+        },
+        {
+          "question": "The capacitive reactance X_C of a capacitor C at frequency f is:",
+          "options": ["2 pi f C", "f C", "1 / (2 pi f C)", "C / f"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Three-Phase Systems",
+      "topic": "Three-Phase Systems",
+      "questions": [
+        {
+          "question": "In a balanced three-phase system, the phase voltages are separated in phase by:",
+          "options": ["90 degrees", "120 degrees", "180 degrees", "60 degrees"],
+          "correct": "B"
+        },
+        {
+          "question": "For a star (Y) connection, the line voltage V_L is related to the phase voltage V_ph by:",
+          "options": ["V_L = V_ph", "V_L = 3 V_ph", "V_L = sqrt(3) V_ph", "V_L = V_ph / sqrt(3)"],
+          "correct": "C"
+        },
+        {
+          "question": "For a delta connection, the line current I_L is related to the phase current I_ph by:",
+          "options": ["I_L = sqrt(3) I_ph", "I_L = I_ph", "I_L = I_ph / sqrt(3)", "I_L = 3 I_ph"],
+          "correct": "A"
+        },
+        {
+          "question": "In a balanced three-phase system, the sum of the three phase currents at any instant is:",
+          "options": ["maximum", "infinite", "equal to the line current", "zero"],
+          "correct": "D"
+        },
+        {
+          "question": "A three-phase system is preferred for power transmission mainly because it:",
+          "options": ["uses less conductor material for the same power and delivers constant power", "needs no neutral wire", "is cheaper to insulate", "operates on DC"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Transformers: Working and Efficiency",
+      "topic": "Transformers",
+      "questions": [
+        {
+          "question": "A transformer works on the principle of:",
+          "options": ["self-induction", "mutual induction", "electrostatics", "thermoelectricity"],
+          "correct": "B"
+        },
+        {
+          "question": "The turns ratio of a transformer equals the ratio of the:",
+          "options": ["primary to secondary voltage", "primary to secondary current", "primary to secondary power", "primary to secondary frequency"],
+          "correct": "A"
+        },
+        {
+          "question": "If the number of secondary turns is greater than the number of primary turns, the transformer is:",
+          "options": ["a step-down transformer", "an isolation transformer", "an autotransformer", "a step-up transformer"],
+          "correct": "D"
+        },
+        {
+          "question": "In an ideal transformer, the primary and secondary powers are:",
+          "options": ["unequal", "zero", "equal", "dependent on the core material"],
+          "correct": "C"
+        },
+        {
+          "question": "The core (iron) losses of a transformer consist of:",
+          "options": ["hysteresis and eddy-current losses", "copper losses only", "friction losses", "windage losses"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "DC Machines and Motors",
+      "topic": "DC Machines",
+      "questions": [
+        {
+          "question": "A DC motor converts:",
+          "options": ["mechanical energy into electrical energy", "electrical energy into mechanical energy", "AC into DC", "DC into AC"],
+          "correct": "B"
+        },
+        {
+          "question": "A DC generator converts:",
+          "options": ["mechanical energy into electrical energy", "electrical energy into mechanical energy", "heat into electricity", "DC into AC"],
+          "correct": "A"
+        },
+        {
+          "question": "The back emf of a DC motor is proportional to the:",
+          "options": ["armature current", "load current only", "speed of the motor", "supply voltage only"],
+          "correct": "C"
+        },
+        {
+          "question": "In a DC motor, the commutator is used to:",
+          "options": ["reverse the current in the armature coil so that torque stays unidirectional", "step down the voltage", "store charge", "rectify the AC mains"],
+          "correct": "A"
+        },
+        {
+          "question": "In a shunt DC motor, the field winding is connected:",
+          "options": ["in series with the armature", "in parallel with the armature", "across the mains only", "to ground only"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Electrical Safety and Earthing",
+      "topic": "Electrical Safety",
+      "questions": [
+        {
+          "question": "Earthing (grounding) of electrical equipment is done to:",
+          "options": ["increase the supply voltage", "provide a low-resistance path to earth for fault current", "store electrical energy", "reduce the supply frequency"],
+          "correct": "B"
+        },
+        {
+          "question": "The primary purpose of a fuse is to:",
+          "options": ["increase the current", "store charge", "step down the voltage", "melt and break the circuit when the current exceeds a safe value"],
+          "correct": "D"
+        },
+        {
+          "question": "Even a small current through the human body can be dangerous mainly because it can cause:",
+          "options": ["muscle contraction and ventricular fibrillation", "improved blood circulation", "a higher supply voltage", "a higher frequency"],
+          "correct": "A"
+        },
+        {
+          "question": "A residual current device (RCD or ELCB) protects mainly against:",
+          "options": ["overvoltage only", "high frequency", "earth-leakage current (electric shock)", "poor power factor"],
+          "correct": "C"
+        },
+        {
+          "question": "The standard colour of the earth (protective) conductor in wiring is:",
+          "options": ["green or green-yellow", "red", "black", "blue"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Measuring Instruments and Units",
+      "topic": "Measuring Instruments",
+      "questions": [
+        {
+          "question": "A voltmeter is connected:",
+          "options": ["in series with the circuit", "in parallel across the component", "either way", "only to ground"],
+          "correct": "B"
+        },
+        {
+          "question": "An ammeter is connected:",
+          "options": ["in series with the circuit", "in parallel across the component", "either way", "only to the supply"],
+          "correct": "A"
+        },
+        {
+          "question": "An ideal voltmeter has:",
+          "options": ["zero resistance", "finite low resistance", "negative resistance", "infinite resistance"],
+          "correct": "D"
+        },
+        {
+          "question": "The unit of electrical power is the:",
+          "options": ["joule", "watt", "coulomb", "farad"],
+          "correct": "B"
+        },
+        {
+          "question": "A multimeter is used to measure:",
+          "options": ["only voltage", "only current", "voltage, current and resistance", "only resistance"],
+          "correct": "C"
+        }
+      ]
+    }
+  ]
+}

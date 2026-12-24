@@ -1,0 +1,316 @@
+{
+  "subject": "AI",
+  "semester": 6,
+  "quizzes": [
+    {
+      "title": "Intelligent Agents",
+      "topic": "Intelligent Agents",
+      "questions": [
+        {
+          "question": "An intelligent agent perceives its environment through sensors and acts on it through:",
+          "options": ["a database", "a network", "actuators", "a compiler"],
+          "correct": "C"
+        },
+        {
+          "question": "The function that maps a sequence of percepts to an action is called the agent's:",
+          "options": ["reward", "agent function", "goal", "state"],
+          "correct": "B"
+        },
+        {
+          "question": "A rational agent is one that selects the action expected to:",
+          "options": ["use the least memory", "finish fastest", "avoid all sensors", "maximize its performance measure"],
+          "correct": "D"
+        },
+        {
+          "question": "A simple reflex agent selects its action based on:",
+          "options": ["the current percept only", "the full history of percepts only", "future percepts", "random guessing"],
+          "correct": "A"
+        },
+        {
+          "question": "An agent that keeps internal state to track aspects of the world it cannot currently perceive is called:",
+          "options": ["a reflex agent", "a model-based agent", "a stateless agent", "a passive agent"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Uninformed Search",
+      "topic": "Uninformed Search",
+      "questions": [
+        {
+          "question": "Breadth-first search explores nodes:",
+          "options": ["by depth after exhausting a branch", "using heuristics", "in random order", "level by level from the root"],
+          "correct": "D"
+        },
+        {
+          "question": "Breadth-first search is complete and optimal when:",
+          "options": ["step costs are equal and positive", "the search tree is infinite", "step costs vary widely", "there are cycles with no cost"],
+          "correct": "A"
+        },
+        {
+          "question": "The main drawback of breadth-first search is its:",
+          "options": ["inability to find a solution", "need for heuristics", "high memory consumption", "requirement of a stack only"],
+          "correct": "C"
+        },
+        {
+          "question": "Depth-first search uses which data structure to store the frontier?",
+          "options": ["a queue", "a priority queue", "a hash table", "a stack"],
+          "correct": "B"
+        },
+        {
+          "question": "Depth-first search is:",
+          "options": ["always optimal", "always breadth-limited", "not guaranteed to be complete on infinite trees", "memory exponential in depth"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Heuristic and Informed Search",
+      "topic": "Heuristic and Informed Search",
+      "questions": [
+        {
+          "question": "A heuristic function h(n) estimates:",
+          "options": ["the cost from node n to the goal", "the cost from start to n", "the number of nodes explored", "the branching factor"],
+          "correct": "A"
+        },
+        {
+          "question": "Greedy best-first search expands the node with the:",
+          "options": ["lowest path cost from the start", "highest depth", "smallest heuristic value", "largest heuristic value"],
+          "correct": "C"
+        },
+        {
+          "question": "A* search selects nodes for expansion based on:",
+          "options": ["h(n) alone", "f(n) = g(n) + h(n)", "g(n) alone", "random choice"],
+          "correct": "B"
+        },
+        {
+          "question": "A* is guaranteed to find an optimal solution if the heuristic is:",
+          "options": ["negative", "constant", "random", "admissible"],
+          "correct": "D"
+        },
+        {
+          "question": "A heuristic is admissible if it:",
+          "options": ["never overestimates the true cost to the goal", "always overestimates the cost", "is always zero", "equals the depth"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Game Playing and Adversarial Search",
+      "topic": "Game Playing and Adversarial Search",
+      "questions": [
+        {
+          "question": "In the minimax algorithm, MAX nodes aim to:",
+          "options": ["minimize the score", "maximize the score", "keep the score zero", "randomize the score"],
+          "correct": "B"
+        },
+        {
+          "question": "MIN nodes in minimax try to:",
+          "options": ["maximize the score", "ignore the score", "copy MAX's choice", "minimize the score"],
+          "correct": "D"
+        },
+        {
+          "question": "Alpha-beta pruning is used to:",
+          "options": ["skip branches that cannot affect the result", "increase the branching factor", "remove the game tree", "change the game rules"],
+          "correct": "A"
+        },
+        {
+          "question": "Alpha-beta pruning returns:",
+          "options": ["a different value than minimax", "a random value", "the same value as minimax", "no value at all"],
+          "correct": "C"
+        },
+        {
+          "question": "A game with perfect information, such as chess, is typically modeled using:",
+          "options": ["the A* algorithm", "gradient descent", "k-means", "minimax search over a game tree"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Constraint Satisfaction Problems",
+      "topic": "Constraint Satisfaction Problems",
+      "questions": [
+        {
+          "question": "A constraint satisfaction problem is defined by variables, domains and:",
+          "options": ["a single start state", "a reward function", "a set of constraints", "a heuristic"],
+          "correct": "C"
+        },
+        {
+          "question": "A solution to a constraint satisfaction problem assigns:",
+          "options": ["a value to every variable satisfying all constraints", "values to some variables only", "no values at all", "the largest domain size"],
+          "correct": "A"
+        },
+        {
+          "question": "Backtracking search for a CSP works by:",
+          "options": ["random guessing", "sorting variables", "compiling to machine code", "assigning variables one at a time and undoing inconsistent assignments"],
+          "correct": "D"
+        },
+        {
+          "question": "Forward checking in a CSP:",
+          "options": ["ignores constraints", "removes from domains values inconsistent with current assignments", "adds random values", "finishes the search immediately"],
+          "correct": "B"
+        },
+        {
+          "question": "The map-coloring problem is a classic example of:",
+          "options": ["a search with rewards", "a neural network", "a constraint satisfaction problem", "a regression task"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Knowledge Representation and Logic",
+      "topic": "Knowledge Representation and Logic",
+      "questions": [
+        {
+          "question": "Propositional logic deals with:",
+          "options": ["quantifiers over objects", "probability distributions", "continuous variables", "sentences that are true or false"],
+          "correct": "D"
+        },
+        {
+          "question": "The connectives AND and OR correspond respectively to:",
+          "options": ["negation and implication", "conjunction and disjunction", "equality and inequality", "sum and product"],
+          "correct": "B"
+        },
+        {
+          "question": "A knowledge base is a set of:",
+          "options": ["sentences in a formal language", "probabilities only", "images", "weights"],
+          "correct": "A"
+        },
+        {
+          "question": "The sentence P implies Q is false only when:",
+          "options": ["P and Q are both true", "P is false and Q is true", "P is true and Q is false", "both are false"],
+          "correct": "C"
+        },
+        {
+          "question": "Inference in logic is the process of:",
+          "options": ["deriving new sentences from a knowledge base", "storing raw data", "compressing files", "training a model"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Inference in First-Order Logic",
+      "topic": "Inference in First-Order Logic",
+      "questions": [
+        {
+          "question": "First-order logic extends propositional logic with:",
+          "options": ["only probabilities", "objects, relations and quantifiers", "continuous functions only", "no variables"],
+          "correct": "B"
+        },
+        {
+          "question": "The universal quantifier (for all) means a statement holds:",
+          "options": ["for exactly one object", "for no objects", "for all objects in the domain", "only for constants"],
+          "correct": "C"
+        },
+        {
+          "question": "The existential quantifier (there exists) means a statement holds:",
+          "options": ["for all objects", "for no objects", "only for functions", "for at least one object"],
+          "correct": "D"
+        },
+        {
+          "question": "Unification in first-order logic is used to:",
+          "options": ["find substitutions that make expressions identical", "delete variables", "sort clauses", "assign probabilities"],
+          "correct": "A"
+        },
+        {
+          "question": "A sentence in first-order logic is called ground if it:",
+          "options": ["contains variables only", "uses probabilities", "has quantifiers only", "contains no variables"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Automated Planning",
+      "topic": "Automated Planning",
+      "questions": [
+        {
+          "question": "A planning problem is typically described by an initial state, a goal and:",
+          "options": ["a set of actions with preconditions and effects", "a reward only", "a data set", "a probability table"],
+          "correct": "A"
+        },
+        {
+          "question": "In classical planning, actions are described by:",
+          "options": ["random outcomes", "continuous gradients", "hidden states only", "preconditions and effects"],
+          "correct": "D"
+        },
+        {
+          "question": "The STRIPS representation describes actions using:",
+          "options": ["images", "add and delete lists for the world state", "neural weights", "probability tables"],
+          "correct": "B"
+        },
+        {
+          "question": "A plan is a sequence of actions that:",
+          "options": ["never changes the state", "loops forever", "transforms the initial state into one satisfying the goal", "ignores preconditions"],
+          "correct": "C"
+        },
+        {
+          "question": "Forward state-space planning searches:",
+          "options": ["from the goal backwards", "from the initial state toward the goal", "over probabilities only", "over a fixed data set"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Reasoning Under Uncertainty and Bayesian Networks",
+      "topic": "Reasoning Under Uncertainty and Bayesian Networks",
+      "questions": [
+        {
+          "question": "Probability is used in AI mainly to:",
+          "options": ["replace logic entirely", "store data", "handle uncertainty in knowledge and outcomes", "sort lists"],
+          "correct": "C"
+        },
+        {
+          "question": "A Bayesian network represents:",
+          "options": ["an unweighted graph only", "conditional dependencies among random variables", "a sorted array", "a logic proof"],
+          "correct": "B"
+        },
+        {
+          "question": "In a Bayesian network, the structure is a:",
+          "options": ["directed acyclic graph", "cyclic undirected graph", "sorted list", "binary tree of numbers"],
+          "correct": "A"
+        },
+        {
+          "question": "Bayes' theorem relates a conditional probability to its:",
+          "options": ["transpose", "inverse square", "average only", "reverse conditional together with the priors"],
+          "correct": "D"
+        },
+        {
+          "question": "For exact inference on large Bayesian networks, the computational cost generally:",
+          "options": ["decreases with size", "stays constant", "grows quickly with network size", "is always zero"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Markov Decision Processes",
+      "topic": "Markov Decision Processes",
+      "questions": [
+        {
+          "question": "A Markov decision process includes states, actions, a transition model, a reward function and:",
+          "options": ["no discount", "a single fixed action", "a neural network", "a discount factor"],
+          "correct": "D"
+        },
+        {
+          "question": "The Markov property states that the next state depends on:",
+          "options": ["the entire history", "the first state only", "the current state and action", "random noise only"],
+          "correct": "C"
+        },
+        {
+          "question": "A policy in an MDP maps:",
+          "options": ["rewards to states", "states to actions", "actions to rewards", "states to probabilities"],
+          "correct": "B"
+        },
+        {
+          "question": "The value of a state under a policy is:",
+          "options": ["the expected return of following the policy from that state", "the number of states", "the immediate reward only", "the discount factor"],
+          "correct": "A"
+        },
+        {
+          "question": "The Bellman equation expresses a state's value in terms of:",
+          "options": ["only the next state count", "the goal distance", "the number of actions", "its immediate reward and the values of successor states"],
+          "correct": "D"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "subject": "SE",
+  "semester": 5,
+  "quizzes": [
+    {
+      "title": "Software Development Life Cycle Models",
+      "topic": "Software Development Life Cycle Models",
+      "questions": [
+        {
+          "question": "The Waterfall model is best characterized as:",
+          "options": ["An iterative model with short repeated cycles", "A sequential model where each phase is completed before the next begins", "A model with no documentation at all", "A model driven only by automated tests"],
+          "correct": "B"
+        },
+        {
+          "question": "Which lifecycle model emphasizes building a quick, throwaway version to clarify requirements?",
+          "options": ["Incremental", "Spiral", "V-model", "Prototyping"],
+          "correct": "D"
+        },
+        {
+          "question": "In the Spiral model, development proceeds through:",
+          "options": ["Repeated cycles of risk analysis, engineering, and evaluation", "A single linear pass", "Only testing phases", "Random iterations without planning"],
+          "correct": "A"
+        },
+        {
+          "question": "The V-model is notable for:",
+          "options": ["Eliminating testing", "Removing all documentation", "Pairing each development phase with a corresponding test level", "Using only prototypes"],
+          "correct": "C"
+        },
+        {
+          "question": "An incremental model delivers software by:",
+          "options": ["Waiting until all features are complete", "Releasing the product in functional increments", "Skipping requirements", "Using no version control"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Agile Methodologies",
+      "topic": "Agile Methodologies",
+      "questions": [
+        {
+          "question": "In Scrum, the role responsible for maximizing product value and managing the product backlog is the:",
+          "options": ["Scrum Master", "Team lead", "Product Owner", "Stakeholder"],
+          "correct": "C"
+        },
+        {
+          "question": "A sprint in Scrum is typically:",
+          "options": ["A fixed-length iteration producing a potentially shippable increment", "A one-time planning meeting", "A permanent project phase", "A random continuous period"],
+          "correct": "A"
+        },
+        {
+          "question": "The Agile Manifesto values:",
+          "options": ["Processes and tools over individuals", "Comprehensive documentation over working software", "Contract negotiation over collaboration", "Working software over comprehensive documentation"],
+          "correct": "D"
+        },
+        {
+          "question": "Extreme Programming (XP) emphasizes:",
+          "options": ["Big design up front", "Practices such as pair programming, test-driven development, and frequent releases", "No customer involvement", "Yearly releases only"],
+          "correct": "B"
+        },
+        {
+          "question": "The daily stand-up meeting in Scrum is intended to:",
+          "options": ["Assign blame for delays", "Replace all documentation", "Last several hours", "Briefly synchronize the team and surface impediments"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Requirements Engineering",
+      "topic": "Requirements Engineering",
+      "questions": [
+        {
+          "question": "Requirements engineering is concerned with:",
+          "options": ["Eliciting, analyzing, documenting, and validating stakeholder needs", "Writing final source code", "Running unit tests", "Deploying to production"],
+          "correct": "A"
+        },
+        {
+          "question": "Functional requirements describe:",
+          "options": ["Constraints on the system's implementation", "Non-functional qualities only", "What the system should do, that is, its behaviors", "The size of the team"],
+          "correct": "C"
+        },
+        {
+          "question": "Non-functional requirements typically address:",
+          "options": ["System behaviors", "Quality attributes such as performance, security, and usability", "Only user interface colors", "Compiler choices"],
+          "correct": "B"
+        },
+        {
+          "question": "Requirements validation is important because it:",
+          "options": ["Generates code directly from models", "Replaces all testing", "Assigns developers to tasks", "Confirms that documented requirements reflect what stakeholders actually need"],
+          "correct": "D"
+        },
+        {
+          "question": "A common requirement elicitation technique is:",
+          "options": ["Structured interviews with stakeholders", "Random code deletion", "Ignoring user feedback", "Writing tests before requirements"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "UML Modeling",
+      "topic": "UML Modeling",
+      "questions": [
+        {
+          "question": "A UML use case diagram is primarily used to:",
+          "options": ["Show class hierarchies", "Model database schemas", "Show the sequence of messages over time", "Show the interactions between actors and the system's functionalities"],
+          "correct": "D"
+        },
+        {
+          "question": "A UML class diagram typically shows:",
+          "options": ["Only runtime object allocations", "Classes, their attributes, operations, and relationships", "Network topology", "Deployment servers"],
+          "correct": "B"
+        },
+        {
+          "question": "A UML sequence diagram emphasizes:",
+          "options": ["The time-ordered exchange of messages between objects", "Class inheritance only", "Data normalization", "Static file layout"],
+          "correct": "A"
+        },
+        {
+          "question": "In UML class diagrams, an association representing a whole-part relationship with strong ownership is called:",
+          "options": ["Generalization", "Dependency", "Composition", "Realization"],
+          "correct": "C"
+        },
+        {
+          "question": "A UML activity diagram is most similar in purpose to:",
+          "options": ["A class hierarchy chart", "A flowchart that models the flow of control or work", "A database schema", "A list of object lifetimes"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Software Architecture and Design Patterns",
+      "topic": "Software Architecture and Design Patterns",
+      "questions": [
+        {
+          "question": "A software architectural pattern describes:",
+          "options": ["A single line of code", "A testing strategy", "A reusable high-level structure for organizing a system", "A database index"],
+          "correct": "C"
+        },
+        {
+          "question": "The Model-View-Controller pattern separates:",
+          "options": ["Testing from deployment", "Classes from interfaces", "Networks from storage", "Data and logic (Model), presentation (View), and input handling (Controller)"],
+          "correct": "D"
+        },
+        {
+          "question": "A design pattern is best described as:",
+          "options": ["A finished, executable program", "A general reusable solution to a commonly occurring design problem", "A programming-language feature", "A hardware specification"],
+          "correct": "B"
+        },
+        {
+          "question": "The Singleton pattern ensures that a class:",
+          "options": ["Has only one instance with a global point of access", "Cannot be instantiated", "Has no methods", "Always inherits from another class"],
+          "correct": "A"
+        },
+        {
+          "question": "The Observer pattern defines:",
+          "options": ["A fixed number of objects", "Only synchronous calls", "A one-to-many dependency so that when one object changes state, its dependents are notified", "A database transaction"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Modularity, Coupling and Cohesion",
+      "topic": "Modularity, Coupling and Cohesion",
+      "questions": [
+        {
+          "question": "Cohesion in software design refers to:",
+          "options": ["How strongly related and focused the responsibilities within a module are", "How many modules exist", "The number of lines of code", "The speed of execution"],
+          "correct": "A"
+        },
+        {
+          "question": "Coupling refers to:",
+          "options": ["The internal focus of a single module", "The degree of interdependence between modules", "The number of developers", "The size of the database"],
+          "correct": "B"
+        },
+        {
+          "question": "Good software design generally aims for:",
+          "options": ["High coupling and low cohesion", "High coupling and high cohesion", "Low coupling and high cohesion", "Low coupling and low cohesion"],
+          "correct": "C"
+        },
+        {
+          "question": "Which type of cohesion is considered the best?",
+          "options": ["Coincidental", "Logical", "Temporal", "Functional"],
+          "correct": "D"
+        },
+        {
+          "question": "Information hiding in modular design means:",
+          "options": ["A module's internal details are hidden behind a well-defined interface", "Hiding source code from developers", "Encrypting all data", "Removing all interfaces"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Software Testing Fundamentals",
+      "topic": "Software Testing Fundamentals",
+      "questions": [
+        {
+          "question": "Unit testing verifies:",
+          "options": ["The entire system end-to-end", "Individual components or functions in isolation", "Only user acceptance", "Network performance"],
+          "correct": "B"
+        },
+        {
+          "question": "Integration testing focuses on:",
+          "options": ["A single function", "User documentation", "Interactions between combined modules", "Compiler warnings"],
+          "correct": "C"
+        },
+        {
+          "question": "Regression testing is performed to:",
+          "options": ["Confirm that recent changes have not broken existing functionality", "Test only new features", "Measure code coverage", "Replace unit testing"],
+          "correct": "A"
+        },
+        {
+          "question": "Black-box testing designs tests based on:",
+          "options": ["The internal structure of the code", "Cyclomatic complexity", "Statement coverage", "Specified behavior and inputs/outputs without knowledge of internal code"],
+          "correct": "D"
+        },
+        {
+          "question": "White-box testing:",
+          "options": ["Ignores the code structure", "Tests only the user interface", "Uses knowledge of the internal code structure to design tests", "Cannot be automated"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Test Case Design and Coverage",
+      "topic": "Test Case Design and Coverage",
+      "questions": [
+        {
+          "question": "Equivalence partitioning groups inputs into:",
+          "options": ["Random samples", "Alphabetical order", "Fixed-size chunks", "Classes expected to be handled the same way, testing one representative from each"],
+          "correct": "D"
+        },
+        {
+          "question": "Boundary value analysis focuses testing on:",
+          "options": ["Values at the edges of input ranges", "Only the middle values", "Only invalid inputs", "Purely random values"],
+          "correct": "A"
+        },
+        {
+          "question": "Statement coverage measures:",
+          "options": ["The number of test cases", "The number of defects found", "The percentage of statements executed by the tests", "The time taken to test"],
+          "correct": "C"
+        },
+        {
+          "question": "Branch (decision) coverage requires that:",
+          "options": ["Every line is executed once", "Each decision outcome is exercised at least once", "Only the true branch is tested", "No loops are tested"],
+          "correct": "B"
+        },
+        {
+          "question": "A test case should typically include:",
+          "options": ["Only the expected result", "Only the input", "Only the code under test", "Inputs, preconditions, and the expected result"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Software Quality and Metrics",
+      "topic": "Software Quality and Metrics",
+      "questions": [
+        {
+          "question": "A software metric is:",
+          "options": ["A programming language", "A testing tool", "A quantitative measure of some attribute of the software or process", "A design pattern"],
+          "correct": "C"
+        },
+        {
+          "question": "Cyclomatic complexity measures:",
+          "options": ["The number of functions", "The number of linearly independent paths through a program", "The execution time", "The number of variables"],
+          "correct": "B"
+        },
+        {
+          "question": "Which of the following is an example of a product quality attribute?",
+          "options": ["Number of sprints", "Team size", "Meeting frequency", "Reliability"],
+          "correct": "D"
+        },
+        {
+          "question": "Lines of code is often criticized as a metric because:",
+          "options": ["More lines do not necessarily mean better or more productive work", "It is hard to count", "It applies only to databases", "It measures testing only"],
+          "correct": "A"
+        },
+        {
+          "question": "Defect density is typically calculated as:",
+          "options": ["Total defects multiplied by total lines", "Defects per unit size, such as per thousand lines of code", "Number of testers per module", "Hours spent debugging"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Software Maintenance and Evolution",
+      "topic": "Software Maintenance and Evolution",
+      "questions": [
+        {
+          "question": "Software maintenance includes:",
+          "options": ["Modifying software after delivery to fix faults, adapt to changes, or improve it", "Only writing new software", "Only hardware repair", "Only documentation"],
+          "correct": "A"
+        },
+        {
+          "question": "Perfective maintenance refers to changes made to:",
+          "options": ["Fix reported bugs only", "Adapt to a new platform", "Prevent future errors", "Improve performance or maintainability without fixing a fault"],
+          "correct": "D"
+        },
+        {
+          "question": "Corrective maintenance is performed to:",
+          "options": ["Add new features", "Fix discovered defects in the software", "Improve code style", "Migrate to new hardware"],
+          "correct": "B"
+        },
+        {
+          "question": "Adaptive maintenance addresses changes in:",
+          "options": ["Test cases only", "Team structure", "The environment, such as new operating systems or hardware", "The programming style guide"],
+          "correct": "C"
+        },
+        {
+          "question": "Software evolution refers to:",
+          "options": ["The ongoing change and growth of software over its lifetime", "The first release only", "Writing initial requirements", "Hardware upgrades"],
+          "correct": "A"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "subject": "CN",
+  "semester": 5,
+  "quizzes": [
+    {
+      "title": "OSI and TCP/IP Reference Models",
+      "topic": "OSI and TCP/IP Reference Models",
+      "questions": [
+        {
+          "question": "How many layers are defined in the OSI reference model?",
+          "options": ["Seven", "Five", "Four", "Six"],
+          "correct": "A"
+        },
+        {
+          "question": "Which layer of the OSI model provides end-to-end reliable delivery of data between hosts?",
+          "options": ["Network layer", "Data link layer", "Transport layer", "Session layer"],
+          "correct": "C"
+        },
+        {
+          "question": "In the TCP/IP model, the application layer corresponds most closely to which OSI layers?",
+          "options": ["Transport and network", "Session, presentation and application", "Network and data link", "Physical and data link"],
+          "correct": "B"
+        },
+        {
+          "question": "Which OSI layer adds a header that includes the source and destination port numbers?",
+          "options": ["Physical", "Data link", "Network", "Transport"],
+          "correct": "D"
+        },
+        {
+          "question": "The network layer in the OSI model is primarily concerned with:",
+          "options": ["Bit transmission over the medium", "Logical addressing and routing of packets between networks", "Reliable process-to-process delivery", "Data formatting and encryption"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Data Link Layer and Framing",
+      "topic": "Data Link Layer and Framing",
+      "questions": [
+        {
+          "question": "The data link layer is responsible for transferring data between:",
+          "options": ["Two application processes", "Two networks", "A source and every host on the internet", "Two directly connected nodes on the same link"],
+          "correct": "D"
+        },
+        {
+          "question": "Which technique marks frame boundaries by inserting an escape character before any flag-like byte in the payload?",
+          "options": ["Byte stuffing", "Bit stuffing", "Checksum", "Piggybacking"],
+          "correct": "A"
+        },
+        {
+          "question": "A cyclic redundancy check (CRC) is primarily used to:",
+          "options": ["Encrypt the frame payload", "Compress frame headers", "Detect transmission errors in a frame", "Assign logical addresses"],
+          "correct": "C"
+        },
+        {
+          "question": "In HDLC-style framing, bit stuffing inserts a zero after how many consecutive 1 bits in the payload to avoid confusion with the flag?",
+          "options": ["Four", "Five", "Six", "Seven"],
+          "correct": "B"
+        },
+        {
+          "question": "Flow control at the data link layer exists to:",
+          "options": ["Prevent a fast sender from overwhelming a slow receiver", "Encrypt data in transit", "Assign IP addresses", "Route packets across networks"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "MAC Protocols and Ethernet",
+      "topic": "MAC Protocols and Ethernet",
+      "questions": [
+        {
+          "question": "CSMA/CD handles collisions by:",
+          "options": ["Blocking all transmissions permanently", "Assigning fixed time slots to every station", "Having stations detect a collision, abort, and retry after a random backoff", "Encrypting frames before sending"],
+          "correct": "C"
+        },
+        {
+          "question": "In Ethernet, a MAC address is how many bits long?",
+          "options": ["16", "32", "64", "48"],
+          "correct": "D"
+        },
+        {
+          "question": "The purpose of a random backoff in CSMA/CD is to:",
+          "options": ["Reduce the chance that the same stations collide repeatedly", "Guarantee zero collisions", "Increase frame size", "Assign IP addresses"],
+          "correct": "A"
+        },
+        {
+          "question": "In a modern switched Ethernet link running in full-duplex mode, contention is avoided because:",
+          "options": ["CSMA/CD is always active", "The link is point-to-point and transmit and receive paths are separate", "Token passing is used", "Slotted ALOHA is used"],
+          "correct": "B"
+        },
+        {
+          "question": "Ethernet enforces a minimum frame size primarily so that:",
+          "options": ["Frames are always encrypted", "The MAC address always fits in the header", "A transmitting station still sends long enough to detect a collision", "The CRC field is always valid"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "IP Addressing and Subnetting",
+      "topic": "IP Addressing and Subnetting",
+      "questions": [
+        {
+          "question": "How many bits are in an IPv4 address?",
+          "options": ["16", "32", "64", "128"],
+          "correct": "B"
+        },
+        {
+          "question": "In classful IPv4 addressing, an address whose first octet is 200 belongs to which class?",
+          "options": ["Class C", "Class A", "Class B", "Class D"],
+          "correct": "A"
+        },
+        {
+          "question": "A subnet mask of 255.255.255.0 corresponds to a prefix length of:",
+          "options": ["/16", "/20", "/22", "/24"],
+          "correct": "D"
+        },
+        {
+          "question": "Which address is the network address for the subnet 192.168.10.0/24?",
+          "options": ["192.168.10.255", "192.168.10.1", "192.168.10.0", "192.168.11.0"],
+          "correct": "C"
+        },
+        {
+          "question": "Given a /26 network, how many usable host addresses are available per subnet?",
+          "options": ["64", "30", "32", "62"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Routing Algorithms",
+      "topic": "Routing Algorithms",
+      "questions": [
+        {
+          "question": "A distance-vector routing protocol works by having each router:",
+          "options": ["Share its routing table with its directly connected neighbors", "Flood the entire topology to every router", "Compute the shortest path using a global link-state database", "Assign MAC addresses to interfaces"],
+          "correct": "A"
+        },
+        {
+          "question": "Link-state routing algorithms such as OSPF build their routing tables using:",
+          "options": ["Only hop counts advertised by neighbors", "A complete map of the network constructed from flooded link-state advertisements", "A random walk", "Broadcast storms"],
+          "correct": "B"
+        },
+        {
+          "question": "The count-to-infinity problem in distance-vector routing is caused by:",
+          "options": ["Too many routers", "Incorrect subnet masks", "Encryption failure", "Routers exchanging stale information about unreachable networks"],
+          "correct": "D"
+        },
+        {
+          "question": "Split horizon is a technique used to:",
+          "options": ["Prevent a router from advertising a route back to the neighbor from which it learned it", "Increase the hop count metric", "Encrypt routing updates", "Assign link-local addresses"],
+          "correct": "A"
+        },
+        {
+          "question": "RIP uses which metric to compare routes?",
+          "options": ["Bandwidth", "Delay", "Hop count", "Load"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "IPv4 versus IPv6 and Network-Layer Protocols",
+      "topic": "IPv4 versus IPv6 and Network-Layer Protocols",
+      "questions": [
+        {
+          "question": "In IPv4, the Time-to-Live (TTL) field is used to:",
+          "options": ["Measure delay in milliseconds", "Encrypt the packet", "Assign port numbers", "Limit the number of hops a packet can make before being discarded"],
+          "correct": "D"
+        },
+        {
+          "question": "An IPv6 address is how many bits long?",
+          "options": ["32", "48", "128", "64"],
+          "correct": "C"
+        },
+        {
+          "question": "Which protocol maps an IPv4 address to a link-layer (MAC) address on a local network?",
+          "options": ["ICMP", "ARP", "DNS", "DHCP"],
+          "correct": "B"
+        },
+        {
+          "question": "ICMP is used primarily to:",
+          "options": ["Report errors and diagnostic information about IP packet delivery", "Encrypt application data", "Assign MAC addresses", "Fragment TCP segments"],
+          "correct": "A"
+        },
+        {
+          "question": "Compared with IPv4, IPv6 was designed to:",
+          "options": ["Reduce the address space", "Provide a vastly larger address space and a simplified header", "Abandon routing between networks", "Remove all address configuration"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Transport Layer: UDP",
+      "topic": "Transport Layer: UDP",
+      "questions": [
+        {
+          "question": "UDP is best described as a:",
+          "options": ["Connection-oriented, reliable protocol", "Reliable byte-stream protocol", "Connectionless, best-effort datagram protocol", "Routing protocol"],
+          "correct": "C"
+        },
+        {
+          "question": "Which field is present in the UDP header?",
+          "options": ["Length", "Sequence number", "Window size", "Acknowledgement number"],
+          "correct": "A"
+        },
+        {
+          "question": "UDP is commonly preferred over TCP for applications that:",
+          "options": ["Require guaranteed delivery of every byte", "Need low overhead and can tolerate occasional loss, such as real-time streaming", "Must preserve strict byte order", "Require congestion control"],
+          "correct": "B"
+        },
+        {
+          "question": "The maximum size of a UDP datagram is limited by:",
+          "options": ["The MAC address length", "The TTL field", "The port number range", "The 16-bit length field in its header"],
+          "correct": "D"
+        },
+        {
+          "question": "UDP does not provide:",
+          "options": ["Port-based multiplexing", "A checksum field", "Congestion control and ordered reliable delivery", "A length field"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "TCP and Flow Control",
+      "topic": "TCP and Flow Control",
+      "questions": [
+        {
+          "question": "TCP is a connection-oriented protocol that provides:",
+          "options": ["Best-effort datagram delivery", "Reliable, ordered, byte-stream delivery", "Broadcast delivery", "Address resolution"],
+          "correct": "B"
+        },
+        {
+          "question": "The three-way handshake in TCP is used to:",
+          "options": ["Assign MAC addresses", "Compress data", "Encrypt the connection", "Establish a connection and synchronize initial sequence numbers"],
+          "correct": "D"
+        },
+        {
+          "question": "TCP flow control is primarily achieved using:",
+          "options": ["A sliding window advertised by the receiver", "A fixed hop count", "The TTL field", "Random backoff"],
+          "correct": "A"
+        },
+        {
+          "question": "In TCP, an acknowledgement number indicates:",
+          "options": ["The total bytes sent so far", "The receiver's current window size", "The next sequence number the sender expects to receive", "The connection's port number"],
+          "correct": "C"
+        },
+        {
+          "question": "If a TCP sender does not receive an acknowledgement before a timeout, it will:",
+          "options": ["Retransmit the unacknowledged segment", "Close the connection permanently", "Send a reset", "Change its IP address"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "TCP Congestion Control",
+      "topic": "TCP Congestion Control",
+      "questions": [
+        {
+          "question": "TCP congestion control primarily regulates:",
+          "options": ["The MAC address used", "The size of the IP header", "The port numbers in use", "The rate at which the sender injects data into the network"],
+          "correct": "D"
+        },
+        {
+          "question": "In TCP slow start, the congestion window:",
+          "options": ["Decreases linearly every round trip", "Grows exponentially until a threshold is reached", "Stays constant", "Is always zero"],
+          "correct": "B"
+        },
+        {
+          "question": "TCP's congestion-avoidance phase increases the congestion window:",
+          "options": ["Exponentially each round trip", "By doubling every packet", "Roughly linearly, by one segment per round trip", "By a random amount each time"],
+          "correct": "C"
+        },
+        {
+          "question": "When a TCP sender detects a timeout, it typically:",
+          "options": ["Reduces the congestion window to a small value and restarts slow start", "Increases the window sharply", "Ignores the timeout", "Stops using acknowledgements"],
+          "correct": "A"
+        },
+        {
+          "question": "Fast retransmit is triggered when the sender receives:",
+          "options": ["A single duplicate acknowledgement", "A window of zero", "A FIN segment", "Three duplicate acknowledgements"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Application Layer: DNS and HTTP",
+      "topic": "Application Layer: DNS and HTTP",
+      "questions": [
+        {
+          "question": "DNS is primarily used to:",
+          "options": ["Translate human-readable domain names into IP addresses", "Encrypt web traffic", "Assign MAC addresses", "Route packets between autonomous systems"],
+          "correct": "A"
+        },
+        {
+          "question": "Which DNS record type maps a hostname to an IPv4 address?",
+          "options": ["MX", "CNAME", "A", "TXT"],
+          "correct": "C"
+        },
+        {
+          "question": "HTTP is best described as a:",
+          "options": ["Connection-oriented transport protocol", "Stateless network-layer protocol", "Stateful routing protocol", "Request-response application-layer protocol"],
+          "correct": "D"
+        },
+        {
+          "question": "The HTTP status code 404 means:",
+          "options": ["Successful request", "The requested resource was not found", "The server failed internally", "The request was redirected"],
+          "correct": "B"
+        },
+        {
+          "question": "HTTP is often called stateless because:",
+          "options": ["It never uses TCP", "It encrypts every request", "Each request is handled independently without the server automatically remembering previous requests", "It cannot carry headers"],
+          "correct": "C"
+        }
+      ]
+    }
+  ]
+}

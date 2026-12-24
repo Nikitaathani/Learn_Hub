@@ -1,0 +1,316 @@
+{
+  "subject": "INFOSEC",
+  "semester": 6,
+  "quizzes": [
+    {
+      "title": "The CIA Triad and Security Goals",
+      "topic": "Security Goals",
+      "questions": [
+        {
+          "question": "The CIA triad in information security stands for:",
+          "options": ["Control, Identity, Access", "Confidentiality, Integrity, Availability", "Cryptography, Integrity, Auditing", "Confidentiality, Identity, Authorization"],
+          "correct": "B"
+        },
+        {
+          "question": "Confidentiality ensures that information is:",
+          "options": ["always available", "never changed", "backed up daily", "accessible only to authorized parties"],
+          "correct": "D"
+        },
+        {
+          "question": "Integrity ensures that data is:",
+          "options": ["not modified in an unauthorized way", "always public", "deleted after use", "compressed before storage"],
+          "correct": "A"
+        },
+        {
+          "question": "Availability ensures that systems and data are:",
+          "options": ["encrypted at all times", "hidden from users", "accessible to authorized users when needed", "stored only offline"],
+          "correct": "C"
+        },
+        {
+          "question": "A denial-of-service attack primarily targets:",
+          "options": ["confidentiality", "availability", "integrity only", "non-repudiation"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Symmetric Cryptography",
+      "topic": "Symmetric Cryptography",
+      "questions": [
+        {
+          "question": "In symmetric cryptography, the same key is used to:",
+          "options": ["sign and verify only", "hash the message", "encrypt and decrypt", "generate certificates"],
+          "correct": "C"
+        },
+        {
+          "question": "A major challenge of symmetric cryptography is:",
+          "options": ["securely distributing the shared key", "the need for two separate keys", "very slow performance", "a lack of available algorithms"],
+          "correct": "A"
+        },
+        {
+          "question": "A block cipher encrypts data in:",
+          "options": ["single bits at a time", "fixed-size blocks", "randomly sized chunks", "characters only"],
+          "correct": "B"
+        },
+        {
+          "question": "A stream cipher encrypts data by combining it with:",
+          "options": ["a fixed block", "a hash value", "a public key", "a key stream"],
+          "correct": "D"
+        },
+        {
+          "question": "Compared with asymmetric cryptography, symmetric algorithms are generally:",
+          "options": ["faster for bulk data", "slower for bulk data", "unable to encrypt data", "always insecure"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Block Ciphers and Modes of Operation",
+      "topic": "Block Ciphers and Modes",
+      "questions": [
+        {
+          "question": "A mode of operation defines how a block cipher:",
+          "options": ["generates prime numbers", "signs messages", "hashes data", "processes data longer than one block"],
+          "correct": "D"
+        },
+        {
+          "question": "In ECB mode, identical plaintext blocks produce:",
+          "options": ["random outputs", "different ciphertext each time", "identical ciphertext blocks", "no output at all"],
+          "correct": "C"
+        },
+        {
+          "question": "CBC mode chains blocks by:",
+          "options": ["XORing each plaintext block with the previous ciphertext block", "hashing each block", "ignoring previous blocks", "sorting the blocks by value"],
+          "correct": "A"
+        },
+        {
+          "question": "The initialization vector (IV) in CBC should be:",
+          "options": ["the same for every message", "unpredictable and unique per message", "all zeros", "kept secret from everyone"],
+          "correct": "B"
+        },
+        {
+          "question": "A weakness of ECB mode is that it:",
+          "options": ["requires a key", "is very slow", "loses data", "can reveal patterns in the plaintext"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Asymmetric Cryptography",
+      "topic": "Asymmetric Cryptography",
+      "questions": [
+        {
+          "question": "Asymmetric cryptography uses:",
+          "options": ["a mathematically related public and private key pair", "one shared key", "no keys at all", "only passwords"],
+          "correct": "A"
+        },
+        {
+          "question": "A message encrypted with the recipient's public key can be decrypted by:",
+          "options": ["anyone", "the recipient's private key", "the sender's public key", "a hash function"],
+          "correct": "B"
+        },
+        {
+          "question": "A message signed with a sender's private key can be verified by:",
+          "options": ["the sender's password", "a shared secret", "anyone using the sender's public key", "the recipient's private key"],
+          "correct": "C"
+        },
+        {
+          "question": "A widely used asymmetric algorithm based on the difficulty of factoring large numbers is:",
+          "options": ["AES", "3DES", "SHA-256", "RSA"],
+          "correct": "D"
+        },
+        {
+          "question": "Compared with symmetric cryptography, asymmetric cryptography is typically:",
+          "options": ["faster", "simpler to use inline", "slower and used for small data or key exchange", "unable to provide confidentiality"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Cryptographic Hash Functions",
+      "topic": "Hash Functions",
+      "questions": [
+        {
+          "question": "A cryptographic hash function maps an arbitrary input to:",
+          "options": ["a longer output", "a fixed-length digest", "exactly the same input", "a random file"],
+          "correct": "B"
+        },
+        {
+          "question": "A key property of a secure hash function is:",
+          "options": ["reversibility", "determinism only", "collision resistance", "the use of secret keys"],
+          "correct": "C"
+        },
+        {
+          "question": "A hash function is preimage resistant if it is:",
+          "options": ["easy to invert", "linear", "symmetric", "infeasible to find an input for a given digest"],
+          "correct": "D"
+        },
+        {
+          "question": "Hashes are commonly used to:",
+          "options": ["verify data integrity", "encrypt bulk data", "assign IP addresses", "manage memory"],
+          "correct": "A"
+        },
+        {
+          "question": "Being collision resistant means it is computationally hard to find:",
+          "options": ["any two inputs", "two different inputs with the same digest", "a single input", "a sufficiently long input"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Digital Signatures",
+      "topic": "Digital Signatures",
+      "questions": [
+        {
+          "question": "A digital signature provides:",
+          "options": ["authentication, integrity and non-repudiation", "confidentiality only", "data compression", "availability"],
+          "correct": "A"
+        },
+        {
+          "question": "A digital signature is typically created by:",
+          "options": ["hashing the message with a public key", "encrypting the message with a symmetric key", "randomly generating a number", "signing the message hash with the sender's private key"],
+          "correct": "D"
+        },
+        {
+          "question": "A digital signature is verified using the:",
+          "options": ["signer's private key", "signer's public key", "receiver's private key", "shared secret key"],
+          "correct": "B"
+        },
+        {
+          "question": "If a signature verifies correctly, it indicates that the message:",
+          "options": ["is encrypted", "is compressed", "has not been altered and came from the signer", "is public"],
+          "correct": "C"
+        },
+        {
+          "question": "Non-repudiation means that the signer:",
+          "options": ["cannot later deny having signed the message", "must publish the private key", "can freely change the message", "must keep the message secret"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Authentication and Password Security",
+      "topic": "Authentication",
+      "questions": [
+        {
+          "question": "Authentication is the process that verifies:",
+          "options": ["data integrity", "network speed", "the identity of a user or system", "the file size"],
+          "correct": "C"
+        },
+        {
+          "question": "Passwords should be stored as:",
+          "options": ["plain text", "salted cryptographic hashes", "reversible encryption with a shared key", "file names"],
+          "correct": "B"
+        },
+        {
+          "question": "A salt in password storage is:",
+          "options": ["random data added to a password before hashing", "a shared secret key", "a public certificate", "a hash algorithm"],
+          "correct": "A"
+        },
+        {
+          "question": "Salting passwords primarily helps to prevent:",
+          "options": ["network attacks", "phishing", "denial of service", "precomputed rainbow-table attacks"],
+          "correct": "D"
+        },
+        {
+          "question": "Multi-factor authentication combines:",
+          "options": ["two separate passwords", "factors such as something you know and something you have", "two usernames", "two devices only"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Access Control Models",
+      "topic": "Access Control",
+      "questions": [
+        {
+          "question": "The principle of least privilege in access control states that users should:",
+          "options": ["have all access by default", "share a single account", "never authenticate", "be granted the minimum access needed"],
+          "correct": "D"
+        },
+        {
+          "question": "Discretionary access control (DAC) allows:",
+          "options": ["resource owners to grant access to others", "only the system to assign access", "no access control at all", "access based on the time of day only"],
+          "correct": "A"
+        },
+        {
+          "question": "Mandatory access control (MAC) bases access decisions on:",
+          "options": ["user preference", "passwords only", "system-wide security labels or clearances", "the file size"],
+          "correct": "C"
+        },
+        {
+          "question": "Role-based access control (RBAC) assigns permissions to:",
+          "options": ["individual devices", "roles, which are then assigned to users", "network cables", "files only"],
+          "correct": "B"
+        },
+        {
+          "question": "An access control list (ACL) specifies:",
+          "options": ["the file format", "the encryption key", "the network topology", "which subjects may access a given object and how"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Firewalls and Intrusion Detection",
+      "topic": "Firewalls and Intrusion Detection",
+      "questions": [
+        {
+          "question": "A firewall is used to:",
+          "options": ["filter network traffic based on rules", "encrypt passwords", "store backups", "compile code"],
+          "correct": "A"
+        },
+        {
+          "question": "A packet-filtering firewall makes decisions based on:",
+          "options": ["document contents", "user behavior only", "header information such as IP addresses and ports", "email subjects"],
+          "correct": "C"
+        },
+        {
+          "question": "An intrusion detection system (IDS) is designed to:",
+          "options": ["block all traffic unconditionally", "encrypt data in transit", "manage user accounts", "monitor and detect suspicious activity"],
+          "correct": "D"
+        },
+        {
+          "question": "The key difference between an IDS and an IPS is that an IPS can:",
+          "options": ["only log events", "actively block or prevent detected attacks", "replace the firewall entirely", "encrypt packets"],
+          "correct": "B"
+        },
+        {
+          "question": "A signature-based IDS detects attacks by:",
+          "options": ["matching known attack patterns", "random guessing", "monitoring CPU temperature", "counting packets only"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Malware and Common Attacks",
+      "topic": "Malware and Attacks",
+      "questions": [
+        {
+          "question": "A computer virus is malware that:",
+          "options": ["only steals data", "encrypts entire disks", "attaches to a host file or program and spreads", "sends spam emails"],
+          "correct": "C"
+        },
+        {
+          "question": "A worm differs from a virus because a worm:",
+          "options": ["needs a host file", "can self-replicate and spread without a host program", "only runs after a reboot", "cannot spread over a network"],
+          "correct": "B"
+        },
+        {
+          "question": "Ransomware typically:",
+          "options": ["displays ads only", "logs keystrokes silently", "mines cryptocurrency quietly", "encrypts the victim's data and demands payment"],
+          "correct": "D"
+        },
+        {
+          "question": "A Trojan horse is malware that:",
+          "options": ["disguises itself as legitimate software", "spreads by itself over networks", "encrypts the hard drive", "only affects servers"],
+          "correct": "A"
+        },
+        {
+          "question": "Phishing is an attack that:",
+          "options": ["exploits a software bug", "floods a network with traffic", "tricks users into revealing sensitive information", "cracks passwords by brute force"],
+          "correct": "C"
+        }
+      ]
+    }
+  ]
+}

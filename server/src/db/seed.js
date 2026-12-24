@@ -88,11 +88,12 @@ async function seed() {
     `INSERT INTO users (name, email, password_hash, role, is_active)
      VALUES (?, ?, ?, 'admin', 1)
      ON DUPLICATE KEY UPDATE
+       name = VALUES(name),
        password_hash = VALUES(password_hash),
        role = 'admin',
        is_active = 1,
        updated_at = CURRENT_TIMESTAMP`,
-    ['System Administrator', config.adminEmail, passwordHash]
+    ['LearnHub', config.adminEmail, passwordHash]
   );
   console.log(`Admin account initialized for ${config.adminEmail}.`);
   console.log('Database seeding finished without test fixtures or fake statistics.');

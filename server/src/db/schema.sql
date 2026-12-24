@@ -81,6 +81,7 @@ CREATE TABLE IF NOT EXISTS quizzes (
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
+  UNIQUE KEY uq_quizzes_subject_title (subject_id, title),
   KEY idx_quizzes_subject_sem (subject_id, semester),
   KEY idx_quizzes_creator (created_by),
   CONSTRAINT fk_quizzes_subject FOREIGN KEY (subject_id) REFERENCES subjects (id) ON DELETE RESTRICT,

@@ -1,0 +1,316 @@
+{
+  "subject": "COMM",
+  "semester": 2,
+  "quizzes": [
+    {
+      "title": "Principles of Technical Writing",
+      "topic": "Technical Writing",
+      "questions": [
+        {
+          "question": "The most important quality of good technical writing is:",
+          "options": ["Clarity and accuracy", "Long and complex sentences", "Use of rare vocabulary", "Vague and general statements"],
+          "correct": "A"
+        },
+        {
+          "question": "Technical writing is primarily intended to:",
+          "options": ["Entertain the reader", "Inform and instruct a specific audience", "Express personal emotions", "Tell a fictional story"],
+          "correct": "B"
+        },
+        {
+          "question": "Which of the following is a characteristic of the active voice in technical writing?",
+          "options": ["The subject receives the action", "It hides who performs the action", "The subject performs the action", "It always uses past tense"],
+          "correct": "C"
+        },
+        {
+          "question": "The 'you' attitude in writing means:",
+          "options": ["Focusing only on the writer's needs", "Using long technical jargon", "Avoiding any second person", "Focusing on the reader's needs and benefits"],
+          "correct": "D"
+        },
+        {
+          "question": "A paragraph in technical writing should ideally develop:",
+          "options": ["One main idea", "At least five unrelated ideas", "Only statistical data", "Personal opinions only"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Effective Listening and Note-Taking",
+      "topic": "Listening Skills",
+      "questions": [
+        {
+          "question": "Active listening involves:",
+          "options": ["Interrupting to give your opinion", "Paying full attention and giving feedback", "Thinking about your reply only", "Ignoring the speaker's tone"],
+          "correct": "B"
+        },
+        {
+          "question": "Which of these is a barrier to effective listening?",
+          "options": ["Maintaining eye contact", "Asking clarifying questions", "Prejudice and preconceived notions", "Taking brief notes"],
+          "correct": "C"
+        },
+        {
+          "question": "The Cornell note-taking method divides the page into which sections?",
+          "options": ["Title, body and footer", "Introduction, body and conclusion", "One large blank page", "Cue column, notes area and summary"],
+          "correct": "D"
+        },
+        {
+          "question": "Paraphrasing what a speaker said mainly helps to:",
+          "options": ["Confirm understanding", "Change the topic", "Show disagreement", "End the conversation quickly"],
+          "correct": "A"
+        },
+        {
+          "question": "Good notes taken during a lecture should be:",
+          "options": ["Written in full sentences without abbreviations", "Concise, structured and selective", "A word-for-word transcript of everything", "Left unorganised for later"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Oral Presentations and Public Speaking",
+      "topic": "Public Speaking",
+      "questions": [
+        {
+          "question": "The typical structure of a presentation includes:",
+          "options": ["Only a body", "Only an introduction", "Introduction, body and conclusion", "Random order of ideas"],
+          "correct": "C"
+        },
+        {
+          "question": "Effective eye contact with the audience helps to:",
+          "options": ["Distract the listeners", "Show nervousness", "Read slide text aloud", "Build rapport and engagement"],
+          "correct": "D"
+        },
+        {
+          "question": "Stage fright can be reduced by:",
+          "options": ["Rehearsing and preparing well", "Skipping all practice", "Reading the slides for the first time", "Speaking very fast"],
+          "correct": "A"
+        },
+        {
+          "question": "In a group presentation, the role of the moderator is to:",
+          "options": ["Prepare the slides alone", "Introduce speakers and manage the flow", "Avoid any speaking", "Criticise the audience"],
+          "correct": "B"
+        },
+        {
+          "question": "The best time to summarise the key points of a presentation is:",
+          "options": ["Never", "At the very start only", "In the middle of the body", "In the conclusion"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Professional Emails and Correspondence",
+      "topic": "Business Correspondence",
+      "questions": [
+        {
+          "question": "The subject line of a professional email should be:",
+          "options": ["Brief and specific", "Left blank", "Very long and detailed", "Written in capital letters only"],
+          "correct": "A"
+        },
+        {
+          "question": "In a formal email, the salutation 'Dear Sir/Madam' is used when:",
+          "options": ["You know the recipient personally", "The recipient's name is not known", "You are writing to a close friend", "The email is a reply thread"],
+          "correct": "B"
+        },
+        {
+          "question": "The complimentary close 'Yours sincerely' is appropriate when:",
+          "options": ["The recipient is unknown", "No signature is needed", "The recipient is addressed by name", "The email has no body"],
+          "correct": "C"
+        },
+        {
+          "question": "The best practice in professional email is to:",
+          "options": ["Use all caps for emphasis", "Write very long paragraphs", "Include many emojis", "Keep it concise and proofread before sending"],
+          "correct": "D"
+        },
+        {
+          "question": "A memorandum is typically used for communication:",
+          "options": ["Within an organisation", "Between two companies only", "In personal letters", "In advertisements"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Technical Reports and Their Structure",
+      "topic": "Technical Reports",
+      "questions": [
+        {
+          "question": "Which section of a technical report states the purpose and scope?",
+          "options": ["Appendix", "Introduction", "References", "Glossary"],
+          "correct": "B"
+        },
+        {
+          "question": "The abstract of a report should:",
+          "options": ["Contain the full data tables", "List only the references", "Summarise the report's purpose, method and findings", "Include personal opinions"],
+          "correct": "C"
+        },
+        {
+          "question": "The 'methodology' section of a report describes:",
+          "options": ["The conclusion", "The budget", "The acknowledgements", "How the work was carried out"],
+          "correct": "D"
+        },
+        {
+          "question": "A table of contents in a report helps the reader to:",
+          "options": ["Locate sections quickly", "Skip the introduction", "Avoid reading the report", "Understand the budget"],
+          "correct": "A"
+        },
+        {
+          "question": "Which of these is typically placed at the end of a technical report?",
+          "options": ["Title page", "Appendix and references", "Abstract", "Introduction"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Teamwork and Group Communication",
+      "topic": "Team Communication",
+      "questions": [
+        {
+          "question": "An effective team member should:",
+          "options": ["Dominate every discussion", "Avoid all feedback", "Listen actively and share responsibility", "Work in complete isolation"],
+          "correct": "C"
+        },
+        {
+          "question": "The forming, storming, norming and performing model describes:",
+          "options": ["Stages of report writing", "Types of grammar errors", "Levels of listening", "Stages of team development"],
+          "correct": "D"
+        },
+        {
+          "question": "A group discussion is usually judged on:",
+          "options": ["Content, communication and teamwork", "Only the loudest voice", "Fashion and appearance", "Length of speech alone"],
+          "correct": "A"
+        },
+        {
+          "question": "Constructive feedback in a team should be:",
+          "options": ["Personal and insulting", "Specific, timely and focused on behaviour", "Given only in public", "Delayed indefinitely"],
+          "correct": "B"
+        },
+        {
+          "question": "Conflict within a team can best be resolved by:",
+          "options": ["Ignoring it completely", "Assigning blame quickly", "Ending the team", "Open communication and finding common ground"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Interview Readiness and Résumés",
+      "topic": "Interviews",
+      "questions": [
+        {
+          "question": "A résumé should typically be:",
+          "options": ["Brief, well-structured and free of errors", "As long as possible", "Written by hand only", "Filled with unrelated hobbies"],
+          "correct": "A"
+        },
+        {
+          "question": "Before an interview, a candidate should:",
+          "options": ["Avoid learning about the company", "Research the company and the role", "Memorise unrelated facts", "Skip all preparation"],
+          "correct": "B"
+        },
+        {
+          "question": "A common purpose of the 'Tell me about yourself' question is to:",
+          "options": ["Test typing speed", "Check handwriting", "Assess communication and self-awareness", "Test arithmetic skills"],
+          "correct": "C"
+        },
+        {
+          "question": "The best way to answer a behavioural interview question is to:",
+          "options": ["Give a one-word answer", "Change the subject", "Make up facts", "Use a concrete example with situation, action and result"],
+          "correct": "D"
+        },
+        {
+          "question": "A good cover letter should:",
+          "options": ["Match the job and highlight relevant strengths", "Be identical for every job", "Contain only a signature", "List unrelated complaints"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Grammar, Punctuation and Style",
+      "topic": "Grammar",
+      "questions": [
+        {
+          "question": "A semicolon is correctly used to:",
+          "options": ["Introduce a list after a verb", "Join two independent clauses", "End a question", "Show possession"],
+          "correct": "B"
+        },
+        {
+          "question": "Choose the correctly punctuated sentence:",
+          "options": ["Its raining today.", "Its' raining today.", "It's raining today.", "It raining today."],
+          "correct": "C"
+        },
+        {
+          "question": "The apostrophe in \"the student's book\" indicates:",
+          "options": ["A contraction of are", "A plural noun", "A question", "Possession"],
+          "correct": "D"
+        },
+        {
+          "question": "Parallelism in writing means:",
+          "options": ["Using similar grammatical forms for items in a series", "Using long sentences only", "Avoiding all punctuation", "Mixing tenses intentionally"],
+          "correct": "A"
+        },
+        {
+          "question": "A dangling modifier is an error because:",
+          "options": ["It uses too much punctuation", "The described action is not clearly attached to the right subject", "It always uses passive voice", "It repeats the verb"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Visual Aids, Graphs and Documentation",
+      "topic": "Visual Communication",
+      "questions": [
+        {
+          "question": "A bar graph is most suitable for:",
+          "options": ["Showing parts of a whole", "Displaying continuous temperature change", "Comparing discrete categories", "Drawing a physical map"],
+          "correct": "C"
+        },
+        {
+          "question": "A pie chart is best used to show:",
+          "options": ["Trends over time", "Correlation between variables", "Precise numerical equations", "Proportions of a whole"],
+          "correct": "D"
+        },
+        {
+          "question": "In a line graph the vertical axis usually represents:",
+          "options": ["The dependent variable", "The chart title", "The legend", "The source note"],
+          "correct": "A"
+        },
+        {
+          "question": "Effective slides for a presentation should:",
+          "options": ["Contain full paragraphs of text", "Be simple with key points and readable visuals", "Use many different fonts", "Be read word for word aloud"],
+          "correct": "B"
+        },
+        {
+          "question": "A graph must always include:",
+          "options": ["Decorative images", "The author's photo", "A playful slogan", "Properly labelled axes and a title"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Cross-Cultural and Business Communication",
+      "topic": "Business Communication",
+      "questions": [
+        {
+          "question": "Cross-cultural communication requires awareness of:",
+          "options": ["Different customs, values and communication styles", "Only one's own culture", "Ignoring nonverbal cues", "Using jargon everywhere"],
+          "correct": "A"
+        },
+        {
+          "question": "Nonverbal communication includes:",
+          "options": ["Only written words", "Gestures, posture and facial expressions", "Only spoken grammar", "Only email formatting"],
+          "correct": "B"
+        },
+        {
+          "question": "In business communication, the tone should generally be:",
+          "options": ["Aggressive and forceful", "Sarcastic and casual", "Polite, respectful and professional", "Deliberately confusing"],
+          "correct": "C"
+        },
+        {
+          "question": "The agenda of a business meeting is used to:",
+          "options": ["Record the minutes", "Pay the participants", "Design the office", "List topics and keep the discussion on track"],
+          "correct": "D"
+        },
+        {
+          "question": "Minutes of a meeting primarily serve to:",
+          "options": ["Provide an official record of decisions and actions", "Replace the meeting itself", "Advertise products", "Store financial accounts"],
+          "correct": "A"
+        }
+      ]
+    }
+  ]
+}

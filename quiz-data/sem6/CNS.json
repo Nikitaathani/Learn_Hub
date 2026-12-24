@@ -1,0 +1,316 @@
+{
+  "subject": "CNS",
+  "semester": 6,
+  "quizzes": [
+    {
+      "title": "Security Services and Attack Types",
+      "topic": "Security Services and Attack Types",
+      "questions": [
+        {
+          "question": "Which security goal ensures that information is not altered by unauthorized parties?",
+          "options": ["Availability", "Non-repudiation", "Integrity", "Authentication"],
+          "correct": "C"
+        },
+        {
+          "question": "An attack that attempts to make a service unavailable to legitimate users is called:",
+          "options": ["a denial-of-service attack", "a passive traffic-analysis attack", "a ciphertext-only attack", "a chosen-plaintext attack"],
+          "correct": "A"
+        },
+        {
+          "question": "Intercepting and reading network traffic without altering it is best described as:",
+          "options": ["an active attack", "a denial-of-service attack", "a masquerade attack", "a passive attack"],
+          "correct": "D"
+        },
+        {
+          "question": "A masquerade attack occurs when an attacker:",
+          "options": ["floods the target with packets", "pretends to be a legitimate entity", "reads ciphertext only", "renews an expired certificate"],
+          "correct": "B"
+        },
+        {
+          "question": "Non-repudiation primarily provides assurance that:",
+          "options": ["data is encrypted at rest", "a sender cannot later deny having sent a message", "passwords are hashed", "the server remains online"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Classical Encryption Techniques",
+      "topic": "Classical Encryption Techniques",
+      "questions": [
+        {
+          "question": "In a Caesar cipher, encryption is performed by:",
+          "options": ["mapping letters using a keyword column", "rearranging letters within each block", "converting letters to binary", "shifting each letter by a fixed number of positions"],
+          "correct": "D"
+        },
+        {
+          "question": "A transposition cipher changes the text by:",
+          "options": ["rearranging the positions of the characters", "replacing each character with another", "adding random noise", "doubling each character"],
+          "correct": "A"
+        },
+        {
+          "question": "The Vigenere cipher improves on the Caesar cipher mainly because it:",
+          "options": ["uses a single fixed shift", "operates on blocks of 64 bits", "uses a repeating keyword to vary the shift", "removes all spaces from the message"],
+          "correct": "C"
+        },
+        {
+          "question": "Brute-force cryptanalysis of a Caesar cipher is feasible because the:",
+          "options": ["key space is extremely large", "key space is very small", "plaintext is always English", "ciphertext is longer than the plaintext"],
+          "correct": "B"
+        },
+        {
+          "question": "A one-time pad offers perfect secrecy provided the key is:",
+          "options": ["truly random and used only once", "reused for every message", "shorter than the message", "publicly shared among users"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Modern Block Ciphers (DES and AES)",
+      "topic": "Modern Block Ciphers (DES and AES)",
+      "questions": [
+        {
+          "question": "A block cipher processes the plaintext in:",
+          "options": ["single characters at a time", "continuous bit streams of arbitrary length", "words separated by spaces", "fixed-size blocks of bits"],
+          "correct": "D"
+        },
+        {
+          "question": "The DES algorithm has a block size of:",
+          "options": ["128 bits", "512 bits", "64 bits", "256 bits"],
+          "correct": "C"
+        },
+        {
+          "question": "Compared with DES, AES mainly offers:",
+          "options": ["stronger security with longer keys", "weaker security but faster speed", "the same key length with no improvement", "only a transposition stage"],
+          "correct": "A"
+        },
+        {
+          "question": "The Feistel structure used in DES allows decryption to be performed by:",
+          "options": ["using a completely different algorithm", "reversing the key schedule only", "running the same rounds with reversed key order", "discarding the last round"],
+          "correct": "C"
+        },
+        {
+          "question": "AES supports key sizes of:",
+          "options": ["just 56 bits", "128, 192 or 256 bits", "only 64 bits", "exactly 1000 bits"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Stream Ciphers",
+      "topic": "Stream Ciphers",
+      "questions": [
+        {
+          "question": "A stream cipher encrypts data by:",
+          "options": ["rearranging blocks of 128 bits", "expanding the key with a Feistel network", "hashing the plaintext first", "combining the plaintext with a pseudorandom key stream, bit by bit"],
+          "correct": "D"
+        },
+        {
+          "question": "In a stream cipher, the key stream should be:",
+          "options": ["constant for all messages", "publicly published", "different for each message to avoid reuse", "shorter than the plaintext"],
+          "correct": "C"
+        },
+        {
+          "question": "Reusing the same key stream for two different messages is dangerous because an attacker can:",
+          "options": ["change the encryption algorithm", "recover the private key directly", "slow down the cipher", "recover the XOR of the two plaintexts"],
+          "correct": "D"
+        },
+        {
+          "question": "A common building block for stream ciphers is the:",
+          "options": ["linear feedback shift register", "database index", "routing table", "hash table"],
+          "correct": "A"
+        },
+        {
+          "question": "Compared with block ciphers, stream ciphers generally:",
+          "options": ["always require padding", "encrypt data one bit or byte at a time", "operate only on files", "cannot use a secret key"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Public-Key Cryptography and RSA",
+      "topic": "Public-Key Cryptography and RSA",
+      "questions": [
+        {
+          "question": "In public-key cryptography, a message is encrypted with the:",
+          "options": ["sender's private key", "shared secret key", "receiver's private key", "receiver's public key"],
+          "correct": "D"
+        },
+        {
+          "question": "The security of RSA is based on the difficulty of:",
+          "options": ["sorting a large list", "factoring the product of two large primes", "reversing a bit shift", "compressing random data"],
+          "correct": "B"
+        },
+        {
+          "question": "A digital signature is typically created by signing with the:",
+          "options": ["sender's private key", "receiver's public key", "symmetric session key", "certificate authority's public key"],
+          "correct": "A"
+        },
+        {
+          "question": "Which pair of numbers forms an RSA public key?",
+          "options": ["two random primes", "the private exponent and modulus", "the public exponent and the modulus", "a salt and a hash"],
+          "correct": "C"
+        },
+        {
+          "question": "Public-key algorithms are slower than symmetric algorithms, so in practice they are often used to:",
+          "options": ["encrypt every packet in full", "store passwords", "replace hashing", "distribute a symmetric session key"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Key Management and Diffie-Hellman",
+      "topic": "Key Management and Diffie-Hellman",
+      "questions": [
+        {
+          "question": "The Diffie-Hellman protocol allows two parties to:",
+          "options": ["derive a shared secret over a public channel", "sign a document digitally", "hash a password", "generate a block cipher"],
+          "correct": "A"
+        },
+        {
+          "question": "Diffie-Hellman on its own does not provide:",
+          "options": ["a shared key", "modular exponentiation", "authentication of the parties", "public parameters"],
+          "correct": "C"
+        },
+        {
+          "question": "A man-in-the-middle attack against Diffie-Hellman succeeds because:",
+          "options": ["the primes are too small", "the parties do not authenticate each other", "the key is hashed twice", "the channel is offline"],
+          "correct": "B"
+        },
+        {
+          "question": "A certificate authority helps solve key distribution by:",
+          "options": ["encrypting all traffic", "compressing certificates", "generating random primes", "binding a public key to an identity via a signed certificate"],
+          "correct": "D"
+        },
+        {
+          "question": "Forward secrecy means that:",
+          "options": ["old keys can be recovered from new ones", "compromise of a long-term key does not reveal past session keys", "keys are never rotated", "the same key is reused for all sessions"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Message Authentication and HMAC",
+      "topic": "Message Authentication and HMAC",
+      "questions": [
+        {
+          "question": "Message authentication aims to verify both the integrity of a message and its:",
+          "options": ["length", "compression ratio", "origin or authenticity", "encoding format"],
+          "correct": "C"
+        },
+        {
+          "question": "An HMAC combines a message with:",
+          "options": ["a secret key and a hash function", "a public key and a cipher", "a nonce and a block cipher", "two digital certificates"],
+          "correct": "A"
+        },
+        {
+          "question": "A cryptographic hash function should be:",
+          "options": ["easily reversible", "slow and random only for small inputs", "identical to encryption", "collision resistant"],
+          "correct": "D"
+        },
+        {
+          "question": "The primary purpose of a MAC is to:",
+          "options": ["encrypt the message", "compress the message", "detect tampering and authenticate the sender", "assign a sequence number"],
+          "correct": "C"
+        },
+        {
+          "question": "A collision in a hash function occurs when:",
+          "options": ["two different inputs produce the same hash", "a hash is longer than its input", "the key is reused", "the message is empty"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Digital Signatures and Certificates",
+      "topic": "Digital Signatures and Certificates",
+      "questions": [
+        {
+          "question": "Verifying a digital signature requires the signer's:",
+          "options": ["private key", "public key", "session password", "symmetric key"],
+          "correct": "B"
+        },
+        {
+          "question": "A digital signature primarily provides:",
+          "options": ["authentication and non-repudiation", "confidentiality of the message body", "data compression", "error correction"],
+          "correct": "A"
+        },
+        {
+          "question": "An X.509 certificate typically contains the subject's public key and:",
+          "options": ["the private key", "the plaintext password", "the session key", "the issuer's digital signature"],
+          "correct": "D"
+        },
+        {
+          "question": "If a certificate is revoked, clients should:",
+          "options": ["ignore the revocation", "stop trusting that certificate", "reuse the certificate forever", "regenerate the private key automatically"],
+          "correct": "B"
+        },
+        {
+          "question": "In a typical signature scheme, the message is first hashed so that:",
+          "options": ["the message becomes secret", "the key becomes shorter", "signing is faster and works on fixed-size input", "the signature replaces encryption"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Web and Transport Security (TLS)",
+      "topic": "Web and Transport Security (TLS)",
+      "questions": [
+        {
+          "question": "TLS is primarily designed to provide:",
+          "options": ["data compression only", "email storage", "confidentiality and integrity for network sessions", "disk encryption"],
+          "correct": "C"
+        },
+        {
+          "question": "During a TLS handshake, the client and server agree on:",
+          "options": ["the website's content", "the user's password", "the DNS suffix", "a cipher suite and session keys"],
+          "correct": "D"
+        },
+        {
+          "question": "In HTTPS, TLS runs between the application protocol (HTTP) and the:",
+          "options": ["presentation layer only", "transport protocol (TCP)", "hardware driver", "file system"],
+          "correct": "B"
+        },
+        {
+          "question": "The server's certificate during a TLS handshake allows the client to:",
+          "options": ["verify the server's identity", "decrypt other users' traffic", "change the server's private key", "disable encryption"],
+          "correct": "A"
+        },
+        {
+          "question": "Which property prevents an attacker from silently modifying TLS-protected data in transit?",
+          "options": ["compression", "caching", "load balancing", "message integrity checking"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Network Attacks and Defenses",
+      "topic": "Network Attacks and Defenses",
+      "questions": [
+        {
+          "question": "A packet sniffer on a network is used to:",
+          "options": ["capture and inspect network traffic", "encrypt all packets", "assign IP addresses", "compress data"],
+          "correct": "A"
+        },
+        {
+          "question": "An intrusion detection system is mainly used to:",
+          "options": ["generate encryption keys", "compress packets", "monitor traffic and flag suspicious activity", "route DNS queries"],
+          "correct": "C"
+        },
+        {
+          "question": "A firewall primarily controls network traffic by:",
+          "options": ["hashing passwords", "applying rules to allow or block connections", "generating random numbers", "signing certificates"],
+          "correct": "B"
+        },
+        {
+          "question": "An IP spoofing attack involves:",
+          "options": ["forging the source address of packets", "encrypting the payload twice", "compressing the header", "renewing a certificate"],
+          "correct": "A"
+        },
+        {
+          "question": "Defense in depth means:",
+          "options": ["relying on a single strong firewall", "disabling all logging", "using only one password everywhere", "layering multiple independent security controls"],
+          "correct": "D"
+        }
+      ]
+    }
+  ]
+}

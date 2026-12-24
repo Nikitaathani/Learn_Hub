@@ -20,6 +20,7 @@ export default function Browse() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [materials, setMaterials] = useState([]);
+  const [subjects, setSubjects] = useState([]);
   const [selectedSemester, setSelectedSemester] = useState(null);
   const [selectedSubject, setSelectedSubject] = useState(null);
 
@@ -29,6 +30,7 @@ export default function Browse() {
     try {
       const data = await materialsApi.list({ semester: semParam, subject: subParam });
       setMaterials(data.materials || []);
+      setSubjects(data.subjects || []);
       setSelectedSemester(data.selectedSemester);
       setSelectedSubject(data.selectedSubject || null);
     } catch (err) {
@@ -117,9 +119,58 @@ export default function Browse() {
           </div>
         </section>
 
+        {subjects.length > 0 && (
+          <section className="mb-8" aria-labelledby="subject-filter-label">
+            <span id="subject-filter-label" className="block text-sm font-semibold text-ink mb-3">
+              Filter by subject
+            </span>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+              {subjects.map((sub) => {
+                const isSelected = hasSub && Number(selectedSubject.id) === sub.id;
+                const href = `/browse?subject=${sub.id}${hasSem ? `&semester=${selectedSemester}` : ''}`;
+                return (
+                  <Link
+                    key={sub.id}
+                    to={href}
+                    className={`group p-3 flex items-center justify-between gap-2 rounded-card border no-underline hover:no-underline transition-all duration-200 ease-out motion-safe:hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty focus-visible:ring-offset-2 active:scale-[0.98] ${
+                      isSelected
+                        ? 'bg-dusty border-dusty text-white shadow-card hover:border-dusty-dark'
+                        : 'bg-white border-wood/40 text-ink shadow-card hover:border-dusty'
+                    }`}
+                    aria-label={`Subject ${sub.name}`}
+                    aria-current={isSelected ? 'true' : undefined}
+                  >
+                    <span className="min-w-0">
+                      <span
+                        className={`block text-sm font-semibold leading-snug truncate transition-colors duration-200 ${
+                          isSelected ? 'text-white' : 'text-ink group-hover:text-dusty'
+                        }`}
+                      >
+                        {sub.name}
+                      </span>
+                      <span
+                        className={`block text-[11px] font-semibold uppercase tracking-wider mt-0.5 transition-colors duration-200 ${
+                          isSelected ? 'text-white/90' : 'text-bark'
+                        }`}
+                      >
+                        {sub.code}
+                      </span>
+                    </span>
+                    {isSelected && (
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
         <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
           <h2 className="font-serif font-normal text-xl sm:text-2xl text-ink m-0">
-            Available resources ({materials.length})
+            {hasSub ? `${selectedSubject.name} — available resources (${materials.length})` : `Available resources (${materials.length})`}
           </h2>
           {(hasSem || hasSub) && (
             <Link

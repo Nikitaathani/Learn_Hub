@@ -1,0 +1,316 @@
+{
+  "subject": "DS",
+  "semester": 7,
+  "quizzes": [
+    {
+      "title": "Introduction to Distributed Systems",
+      "topic": "Distributed Systems Basics",
+      "questions": [
+        {
+          "question": "A distributed system is best described as a collection of independent computers that:",
+          "options": ["share one physical disk", "must run the same program", "appear to users as a single coherent system", "cannot communicate"],
+          "correct": "C"
+        },
+        {
+          "question": "A key benefit of distributed systems is:",
+          "options": ["scalability and resource sharing", "zero network overhead", "elimination of all failures", "removal of all software"],
+          "correct": "A"
+        },
+        {
+          "question": "A transparency goal in distributed systems means:",
+          "options": ["increasing latency", "reducing storage", "duplicating code", "hiding the underlying complexity from users"],
+          "correct": "D"
+        },
+        {
+          "question": "Scalability in a distributed system refers to the ability to:",
+          "options": ["reduce reliability", "accommodate growing workloads without major redesign", "eliminate concurrency", "increase cost only"],
+          "correct": "B"
+        },
+        {
+          "question": "A common challenge unique to distributed systems is:",
+          "options": ["arithmetic errors", "keyboard input", "partial failure, where some nodes fail while others continue", "screen resolution"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Clocks, Time and Ordering of Events",
+      "topic": "Time and Ordering",
+      "questions": [
+        {
+          "question": "Logical clocks are used in distributed systems because:",
+          "options": ["they are faster", "physical clocks in different machines cannot be perfectly synchronized", "they save memory", "they encrypt messages"],
+          "correct": "B"
+        },
+        {
+          "question": "The 'happened-before' relation introduced by Lamport defines a:",
+          "options": ["random order", "a total order of all events always", "a hardware clock", "a partial order of events"],
+          "correct": "D"
+        },
+        {
+          "question": "In Lamport timestamps, when a process sends a message it:",
+          "options": ["includes its current counter value in the message", "resets its clock to zero", "decrements its clock", "deletes the message"],
+          "correct": "A"
+        },
+        {
+          "question": "Vector clocks improve on Lamport clocks by:",
+          "options": ["using less memory", "running without messages", "detecting concurrent events that Lamport clocks cannot", "ignoring causality"],
+          "correct": "C"
+        },
+        {
+          "question": "Two events are concurrent in the happened-before sense when:",
+          "options": ["they occur on the same node", "neither happens before the other", "one causes the other", "they have equal physical time"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Global Snapshots",
+      "topic": "Global Snapshots",
+      "questions": [
+        {
+          "question": "A global snapshot in a distributed system captures:",
+          "options": ["the state of only one process", "the state of the whole system at a consistent point", "the network latency", "the disk size"],
+          "correct": "B"
+        },
+        {
+          "question": "The Chandy-Lamport algorithm records consistent global states using:",
+          "options": ["a central clock", "random sampling", "special marker messages", "a single lock"],
+          "correct": "C"
+        },
+        {
+          "question": "A cut is consistent if it does not contain the receipt of a message without also containing its:",
+          "options": ["acknowledgement", "sender's send event", "channel buffer", "timestamp"],
+          "correct": "B"
+        },
+        {
+          "question": "Global snapshots are useful for:",
+          "options": ["speeding up the CPU", "compressing files", "rendering images", "checkpointing and failure recovery"],
+          "correct": "D"
+        },
+        {
+          "question": "Channels in a global snapshot are recorded as:",
+          "options": ["empty always", "full always", "containing in-transit messages", "encrypted"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Consensus and Raft",
+      "topic": "Consensus",
+      "questions": [
+        {
+          "question": "In distributed consensus, agreement means that:",
+          "options": ["each process decides differently", "no process decides", "only the leader decides", "all non-faulty processes decide on the same value"],
+          "correct": "D"
+        },
+        {
+          "question": "Raft elects a leader by:",
+          "options": ["a majority vote using a term number", "a random draw", "the smallest node id", "the fastest node"],
+          "correct": "A"
+        },
+        {
+          "question": "In Raft, a log entry is committed once it is:",
+          "options": ["written to any single node", "sent by the leader", "replicated to a majority of servers", "compressed"],
+          "correct": "C"
+        },
+        {
+          "question": "The FLP result shows that consensus is impossible to guarantee in an asynchronous system with:",
+          "options": ["no faults", "even a single crash failure", "only fast nodes", "no network"],
+          "correct": "B"
+        },
+        {
+          "question": "In Raft, terms are used to:",
+          "options": ["count logical time periods and detect stale leaders", "store user data", "encrypt messages", "allocate memory"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Commit Protocols",
+      "topic": "Commit Protocols",
+      "questions": [
+        {
+          "question": "The two-phase commit protocol is used to:",
+          "options": ["compress data", "elect a leader", "atomically commit a transaction across multiple sites", "snapshot memory"],
+          "correct": "C"
+        },
+        {
+          "question": "In two-phase commit, the first phase is the:",
+          "options": ["commit phase", "recovery phase", "abort phase", "prepare (voting) phase"],
+          "correct": "D"
+        },
+        {
+          "question": "A key weakness of two-phase commit is that it:",
+          "options": ["can block if the coordinator fails", "requires no coordinator", "cannot handle two sites", "uses too much disk"],
+          "correct": "A"
+        },
+        {
+          "question": "The three-phase commit protocol was introduced to:",
+          "options": ["remove the coordinator", "reduce blocking compared with two-phase commit", "increase message count only", "encrypt messages"],
+          "correct": "B"
+        },
+        {
+          "question": "In two-phase commit, if any participant votes to abort, the coordinator:",
+          "options": ["commits anyway", "ignores the vote", "tells all participants to abort", "restarts the cluster"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Replication and Quorums",
+      "topic": "Replication",
+      "questions": [
+        {
+          "question": "Replication in distributed systems primarily improves:",
+          "options": ["network bandwidth only", "CPU clock speed", "screen resolution", "availability and fault tolerance"],
+          "correct": "D"
+        },
+        {
+          "question": "A quorum is:",
+          "options": ["a single server", "the minimum number of nodes that must agree for an operation", "a type of network cable", "a data format"],
+          "correct": "B"
+        },
+        {
+          "question": "In a system with N replicas, a read quorum R and write quorum W are typically chosen so that:",
+          "options": ["R + W > 0", "R + W = N", "R + W > N for consistency", "R = 0"],
+          "correct": "C"
+        },
+        {
+          "question": "Strong consistency in replication means:",
+          "options": ["a read always sees the most recent committed write", "reads may return old data", "stale reads are allowed briefly", "writes never happen"],
+          "correct": "A"
+        },
+        {
+          "question": "Primary-backup replication designates one replica as:",
+          "options": ["a read-only cache", "an error log", "a firewall", "the primary that handles updates"],
+          "correct": "D"
+        }
+      ]
+    },
+    {
+      "title": "Sharding and Partitioning",
+      "topic": "Partitioning",
+      "questions": [
+        {
+          "question": "Sharding means:",
+          "options": ["replicating the same data on every node", "splitting data into partitions stored on different nodes", "encrypting all records", "caching in memory"],
+          "correct": "B"
+        },
+        {
+          "question": "A hash-based partition scheme assigns a record to a shard based on:",
+          "options": ["the record's arrival time", "the node's physical location", "a hash of the record's key", "the record's size"],
+          "correct": "C"
+        },
+        {
+          "question": "A disadvantage of simple hash partitioning is:",
+          "options": ["poor handling of range queries", "too much encryption", "loss of all data", "slower CPUs"],
+          "correct": "A"
+        },
+        {
+          "question": "Consistent hashing helps by:",
+          "options": ["eliminating all replicas", "increasing data loss", "removing the need for keys", "reducing the number of keys moved when nodes are added or removed"],
+          "correct": "D"
+        },
+        {
+          "question": "Rebalancing in a sharded system is the process of:",
+          "options": ["encrypting shards", "moving data between nodes to restore balance", "deleting nodes", "compressing logs"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Distributed File Systems",
+      "topic": "Distributed File Systems",
+      "questions": [
+        {
+          "question": "A distributed file system allows:",
+          "options": ["only local disk access", "files to be stored and accessed across multiple machines", "no replication", "single-user access only"],
+          "correct": "B"
+        },
+        {
+          "question": "The Network File System (NFS) is designed to:",
+          "options": ["serve files over a network using a client-server model", "replace the CPU", "compress video", "route packets"],
+          "correct": "A"
+        },
+        {
+          "question": "In distributed file systems, caching on clients is used to:",
+          "options": ["increase disk cost", "remove consistency needs", "reduce access latency and network load", "encrypt files"],
+          "correct": "C"
+        },
+        {
+          "question": "A common consistency challenge in distributed file systems is:",
+          "options": ["too few files", "missing hard drives", "color formatting", "keeping replicas or client caches coherent after updates"],
+          "correct": "D"
+        },
+        {
+          "question": "The Google File System (GFS) and HDFS store files as:",
+          "options": ["single monolithic files", "large blocks spread across many chunkservers", "encrypted archives", "database rows"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Coordination Services",
+      "topic": "Coordination",
+      "questions": [
+        {
+          "question": "A coordination service in a distributed system is used to:",
+          "options": ["render graphics", "manage configuration, naming and synchronization", "compress data", "run video games"],
+          "correct": "B"
+        },
+        {
+          "question": "Apache ZooKeeper provides:",
+          "options": ["a file compression tool", "a relational database", "a hierarchical namespace for coordination data", "a web browser"],
+          "correct": "C"
+        },
+        {
+          "question": "A ZooKeeper 'znode' is:",
+          "options": ["a node in its data tree", "a network protocol", "a disk sector", "a process id"],
+          "correct": "A"
+        },
+        {
+          "question": "A common use of ZooKeeper is:",
+          "options": ["video editing", "printing documents", "number crunching", "leader election and distributed locking"],
+          "correct": "D"
+        },
+        {
+          "question": "Watches in ZooKeeper allow clients to:",
+          "options": ["receive notifications when data changes", "encrypt messages", "compress logs", "store backups"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Gossip Protocols",
+      "topic": "Gossip Protocols",
+      "questions": [
+        {
+          "question": "A gossip protocol spreads information by:",
+          "options": ["a central server only", "having each node periodically exchange data with a few random peers", "a single broadcast to all nodes at once", "writing to disk only"],
+          "correct": "B"
+        },
+        {
+          "question": "Gossip protocols are valued in large systems because they:",
+          "options": ["require global knowledge", "eliminate message overhead", "scale well and tolerate node failures", "use a central leader"],
+          "correct": "C"
+        },
+        {
+          "question": "Epidemic algorithms are another name for:",
+          "options": ["gossip-based dissemination protocols", "sorting algorithms", "encryption schemes", "file formats"],
+          "correct": "A"
+        },
+        {
+          "question": "A potential downside of gossip protocols is:",
+          "options": ["they cannot tolerate failures", "they need a leader", "they use no bandwidth", "redundant messages and eventual, not immediate, spread"],
+          "correct": "D"
+        },
+        {
+          "question": "Gossip protocols are commonly used for:",
+          "options": ["advertising and querying membership in clusters", "compiling code", "rendering video", "database normalization"],
+          "correct": "A"
+        }
+      ]
+    }
+  ]
+}

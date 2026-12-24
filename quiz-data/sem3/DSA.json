@@ -1,0 +1,316 @@
+{
+  "subject": "DSA",
+  "semester": 3,
+  "quizzes": [
+    {
+      "title": "Arrays and Asymptotic Analysis",
+      "topic": "Arrays and Complexity",
+      "questions": [
+        {
+          "question": "Accessing an array element by its index takes:",
+          "options": ["O(1)", "O(n)", "O(log n)", "O(n log n)"],
+          "correct": "A"
+        },
+        {
+          "question": "Big-O notation describes:",
+          "options": ["the exact running time in seconds", "an upper bound on the growth of a function", "the memory address of data", "the compiler version"],
+          "correct": "B"
+        },
+        {
+          "question": "The time complexity of binary search on a sorted array of n elements is:",
+          "options": ["O(n)", "O(n^2)", "O(log n)", "O(1)"],
+          "correct": "C"
+        },
+        {
+          "question": "Inserting an element at the beginning of an array of size n takes:",
+          "options": ["O(1)", "O(log n)", "O(1) amortized", "O(n)"],
+          "correct": "D"
+        },
+        {
+          "question": "The worst-case time to search an unsorted array of n elements is:",
+          "options": ["O(n)", "O(1)", "O(log n)", "O(n^2)"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Stacks and Their Applications",
+      "topic": "Stacks",
+      "questions": [
+        {
+          "question": "A stack follows which order of access?",
+          "options": ["FIFO", "LIFO", "Random", "Priority"],
+          "correct": "B"
+        },
+        {
+          "question": "The operation that adds an element to a stack is called:",
+          "options": ["dequeue", "peek", "push", "pop"],
+          "correct": "C"
+        },
+        {
+          "question": "Converting an infix expression to postfix typically uses a:",
+          "options": ["queue", "tree", "graph", "stack"],
+          "correct": "D"
+        },
+        {
+          "question": "Removing an element from a stack is called:",
+          "options": ["pop", "push", "enqueue", "insert"],
+          "correct": "A"
+        },
+        {
+          "question": "A stack is used during function calls mainly to store:",
+          "options": ["global variables only", "return addresses and local state", "heap memory", "the file system"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Queues and Deques",
+      "topic": "Queues",
+      "questions": [
+        {
+          "question": "A queue follows which order of access?",
+          "options": ["LIFO", "Priority", "FIFO", "Random"],
+          "correct": "C"
+        },
+        {
+          "question": "Insertion in a standard queue happens at the:",
+          "options": ["front", "rear", "middle", "any position"],
+          "correct": "B"
+        },
+        {
+          "question": "A deque allows insertion and deletion at:",
+          "options": ["only the front", "only the rear", "neither end", "both the front and the rear"],
+          "correct": "D"
+        },
+        {
+          "question": "Deletion in a standard queue happens at the:",
+          "options": ["front", "rear", "middle", "any position"],
+          "correct": "A"
+        },
+        {
+          "question": "A circular queue is used mainly to:",
+          "options": ["sort the elements", "reuse space freed at the front", "store two data types", "increase recursion depth"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Singly and Doubly Linked Lists",
+      "topic": "Linked Lists",
+      "questions": [
+        {
+          "question": "In a singly linked list, each node stores data and:",
+          "options": ["two pointers", "a pointer to the next node", "an index", "no pointer at all"],
+          "correct": "B"
+        },
+        {
+          "question": "A doubly linked list node stores pointers to:",
+          "options": ["only the next node", "only the previous node", "both the next and the previous nodes", "the head only"],
+          "correct": "C"
+        },
+        {
+          "question": "Inserting a node at the head of a linked list takes:",
+          "options": ["O(n)", "O(log n)", "O(n^2)", "O(1)"],
+          "correct": "D"
+        },
+        {
+          "question": "Accessing the k-th element of a singly linked list takes:",
+          "options": ["O(k) (linear time)", "O(1)", "O(log n)", "O(1) amortized"],
+          "correct": "A"
+        },
+        {
+          "question": "Compared with an array, a linked list:",
+          "options": ["allows O(1) random access", "grows dynamically without a fixed size", "requires contiguous memory", "cannot be traversed"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Hashing and Collision Handling",
+      "topic": "Hashing",
+      "questions": [
+        {
+          "question": "A hash function maps a key to:",
+          "options": ["a larger key", "a random file", "a table index (bucket)", "a pointer"],
+          "correct": "C"
+        },
+        {
+          "question": "A collision in hashing occurs when:",
+          "options": ["two keys map to the same index", "the table is empty", "a key is deleted", "the load factor is zero"],
+          "correct": "A"
+        },
+        {
+          "question": "Chaining resolves collisions by:",
+          "options": ["rehashing every key", "storing colliding items in a linked list at the bucket", "discarding the colliding keys", "sorting the whole table"],
+          "correct": "B"
+        },
+        {
+          "question": "Open addressing resolves collisions by:",
+          "options": ["ignoring them", "doubling the table size", "deleting the keys", "probing other slots"],
+          "correct": "D"
+        },
+        {
+          "question": "The average-case time for a search in a well-sized hash table is:",
+          "options": ["O(n)", "O(n^2)", "O(1)", "O(log n)"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Binary Trees and Traversals",
+      "topic": "Binary Trees",
+      "questions": [
+        {
+          "question": "In a binary tree, each node has at most:",
+          "options": ["one child", "two children", "three children", "unlimited children"],
+          "correct": "B"
+        },
+        {
+          "question": "Inorder traversal of a binary tree visits nodes in the order:",
+          "options": ["left, root, right", "root, left, right", "left, right, root", "right, root, left"],
+          "correct": "A"
+        },
+        {
+          "question": "Preorder traversal visits nodes in the order:",
+          "options": ["left, root, right", "right, left, root", "root, left, right", "left, right, root"],
+          "correct": "C"
+        },
+        {
+          "question": "The maximum number of nodes at level i of a binary tree (root at level 0) is:",
+          "options": ["i", "2i", "2^i", "i^2"],
+          "correct": "C"
+        },
+        {
+          "question": "The number of edges on the longest root-to-leaf path is the:",
+          "options": ["height of the tree", "degree of the tree", "width of the tree", "size of the tree"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Binary Search Trees",
+      "topic": "Binary Search Trees",
+      "questions": [
+        {
+          "question": "In a binary search tree, the key in the left child of a node is:",
+          "options": ["greater than the node", "less than the node", "equal to the node", "unrelated to the node"],
+          "correct": "B"
+        },
+        {
+          "question": "An inorder traversal of a binary search tree visits the keys in:",
+          "options": ["random order", "decreasing order", "increasing (sorted) order", "level order"],
+          "correct": "C"
+        },
+        {
+          "question": "The average-case search time in a balanced binary search tree is:",
+          "options": ["O(n)", "O(n log n)", "O(n^2)", "O(log n)"],
+          "correct": "D"
+        },
+        {
+          "question": "The minimum key in a binary search tree is found by:",
+          "options": ["following left children from the root", "following right children from the root", "visiting leaves at random", "taking the root value"],
+          "correct": "A"
+        },
+        {
+          "question": "If n sorted keys are inserted into a naive BST, its worst-case height is:",
+          "options": ["log n", "n - 1", "n / 2", "1"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Heaps and Priority Queues",
+      "topic": "Heaps",
+      "questions": [
+        {
+          "question": "In a max-heap, the root always contains:",
+          "options": ["the smallest element", "the middle element", "the largest element", "a random element"],
+          "correct": "C"
+        },
+        {
+          "question": "A binary heap is typically stored as:",
+          "options": ["a linked list of nodes", "a tree of pointers only", "a hash table", "an array"],
+          "correct": "D"
+        },
+        {
+          "question": "Inserting into a binary heap of n elements takes:",
+          "options": ["O(log n)", "O(1)", "O(n)", "O(n log n)"],
+          "correct": "A"
+        },
+        {
+          "question": "A priority queue is most efficiently implemented using:",
+          "options": ["a stack", "a heap", "a plain queue", "a hash set"],
+          "correct": "B"
+        },
+        {
+          "question": "Removing the root of a heap and restoring the heap property is called:",
+          "options": ["push", "peek", "heapify (percolate down)", "sorting"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "Graphs: Representation and Traversal (BFS/DFS)",
+      "topic": "Graph Traversal",
+      "questions": [
+        {
+          "question": "An adjacency matrix for a graph with n vertices uses space:",
+          "options": ["O(n)", "O(n^2)", "O(log n)", "O(n log n)"],
+          "correct": "B"
+        },
+        {
+          "question": "Breadth-first search uses which data structure?",
+          "options": ["stack", "heap", "queue", "set"],
+          "correct": "C"
+        },
+        {
+          "question": "Depth-first search is naturally implemented using:",
+          "options": ["a queue", "a hash table", "a heap", "a stack (or recursion)"],
+          "correct": "D"
+        },
+        {
+          "question": "On an unweighted graph, BFS finds shortest paths in terms of:",
+          "options": ["the number of edges", "weighted edge cost", "vertex labels", "vertex colours"],
+          "correct": "A"
+        },
+        {
+          "question": "An adjacency list is more space-efficient than an adjacency matrix for:",
+          "options": ["complete graphs", "sparse graphs", "dense graphs", "trees only"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Sorting Algorithms",
+      "topic": "Sorting",
+      "questions": [
+        {
+          "question": "The worst-case time complexity of quicksort is:",
+          "options": ["O(n log n)", "O(n)", "O(n^2)", "O(log n)"],
+          "correct": "C"
+        },
+        {
+          "question": "Merge sort has a guaranteed time complexity of:",
+          "options": ["O(n)", "O(n log n)", "O(n^2)", "O(log n)"],
+          "correct": "B"
+        },
+        {
+          "question": "Which sorting algorithm repeatedly compares and swaps adjacent elements?",
+          "options": ["quicksort", "heap sort", "selection sort", "bubble sort"],
+          "correct": "D"
+        },
+        {
+          "question": "The best-case time complexity of insertion sort on an already sorted array is:",
+          "options": ["O(n)", "O(n^2)", "O(n log n)", "O(log n)"],
+          "correct": "A"
+        },
+        {
+          "question": "Heap sort works by building a heap and then repeatedly:",
+          "options": ["adding random elements", "removing the extreme element and re-heapifying", "sorting linked lists only", "recursing on the first half"],
+          "correct": "B"
+        }
+      ]
+    }
+  ]
+}

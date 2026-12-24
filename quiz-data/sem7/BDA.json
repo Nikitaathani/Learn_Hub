@@ -1,0 +1,316 @@
+{
+  "subject": "BDA",
+  "semester": 7,
+  "quizzes": [
+    {
+      "title": "Introduction to Big Data",
+      "topic": "Big Data Basics",
+      "questions": [
+        {
+          "question": "Which of the three V's of big data refers to the speed at which data is generated and processed?",
+          "options": ["Volume", "Velocity", "Veracity", "Variety"],
+          "correct": "B"
+        },
+        {
+          "question": "The 'Volume' characteristic of big data primarily describes:",
+          "options": ["the rate of data flow", "the trustworthiness of data", "the sheer amount or scale of data", "the number of data sources"],
+          "correct": "C"
+        },
+        {
+          "question": "Data that does not fit neatly into rows and columns, such as text, images and video, is best described as:",
+          "options": ["structured data", "numeric data", "transactional data", "unstructured data"],
+          "correct": "D"
+        },
+        {
+          "question": "Which of the following is a typical source of big data?",
+          "options": ["Sensor readings from IoT devices", "A single handwritten note", "A printed dictionary", "A pocket calculator"],
+          "correct": "A"
+        },
+        {
+          "question": "The 'Veracity' aspect of big data is concerned with:",
+          "options": ["the storage format", "the quality and trustworthiness of data", "the processing speed", "the cost of hardware"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Hadoop and HDFS",
+      "topic": "Hadoop and HDFS",
+      "questions": [
+        {
+          "question": "HDFS is designed primarily to:",
+          "options": ["store very large files across many machines reliably", "execute SQL queries directly", "render graphics", "compile source code"],
+          "correct": "A"
+        },
+        {
+          "question": "In HDFS, the component that stores metadata about file blocks is the:",
+          "options": ["DataNode", "TaskTracker", "NameNode", "JobTracker"],
+          "correct": "C"
+        },
+        {
+          "question": "HDFS achieves fault tolerance mainly by:",
+          "options": ["compressing every block", "replicating blocks across multiple DataNodes", "encrypting all data", "using a single large disk"],
+          "correct": "B"
+        },
+        {
+          "question": "A default HDFS block replication factor of three means each block is:",
+          "options": ["split into three parts", "compressed three times", "deleted after three reads", "stored on three different DataNodes"],
+          "correct": "D"
+        },
+        {
+          "question": "The default block size in Hadoop 2 and later HDFS is:",
+          "options": ["8 MB", "64 MB", "128 MB", "1 GB"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "The MapReduce Programming Model",
+      "topic": "MapReduce",
+      "questions": [
+        {
+          "question": "In the MapReduce model, the map function:",
+          "options": ["emits intermediate key-value pairs from input records", "sorts the final output", "replicates data", "stores metadata"],
+          "correct": "A"
+        },
+        {
+          "question": "The shuffle and sort phase in MapReduce is responsible for:",
+          "options": ["writing the input files", "grouping intermediate values by key before reduction", "deleting the output", "increasing block size"],
+          "correct": "B"
+        },
+        {
+          "question": "A combiner in MapReduce is used to:",
+          "options": ["replace the reducer entirely", "encrypt intermediate data", "locally aggregate map output to reduce network traffic", "store the job history"],
+          "correct": "C"
+        },
+        {
+          "question": "The reduce function typically:",
+          "options": ["reads raw input files", "assigns tasks to nodes", "creates the input splits", "aggregates values that share the same key"],
+          "correct": "D"
+        },
+        {
+          "question": "MapReduce is well suited for:",
+          "options": ["batch processing of large datasets", "low-latency interactive queries", "single-record transactions", "real-time video rendering"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "YARN and Cluster Resource Management",
+      "topic": "YARN",
+      "questions": [
+        {
+          "question": "In YARN, the component that negotiates and allocates cluster resources is the:",
+          "options": ["NodeManager", "ResourceManager", "ApplicationMaster", "DataNode"],
+          "correct": "B"
+        },
+        {
+          "question": "A YARN container represents:",
+          "options": ["a physical hard disk", "a network switch", "a database table", "an allocated bundle of resources on a node"],
+          "correct": "D"
+        },
+        {
+          "question": "The NodeManager in YARN is responsible for:",
+          "options": ["managing resources and containers on a single node", "serving files to clients", "compiling jobs", "running the NameNode"],
+          "correct": "A"
+        },
+        {
+          "question": "The ApplicationMaster in YARN:",
+          "options": ["stores HDFS metadata", "provides DNS", "coordinates the execution of a single application", "balances the network"],
+          "correct": "C"
+        },
+        {
+          "question": "YARN improves on the original Hadoop design by:",
+          "options": ["removing the need for HDFS", "separating resource management from processing frameworks", "eliminating map tasks", "compressing all data"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Apache Spark Fundamentals",
+      "topic": "Apache Spark",
+      "questions": [
+        {
+          "question": "Spark's main advantage over MapReduce is that it:",
+          "options": ["keeps data in memory across operations", "uses more disks", "requires no cluster", "only supports SQL"],
+          "correct": "A"
+        },
+        {
+          "question": "The core data abstraction in Spark is the:",
+          "options": ["NameNode", "container", "Resilient Distributed Dataset (RDD)", "block"],
+          "correct": "C"
+        },
+        {
+          "question": "Spark achieves fault tolerance of RDDs through:",
+          "options": ["storing three replicas of every RDD", "lineage information that allows recomputation", "periodic backups to tape", "encryption"],
+          "correct": "B"
+        },
+        {
+          "question": "A Spark driver program:",
+          "options": ["stores HDFS blocks", "allocates YARN containers", "compiles Java bytecode", "runs the main function and coordinates the application"],
+          "correct": "D"
+        },
+        {
+          "question": "Lazy evaluation in Spark means transformations are:",
+          "options": ["not executed until an action is triggered", "executed immediately", "never executed", "executed twice"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Spark DataFrames and RDDs",
+      "topic": "Spark DataFrames and RDDs",
+      "questions": [
+        {
+          "question": "Compared with RDDs, Spark DataFrames provide:",
+          "options": ["no schema information", "a schema and query optimization through Catalyst", "only key-value access", "no support for SQL"],
+          "correct": "B"
+        },
+        {
+          "question": "A Spark transformation such as map or filter is:",
+          "options": ["an action that returns results", "a way to store data", "a lazy operation that defines a new dataset", "a hardware setting"],
+          "correct": "C"
+        },
+        {
+          "question": "Which of the following is an action in Spark?",
+          "options": ["map", "filter", "reduceByKey", "count"],
+          "correct": "D"
+        },
+        {
+          "question": "Spark SQL allows users to query DataFrames using:",
+          "options": ["SQL statements", "only assembly language", "shell scripts", "XML only"],
+          "correct": "A"
+        },
+        {
+          "question": "RDDs in Spark are said to be immutable, meaning:",
+          "options": ["they cannot be stored", "their contents cannot be changed after creation", "they cannot be partitioned", "they must be cached"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "NoSQL Databases",
+      "topic": "NoSQL",
+      "questions": [
+        {
+          "question": "A key feature of NoSQL databases is that they:",
+          "options": ["require a fixed table schema", "often scale horizontally across many servers", "cannot store documents", "only support joins"],
+          "correct": "B"
+        },
+        {
+          "question": "Which type of NoSQL database stores data as documents such as JSON?",
+          "options": ["column-family store", "graph database", "document store", "key-value store"],
+          "correct": "C"
+        },
+        {
+          "question": "A key-value store is best described as:",
+          "options": ["a system that maps unique keys to values", "a relational table with foreign keys", "a tree of nodes", "a file system"],
+          "correct": "A"
+        },
+        {
+          "question": "Graph databases are especially suited for:",
+          "options": ["storing fixed-size records", "batch number crunching", "image compression", "modeling relationships between entities"],
+          "correct": "D"
+        },
+        {
+          "question": "The 'eventual consistency' model used by many NoSQL systems means:",
+          "options": ["data is never consistent", "all reads always return the latest write", "replicas converge to the same value over time", "writes are forbidden"],
+          "correct": "C"
+        }
+      ]
+    },
+    {
+      "title": "The CAP Theorem",
+      "topic": "CAP Theorem",
+      "questions": [
+        {
+          "question": "According to the CAP theorem, in the presence of a network partition a distributed data system must choose between:",
+          "options": ["consistency and availability", "volume and velocity", "latency and throughput", "schema and storage"],
+          "correct": "A"
+        },
+        {
+          "question": "In CAP, 'partition tolerance' means the system continues to operate despite:",
+          "options": ["slow disks", "network failures that split nodes into groups", "many users", "large files"],
+          "correct": "B"
+        },
+        {
+          "question": "A CP system in CAP terms prioritizes:",
+          "options": ["availability over everything", "partition tolerance only", "consistency over availability", "neither consistency nor availability"],
+          "correct": "C"
+        },
+        {
+          "question": "An AP system may return:",
+          "options": ["only the latest write always", "no data at all", "hardware errors", "a possibly stale value to stay available"],
+          "correct": "D"
+        },
+        {
+          "question": "The CAP theorem was formulated by:",
+          "options": ["Brewer", "Turing", "Codd", "Chomsky"],
+          "correct": "A"
+        }
+      ]
+    },
+    {
+      "title": "Stream Processing",
+      "topic": "Stream Processing",
+      "questions": [
+        {
+          "question": "Stream processing is designed to handle data:",
+          "options": ["only after it is stored for days", "continuously as it arrives", "once a month", "in fixed nightly batches"],
+          "correct": "B"
+        },
+        {
+          "question": "A common framework for stream processing is:",
+          "options": ["HDFS", "NameNode", "Apache Kafka Streams", "MapReduce sort"],
+          "correct": "C"
+        },
+        {
+          "question": "A key challenge of stream processing is:",
+          "options": ["handling out-of-order and late-arriving events", "rendering 3D graphics", "compiling code", "printing documents"],
+          "correct": "A"
+        },
+        {
+          "question": "A window in stream processing is used to:",
+          "options": ["compress files", "encrypt records", "allocate memory", "group events over a period of time for computation"],
+          "correct": "D"
+        },
+        {
+          "question": "Unlike batch processing, stream processing typically aims for:",
+          "options": ["very high latency", "low latency results", "weekly reports", "offline storage only"],
+          "correct": "B"
+        }
+      ]
+    },
+    {
+      "title": "Data Warehousing and ETL",
+      "topic": "Data Warehousing",
+      "questions": [
+        {
+          "question": "A data warehouse is primarily optimized for:",
+          "options": ["online transaction processing", "analytical queries over large historical data", "storing temporary files", "running games"],
+          "correct": "B"
+        },
+        {
+          "question": "ETL stands for:",
+          "options": ["Extract, Transform, Load", "Evaluate, Test, Launch", "Encode, Transmit, Log", "Execute, Trace, Link"],
+          "correct": "A"
+        },
+        {
+          "question": "In the ETL process, the 'transform' step:",
+          "options": ["copies raw files unchanged", "deletes the source", "converts and cleans data into a suitable format", "sends emails"],
+          "correct": "C"
+        },
+        {
+          "question": "A data mart is best described as:",
+          "options": ["a very large disk", "a network protocol", "a programming language", "a subset of a data warehouse focused on one subject"],
+          "correct": "D"
+        },
+        {
+          "question": "The star schema in warehousing consists of:",
+          "options": ["only one table", "a central fact table linked to dimension tables", "two identical tables", "no tables"],
+          "correct": "B"
+        }
+      ]
+    }
+  ]
+}
