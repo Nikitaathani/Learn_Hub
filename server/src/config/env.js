@@ -57,11 +57,11 @@ const s3Enabled = Boolean(s3Endpoint && s3Bucket && s3AccessKeyId && s3SecretAcc
 const config = {
   port: parseInt(process.env.PORT, 10) || 3000,
   nodeEnv: process.env.NODE_ENV || 'development',
-  sessionSecret: process.env.SESSION_SECRET || 'dev_session_secret_change_in_production',
+  sessionSecret: process.env.SESSION_SECRET || 'change-me',
   siteUrl: (process.env.SITE_URL || 'http://localhost:3000').replace(/\/+$/, ''),
   adminEmail: process.env.ADMIN_EMAIL || 'admin@learnhub.edu',
-  adminPassword: process.env.ADMIN_PASSWORD || 'AdminSecurePass2026!',
-  maxFileSizeMb: parseInt(process.env.MAX_FILE_SIZE_MB, 10) || 500,
+  adminPassword: process.env.ADMIN_PASSWORD || 'change-me',
+  maxFileSizeMb: parseInt(process.env.MAX_FILE_SIZE_MB, 10) || 50,
 
   // MySQL connection pool configuration. DATABASE_URL (managed host) wins;
   // otherwise the DB_HOST / DB_PORT / DB_USER / DB_PASSWORD / DB_NAME block is
@@ -105,5 +105,54 @@ const config = {
   allowedEmailDomain: (process.env.ALLOWED_EMAIL_DOMAIN || 'kletech.ac.in').trim().replace(/^@/, '').toLowerCase(),
   adminRegistrationCode: (process.env.ADMIN_REGISTRATION_CODE || '').trim()
 };
+
+// ---------------------------------------------------------------------------
+// Production configuration guard.
+//
+// In production the app refuses to start with a missing, too-short (< 12
+// characters) or placeholder/default session secret or admin password. Only the
+// variable NAME is ever reported; the value itself is never printed.
+// ---------------------------------------------------------------------------
+const KNOWN_PLACEHOLDER_SECRETS = new Set([
+  'change-me',
+  'changeme',
+  'change_me',
+  'replace_with_a_long_random_secret',
+  'dev_session_secret_change_in_production',
+  'adminsecurepass2026!',
+  'your_secret_admin_registration_code_here',
+  'password',
+  'secret'
+]);
+
+function secretProblem(value) {
+  const v = (value || '').trim();
+  if (!v) return 'missing';
+  if (v.length < 12) return 'shorter than 12 characters';
+  if (KNOWN_PLACEHOLDER_SECRETS.has(v.toLowerCase())) return 'a known placeholder or default value';
+  return null;
+}
+
+/**
+ * Throws when a production deployment would run with unsafe secrets. Returns
+ * silently in every other environment. The offending value is never included in
+ * the error message.
+ */
+function assertSecureProductionConfig() {
+  if (config.nodeEnv !== 'production') return;
+  const problems = [];
+  const adminProblem = secretProblem(config.adminPassword);
+  if (adminProblem) problems.push(`ADMIN_PASSWORD is ${adminProblem}`);
+  const sessionProblem = secretProblem(config.sessionSecret);
+  if (sessionProblem) problems.push(`SESSION_SECRET is ${sessionProblem}`);
+  if (problems.length > 0) {
+    throw new Error(
+      `Refusing to start in production with insecure configuration: ${problems.join('; ')}. ` +
+        'Set strong, unique values of at least 12 characters in the environment (values are never logged).'
+    );
+  }
+}
+
+config.assertSecureProductionConfig = assertSecureProductionConfig;
 
 module.exports = config;

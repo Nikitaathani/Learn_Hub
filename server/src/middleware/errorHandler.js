@@ -64,11 +64,13 @@ function errorHandler(err, req, res, next) {
     return next(err);
   }
 
-  // Multer-specific errors are surfaced as clean 400 responses where relevant.
+  // Requests rejected by multer because the upload exceeded MAX_FILE_SIZE_MB are
+  // surfaced as a clear 413 (Payload Too Large) rather than a generic error.
   if (err && err.code === 'LIMIT_FILE_SIZE') {
     const { maxFileSizeMb } = require('../config/env');
-    return res.status(400).json({
-      error: { code: 'FILE_TOO_LARGE', message: `File is larger than ${maxFileSizeMb || 500} MB limit.`, fields: { file: `File is larger than ${maxFileSizeMb || 500} MB limit.` } }
+    const message = `File is larger than the limit of ${maxFileSizeMb || 50} MB.`;
+    return res.status(413).json({
+      error: { code: 'FILE_TOO_LARGE', message, fields: { file: message } }
     });
   }
   if (err && err.code === 'INVALID_FILE_TYPE') {

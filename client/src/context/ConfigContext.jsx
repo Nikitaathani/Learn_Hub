@@ -11,7 +11,7 @@ const FALLBACK = {
   contactEmail: 'contact@learnhub.edu',
   allowedEmailDomain: 'kletech.ac.in',
   hasAdminCode: false,
-  maxFileSizeMb: 500,
+  maxFileSizeMb: 50,
   allowedExtensions: [],
   acceptedFileTypeGroups: []
 };

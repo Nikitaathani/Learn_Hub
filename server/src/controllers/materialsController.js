@@ -104,23 +104,48 @@ async function postUpload(req, res, next) {
 
     const fileKey = req.file.filename;
 
+    const sanitizedOriginalName = path.basename(req.file.originalname).replace(/[\r\n\0]/g, '').trim();
+
+    let contentHash;
     try {
-      const sanitizedOriginalName = path.basename(req.file.originalname).replace(/[\r\n\0]/g, '').trim();
-      const contentHash = await computeFileHash(req.file.path);
+      contentHash = await computeFileHash(req.file.path);
+    } catch (hashErr) {
+      safeDeleteFile(req.file.path);
+      return next(hashErr);
+    }
 
-      const isAdmin = req.session.user.role === 'admin';
-      const initialStatus = isAdmin ? 'approved' : 'pending';
-      const reviewedBy = isAdmin ? req.session.user.id : null;
-      const reviewedAt = isAdmin ? new Date() : null;
+    const isAdmin = req.session.user.role === 'admin';
+    const initialStatus = isAdmin ? 'approved' : 'pending';
+    const reviewedBy = isAdmin ? req.session.user.id : null;
+    const reviewedAt = isAdmin ? new Date() : null;
 
-      // Move the file into durable storage when a bucket is configured; the
-      // container's local upload directory is wiped on every deploy. In local
-      // mode the file already sits in uploads/ under fileKey, so nothing to do.
+    // Move the file into durable storage before touching the database. When a
+    // bucket is configured the container's local upload directory (wiped on
+    // every deploy) is not used. In production the bucket is mandatory: a
+    // missing bucket or a failed upload returns 503 and never writes a local
+    // file. Only development/test may keep the file on local disk (where it
+    // already sits under fileKey).
+    try {
       if (storageService.remoteEnabled()) {
         await storageService.uploadFile(req.file.path, fileKey, req.file.mimetype);
         safeDeleteFile(req.file.path);
+      } else if (!storageService.localFallbackAllowed()) {
+        safeDeleteFile(req.file.path);
+        return res.status(503).json({
+          error: { code: 'STORAGE_UNAVAILABLE', message: 'File storage is temporarily unavailable. Please try again later.' }
+        });
       }
+    } catch (storageErr) {
+      safeDeleteFile(req.file.path);
+      console.error('[materials] storage upload failed:', storageErr.message);
+      return res.status(503).json({
+        error: { code: 'STORAGE_UNAVAILABLE', message: 'File storage is temporarily unavailable. Please try again later.' }
+      });
+    }
 
+    // Persist metadata. If the insert fails after the object already reached the
+    // bucket, delete that object so no orphan is left behind.
+    try {
       const id = await materialsRepository.create({
         title: values.title,
         description: values.description || null,

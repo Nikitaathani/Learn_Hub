@@ -60,7 +60,7 @@ function GroupIcon({ iconKey }) {
 export default function AcceptedFileTypes() {
   const { acceptedFileTypeGroups, maxFileSizeMb } = useConfig();
   const groups = Array.isArray(acceptedFileTypeGroups) ? acceptedFileTypeGroups : [];
-  const maxMb = maxFileSizeMb || 500;
+  const maxMb = maxFileSizeMb || 50;
 
   if (groups.length === 0) return null;
 

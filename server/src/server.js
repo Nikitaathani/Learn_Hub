@@ -51,6 +51,10 @@ async function runStartupImport() {
 }
 
 async function start() {
+  // Refuse to boot a production deployment with a missing, too-short or
+  // placeholder session secret / admin password. Never prints the values.
+  config.assertSecureProductionConfig();
+
   // Create any missing tables before accepting traffic. schema.sql only ever
   // runs CREATE TABLE IF NOT EXISTS (no DROP / TRUNCATE / ALTER), so this never
   // removes or overwrites existing rows and is safe to run on every restart.
@@ -83,7 +87,7 @@ async function start() {
     }
   });
 
-  // Configure HTTP timeouts for large file uploads (up to 500 MB)
+  // Configure HTTP timeouts for large file uploads (up to MAX_FILE_SIZE_MB)
   server.requestTimeout = 30 * 60 * 1000; // 30 minutes
   server.keepAliveTimeout = 65000; // 65 seconds
   server.headersTimeout = 66000; // 66 seconds (strictly higher than keepAliveTimeout)

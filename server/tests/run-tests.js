@@ -11,6 +11,14 @@
 const fs = require('fs');
 const path = require('path');
 const express = require('express');
+
+// Pin a small upload limit for the test run so the oversize-upload case below
+// can be exercised without building a 50 MB request body. This must happen
+// before the app (and its upload middleware) is required, and dotenv never
+// overrides an already-set variable, so it wins over .env. Override with
+// TEST_MAX_FILE_SIZE_MB if needed.
+process.env.MAX_FILE_SIZE_MB = process.env.TEST_MAX_FILE_SIZE_MB || '1';
+
 const app = require('../src/app');
 const { pool } = require('../src/db/pool');
 const config = require('../src/config/env');
@@ -41,7 +49,44 @@ function countUploadFiles() {
   }
 }
 
+/**
+ * Build a multipart body whose file is larger than the (small) test limit, with
+ * valid PDF magic bytes so it is only rejected for its size.
+ */
+function buildOversizeUploadBody(fields, megabytes) {
+  const fd = new FormData();
+  for (const [key, value] of Object.entries(fields)) {
+    fd.append(key, String(value));
+  }
+  const bytes = Buffer.concat([
+    Buffer.from('%PDF-1.4\n'),
+    Buffer.alloc(Math.ceil(megabytes * 1024 * 1024), 0x20),
+    Buffer.from('\n%%EOF\n')
+  ]);
+  fd.append('file', new Blob([bytes], { type: 'application/pdf' }), 'huge.pdf');
+  return fd;
+}
+
+// The suite writes and deletes rows, so it must never touch a non-local database
+// by accident. Only localhost/127.0.0.1 are allowed unless the operator
+// explicitly opts in with ALLOW_NON_LOCAL_TESTS=1.
+const LOCAL_DB_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
+
+function assertLocalDatabase() {
+  const host = ((config.db && config.db.host) || process.env.DB_HOST || '').trim().toLowerCase();
+  if (LOCAL_DB_HOSTS.has(host)) return;
+  if (process.env.ALLOW_NON_LOCAL_TESTS === '1') return;
+  console.error(
+    `Refusing to run tests against a non-local database host (${host || 'unset'}).\n` +
+      'This suite creates and deletes rows, so it must only target local MySQL (localhost / 127.0.0.1).\n' +
+      'To run against a non-local database on purpose, set ALLOW_NON_LOCAL_TESTS=1.'
+  );
+  process.exit(1);
+}
+
 async function main() {
+  assertLocalDatabase();
+
   // Fail fast with a clear message if MySQL is not reachable.
   try {
     await pool.query('SELECT 1');
@@ -239,6 +284,32 @@ async function main() {
     );
     check('student upload is forbidden (403)', studentUpload.status === 403, studentUpload.status);
     check('no file is written for a forbidden student upload', countUploadFiles() === beforeStudent);
+
+    // ---------- Oversize upload is rejected with a clear 413 ----------
+    const beforeOversize = countUploadFiles();
+    let oversize;
+    try {
+      oversize = await teacher.postForm(
+        '/api/materials',
+        buildOversizeUploadBody({ title: `Oversize ${stamp}`, subject_id: subjectId, semester: 1, topic: 'Unit 1' }, 3)
+      );
+    } catch (err) {
+      // Some HTTP clients surface the aborted request as a transport error when
+      // the server stops reading an oversized body. Treat a failed connection
+      // as a rejection, then assert no file was persisted below.
+      oversize = { status: 0, body: null, transportError: err };
+    }
+    check(
+      'oversize upload is rejected with 413',
+      oversize.status === 413,
+      oversize.transportError ? `transport error: ${oversize.transportError.message}` : oversize.status
+    );
+    check(
+      'oversize upload error names the size limit',
+      Boolean(oversize.body && oversize.body.error && /larger than the limit of \d+ MB/.test(oversize.body.error.message)),
+      oversize.body && oversize.body.error && oversize.body.error.message
+    );
+    check('oversize upload leaves no file on disk', countUploadFiles() === beforeOversize);
 
     // ---------- Teacher upload is pending and hidden from students ----------
     const teacherUpload = await teacher.postForm(

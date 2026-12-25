@@ -102,6 +102,6 @@
 - `SITE_URL`: Canonical site URL.
 - `ADMIN_EMAIL`: Initial admin email for seeding.
 - `ADMIN_PASSWORD`: Initial admin password for seeding.
-- `MAX_FILE_SIZE_MB`: Max upload size (default 500MB).
+- `MAX_FILE_SIZE_MB`: Max upload size (default 50MB).
 - `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`: MySQL connection details.
 - `INSTITUTION_NAME`, `DEPARTMENT_NAME`, `DEPARTMENT_SHORT`, `INSTITUTION_CITY`, `CONTACT_EMAIL`, `ALLOWED_EMAIL_DOMAIN`, `ADMIN_REGISTRATION_CODE`: Institutional context.

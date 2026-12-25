@@ -75,7 +75,7 @@ function fileFilter(req, file, cb) {
   cb(null, true);
 }
 
-const maxFileSizeBytes = (config.maxFileSizeMb || 500) * 1024 * 1024;
+const maxFileSizeBytes = (config.maxFileSizeMb || 50) * 1024 * 1024;
 
 const multerInstance = multer({
   storage: storage,
@@ -161,7 +161,7 @@ function validateFileForUpload(filePath, originalName, declaredMime) {
   if (stat.size > maxFileSizeBytes) {
     return {
       valid: false,
-      error: `File exceeds maximum size limit (${config.maxFileSizeMb || 500} MB).`
+      error: `File is larger than the limit of ${config.maxFileSizeMb || 50} MB.`
     };
   }
 

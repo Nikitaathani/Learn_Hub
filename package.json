@@ -16,7 +16,10 @@
     "seed": "npm --prefix server run seed",
     "import:notes": "npm --prefix server run import:notes",
     "import:quizzes": "npm --prefix server run import:quizzes --",
+    "admin:set-password": "npm --prefix server run admin:set-password",
+    "backup:db": "npm --prefix server run backup:db",
     "test": "npm --prefix server run test",
+    "docs:screenshots": "node selenium/capture-screenshots.js",
     "install:all": "npm install && npm --prefix server install && npm --prefix client install"
   },
   "keywords": [],

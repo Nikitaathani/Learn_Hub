@@ -2,7 +2,7 @@ import { useConfig } from '../../context/ConfigContext';
 
 export default function Terms() {
   const { departmentName, departmentShort, institutionName, institutionCity, maxFileSizeMb } = useConfig();
-  const maxMb = maxFileSizeMb || 500;
+  const maxMb = maxFileSizeMb || 50;
 
   return (
     <main style={{ padding: '48px 0' }}>

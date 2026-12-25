@@ -22,6 +22,15 @@ function remoteEnabled() {
   return Boolean(config.s3);
 }
 
+/**
+ * Local-disk storage is only a development/test convenience. In production the
+ * app must write to the bucket: a missing bucket or a failed bucket call never
+ * silently falls back to writing a local file.
+ */
+function localFallbackAllowed() {
+  return config.nodeEnv !== 'production';
+}
+
 function getClient() {
   if (!remoteEnabled()) return null;
   if (!client) {
@@ -62,6 +71,11 @@ async function uploadFile(sourcePath, key, contentType) {
   if (!safe) throw new Error('Invalid storage key');
 
   if (!remoteEnabled()) {
+    if (!localFallbackAllowed()) {
+      // Production must never persist uploads to the container's local disk;
+      // the caller turns this into a clear 503.
+      throw new Error('Object storage is not configured; refusing to write to the local disk in production.');
+    }
     const dest = path.join(config.uploadDir, safe);
     if (path.resolve(sourcePath) !== path.resolve(dest)) {
       fs.copyFileSync(sourcePath, dest);
@@ -145,6 +159,7 @@ async function openReadStream(key) {
 
 module.exports = {
   remoteEnabled,
+  localFallbackAllowed,
   uploadFile,
   deleteObject,
   openReadStream

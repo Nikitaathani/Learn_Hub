@@ -16,7 +16,7 @@ function getConfig(req, res) {
       contactEmail: config.contactEmail,
       allowedEmailDomain: config.allowedEmailDomain,
       hasAdminCode: Boolean(config.adminRegistrationCode && config.adminRegistrationCode.length > 0),
-      maxFileSizeMb: config.maxFileSizeMb || 500,
+      maxFileSizeMb: config.maxFileSizeMb || 50,
       allowedExtensions: getAllowedExtensions(),
       acceptedFileTypeGroups: getAcceptedFileTypeGroups()
     }

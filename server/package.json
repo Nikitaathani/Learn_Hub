@@ -14,6 +14,8 @@
     "seed": "node src/db/seed.js",
     "import:notes": "node src/db/import-notes.js",
     "import:quizzes": "node src/db/import-quizzes.js",
+    "admin:set-password": "node scripts/set-admin-password.js",
+    "backup:db": "node scripts/backup-db.js",
     "test": "node tests/run-tests.js"
   },
   "keywords": [],

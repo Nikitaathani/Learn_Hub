@@ -8,7 +8,7 @@ import LoadingState from '../components/LoadingState';
 export default function Home() {
   const { user } = useAuth();
   const { departmentName, institutionName, maxFileSizeMb } = useConfig();
-  const maxMb = maxFileSizeMb || 500;
+  const maxMb = maxFileSizeMb || 50;
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);

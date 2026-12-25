@@ -17,7 +17,7 @@ export default function Upload() {
   const { user } = useAuth();
   const { institutionName, maxFileSizeMb, allowedExtensions } = useConfig();
 
-  const maxMb = maxFileSizeMb || 500;
+  const maxMb = maxFileSizeMb || 50;
   const exts = Array.isArray(allowedExtensions) && allowedExtensions.length ? allowedExtensions : FALLBACK_EXTS;
   const extsUpper = exts.map((e) => e.toUpperCase());
   const accept = exts.map((e) => `.${e}`).join(',');
@@ -72,7 +72,7 @@ export default function Upload() {
     if (!file) {
       next.file = 'Please attach a file to upload.';
     } else {
-      if (file.size > maxMb * 1024 * 1024) next.file = `File is larger than the ${maxMb} MB limit.`;
+      if (file.size > maxMb * 1024 * 1024) next.file = `File is larger than the limit of ${maxMb} MB.`;
       else {
         const parts = file.name.split('.');
         const ext = parts.length > 1 ? parts[parts.length - 1].toLowerCase() : '';
@@ -135,7 +135,7 @@ export default function Upload() {
 
       let msg = err.message || 'Server could not process the upload. Please check the highlighted fields.';
       if (err.status === 401) msg = 'Your session expired. Please reload the page and log in again.';
-      else if (err.status === 413) msg = `File is larger than the ${maxMb} MB limit.`;
+      else if (err.status === 413) msg = `File is larger than the limit of ${maxMb} MB.`;
       else if (err.status === 403) msg = 'Permission denied or your session security token expired. Please reload the page and try again.';
       setAlertMessage(msg);
       requestAnimationFrame(() => alertRef.current && alertRef.current.focus());

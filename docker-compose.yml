@@ -1,0 +1,73 @@
+# LearnHub self-hosted stack: MySQL 8 + the app + Caddy for automatic HTTPS.
+# Run with:  docker compose --env-file .env.production up -d --build
+#
+# Requires a domain (Caddy fetches a Let's Encrypt cert for DOMAIN) and a
+# .env.production file with the values marked "set ..." below. If you do not
+# have a domain, deploy the Dockerfile to a PaaS instead (Render/Railway/Fly),
+# which gives you HTTPS on a platform subdomain for free.
+
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME:-learnhub}
+      MYSQL_USER: ${DB_USER:-learnhub}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      SITE_URL: ${SITE_URL:?set SITE_URL to your https URL}
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@learnhub.edu}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
+      MAX_FILE_SIZE_MB: ${MAX_FILE_SIZE_MB:-50}
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_USER: ${DB_USER:-learnhub}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME:-learnhub}
+      INSTITUTION_NAME: ${INSTITUTION_NAME:-KLE Technological University}
+      DEPARTMENT_NAME: ${DEPARTMENT_NAME:-School of Computer Science and Engineering}
+      DEPARTMENT_SHORT: ${DEPARTMENT_SHORT:-SoCSE}
+      INSTITUTION_CITY: ${INSTITUTION_CITY:-Hubballi, Karnataka}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-contact@example.com}
+      ALLOWED_EMAIL_DOMAIN: ${ALLOWED_EMAIL_DOMAIN:-kletech.ac.in}
+      ADMIN_REGISTRATION_CODE: ${ADMIN_REGISTRATION_CODE:-}
+    volumes:
+      # Persist user uploads across restarts/redeploys.
+      - uploads:/app/server/uploads
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - app
+    command: caddy reverse-proxy --from ${DOMAIN:?set DOMAIN} --to app:3000
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  db_data:
+  uploads:
+  caddy_data:
+  caddy_config:
